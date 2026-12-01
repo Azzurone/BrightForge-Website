@@ -2,55 +2,48 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101923"><meta name="description" content="BrightForge SMP — a builders-first Minecraft community.">
-<title>BrightForge SMP | Build Your World</title>
+<meta name="theme-color" content="#101923"><meta name="description" content="BrightForge SMP — a builders-first Minecraft community. Join our Discord and apply to become part of the world.">
+<title>BrightForge SMP — Build Something That Lasts</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="pixel-field" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
 <header class="topbar">
-<a class="brand" href="#home"><span class="brand-mark">BF</span><span>BRIGHTFORGE<small>SMP</small></span></a>
+<a class="brand" href="#home" aria-label="BrightForge home"><span class="brand-mark">BF</span><span>BRIGHTFORGE<small>SMP</small></span></a>
 <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
-<nav id="nav"><a href="#status">STATUS</a><a href="#join">HOW TO JOIN</a><a href="#about">ABOUT</a><a href="#showcase">SHOWCASE</a><a href="#rules">RULES</a></nav>
-<a class="nav-cta" href="#join">PLAY WITH US ↗</a>
+<nav id="nav"><a href="#about">ABOUT</a><a href="#showcase">SHOWCASE</a><a href="#journey">HOW TO JOIN</a><a href="#philosophy">OUR PHILOSOPHY</a></nav>
+<a class="nav-cta" href="https://discord.gg/WDc3c9wrBf" target="_blank" rel="noopener">JOIN DISCORD ↗</a>
 </header>
 <main>
 <section class="hero section" id="home">
-<div><div class="eyebrow"><i></i>A BUILDERS-FIRST MINECRAFT SERVER</div><h1>MAKE YOUR<br><span>WORLD.</span></h1>
-<p class="hero-lead">A place for builders, big ideas, shared towns and worlds worth coming back to.</p>
-<div class="hero-actions"><a class="button primary" href="#join">HOW TO JOIN →</a><a class="button ghost" href="#about">DISCOVER BRIGHTFORGE</a></div>
-<div class="hero-note">■ JAVA + BEDROCK · COMMUNITY-FOCUSED · FREE TO JOIN</div></div>
-<div class="hero-art"><div class="sun"></div><div class="mountain back"></div><div class="mountain front"></div><div class="ground"></div><div class="art-label"><small>01 / BUILD</small><b>YOUR NEXT<br>GREAT PROJECT</b></div></div>
-<a class="scroll-cue" href="#status">SCROLL TO EXPLORE ↓</a>
+<div class="hero-copy">
+<div class="eyebrow"><i></i> A BUILDERS-FIRST MINECRAFT COMMUNITY</div>
+<h1>BUILD A WORLD<br><span>WORTH STAYING IN.</span></h1>
+<p class="hero-lead">Not another server to rush through. A shared world for builders, thoughtful survival, connected towns and creations that grow over time.</p>
+<div class="hero-actions"><a class="button primary" href="https://discord.gg/WDc3c9wrBf" target="_blank" rel="noopener">ENTER OUR DISCORD <span>↗</span></a><a class="button ghost" href="#showcase">EXPLORE THE BUILDS</a></div>
+<div class="hero-note">JAVA + BEDROCK <b>·</b> FREE TO JOIN <b>·</b> APPLICATION-BASED</div>
+</div>
+<a class="hero-image" href="#showcase" aria-label="Explore BrightForge builds"><img src="images/showcase-1.jpg" alt="A scenic BrightForge Minecraft town built around a river" fetchpriority="high"><span class="image-caption"><small>BRIGHTFORGE WORLD / 001</small><b>A WORLD BUILT TOGETHER</b></span><span class="image-arrow">↗</span></a>
+<a class="scroll-cue" href="#about">SCROLL TO DISCOVER ↓</a>
 </section>
-<section class="section status-section" id="status"><div class="section-heading"><div><div class="eyebrow">THE WORLD RIGHT NOW</div><h2>SERVER <span>STATUS</span></h2></div><button class="refresh-button" id="refreshStatus">↻ REFRESH</button></div>
-<div class="status-panel"><div class="status-main"><i class="status-light" id="statusLight"></i><div><small>BRIGHTFORGE SMP</small><b id="statusText">CHECKING STATUS…</b></div></div>
-<div class="status-stats"><div><small>PLAYERS ONLINE</small><b id="players">—</b></div><div><small>GAME EDITIONS</small><b>JAVA + BEDROCK</b></div><div><small>SERVER HOST</small><b>ATERNOS</b></div></div>
-<p class="status-foot" id="statusFoot">Aternos servers may be offline when nobody has started them.</p></div></section>
-<section class="section" id="join"><div class="section-heading"><div><div class="eyebrow">YOUR ADVENTURE STARTS HERE</div><h2>HOW TO <span>JOIN</span></h2></div><p class="heading-aside">One community. Two editions.<br>Find your way in.</p></div>
-<div class="join-grid">
-<article class="join-card"><div class="edition-icon">J</div><small class="card-kicker">FOR PC PLAYERS</small><h3>JAVA EDITION</h3><p>Open Multiplayer, add a server and enter these details.</p>
-<div class="connection-row"><div><small>SERVER ADDRESS</small><b>BrightForgeSMP.aternos.me</b></div><button data-copy="BrightForgeSMP.aternos.me:19248">COPY</button></div>
-<div class="connection-row"><div><small>PORT</small><b>19248</b></div><button data-copy="19248">COPY</button></div><small class="card-bottom">JAVA ADDRESS INCLUDES PORT</small></article>
-<article class="join-card featured"><div class="edition-icon bedrock-icon">B</div><small class="card-kicker">FOR MOBILE & CONSOLE PLAYERS</small><h3>BEDROCK EDITION</h3><p>Go to Servers, add a server and enter these details.</p>
-<div class="connection-row"><div><small>SERVER ADDRESS</small><b>BrightForgeSMP.aternos.me</b></div><button data-copy="BrightForgeSMP.aternos.me">COPY</button></div>
-<div class="connection-row"><div><small>PORT</small><b>19248</b></div><button data-copy="19248">COPY</button></div><small class="card-bottom">BEDROCK ADDRESS + PORT SEPARATELY</small></article></div>
-<p class="join-disclaimer">The server may be offline when it is not running. Check the status above or ask the community for help.</p></section>
-<section class="section about-section" id="about"><div class="about-visual"><div class="block-stack"><i></i><i></i><i></i><i></i><i></i><i></i></div><small>BUILT BY PLAYERS · FOR BUILDERS</small></div>
-<div><div class="eyebrow">MORE THAN JUST A SERVER</div><h2>A WORLD THAT<br><span>GROWS TOGETHER.</span></h2>
-<p>BrightForge is a builders-focused SMP made for people who enjoy creating, exploring and connecting their builds into a living world.</p>
-<p>We keep the experience focused on the creativity of Minecraft itself — not shops, economy systems or pay-to-progress mechanics.</p>
-<div class="principles"><div><b>01</b> BUILD WITHOUT AN ECONOMY GRIND</div><div><b>02</b> CONNECT TOWNS AND COMMUNITIES</div><div><b>03</b> MAKE SURVIVAL FEEL MEANINGFUL</div></div></div></section>
-<section class="section showcase-section" id="showcase"><div class="section-heading"><div><div class="eyebrow">MADE IN OUR WORLD</div><h2>THE <span>SHOWCASE</span></h2></div><p class="heading-aside">Every great world starts<br>with someone's first block.</p></div>
-<div class="showcase-grid"><div class="showcase-tile village"><span>01 / TOWNS & SETTLEMENTS</span></div><div class="showcase-tile castle"><span>02 / BIG BUILDS</span></div><div class="showcase-tile landscape"><span>03 / LANDSCAPES</span></div></div>
-<p class="showcase-note">Build screenshots can be added here as the BrightForge community creates them.</p></section>
-<section class="section" id="rules"><div class="section-heading"><div><div class="eyebrow">KEEP THE WORLD GREAT</div><h2>SERVER <span>PHILOSOPHY</span></h2></div></div>
-<div class="rules-grid"><article><b>01</b><h3>RESPECT EVERY BUILDER</h3><p>Respect other players, their time and the work they put into the world.</p></article><article><b>02</b><h3>BUILD, DON'T GRIEF</h3><p>Do not damage, steal from or interfere with another player's builds.</p></article><article><b>03</b><h3>KEEP IT FAIR</h3><p>Play honestly and follow the server's community guidelines.</p></article><article><b>04</b><h3>HELP THE WORLD GROW</h3><p>Collaborate, connect your towns and make space for new builders.</p></article></div></section>
-<section class="section final-cta"><div class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</div><h2>READY TO <span>BUILD?</span></h2><p>Join the BrightForge community and help shape the world.</p><div class="hero-actions"><a class="button primary" href="#join">GET STARTED →</a><a class="button ghost" href="#" id="discordLink">JOIN DISCORD</a></div><small id="discordHint">Discord invite link can be added when ready.</small></section>
+<section class="section intro" id="about"><div class="eyebrow">A DIFFERENT KIND OF SMP</div><div class="intro-grid"><h2>LESS GRIND.<br><span>MORE CREATION.</span></h2><div><p>BrightForge is a builders-first Minecraft SMP for people who love the process of making something together. We want towns to connect, journeys to matter and every build to add to a world with its own identity.</p><p>No shop-driven progression. No economy grind. Just Minecraft, community and the satisfaction of creating something lasting.</p><a class="text-link" href="#journey">FIND YOUR PLACE HERE <span>↗</span></a></div></div></section>
+<section class="section showcase-section" id="showcase"><div class="section-heading"><div><div class="eyebrow">MADE BY OUR COMMUNITY</div><h2>THE BUILD <span>GALLERY.</span></h2></div><p class="heading-aside">A few glimpses of the creativity<br>that makes this world ours.</p></div>
+<div class="gallery">
+<figure class="gallery-item gallery-wide"><img src="images/showcase-1.jpg" alt="BrightForge riverside town with a large white bridge"><figcaption><small>01 / TOWNS & SETTLEMENTS</small><b>Places worth calling home</b></figcaption></figure>
+<figure class="gallery-item"><img src="images/showcase-2.jpg" alt="Large fantasy-style Minecraft build with a grand circular facade"><figcaption><small>02 / LANDMARK BUILDS</small><b>Big ideas, block by block</b></figcaption></figure>
+<figure class="gallery-item"><img src="images/showcase-3.png" alt="A detailed Minecraft garden viewed from a shaded archway"><figcaption><small>03 / DETAIL & DESIGN</small><b>The little things matter</b></figcaption></figure>
+<figure class="gallery-item gallery-wide"><img src="images/showcase-4.jpg" alt="Atmospheric night-time Minecraft forest landscape"><figcaption><small>04 / WORLDS & LANDSCAPES</small><b>Builds that belong in the world</b></figcaption></figure>
+</div></section>
+<section class="section journey-section" id="journey"><div class="section-heading"><div><div class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</div><h2>HOW TO <span>JOIN.</span></h2></div><p class="heading-aside">The first step is simple.<br>Come meet the community.</p></div>
+<div class="steps"><article><b>01</b><h3>JOIN THE DISCORD</h3><p>Enter the BrightForge Discord and get to know the community.</p></article><article><b>02</b><h3>READ & APPLY</h3><p>Check the server information and submit your builder application.</p></article><article><b>03</b><h3>GET REVIEWED</h3><p>Our team reviews applications. Keep an eye on your Discord and email.</p></article><article><b>04</b><h3>WELCOME TO BRIGHTFORGE</h3><p>Accepted members receive the connection details privately through our community.</p></article></div>
+<div class="private-note"><span>✦</span><p><b>Connection details are shared privately.</b><br>We don't publish the server address or port on this website. Join our Discord for the application process and member information.</p></div>
+<a class="button primary big-cta" href="https://discord.gg/WDc3c9wrBf" target="_blank" rel="noopener">JOIN THE BRIGHTFORGE DISCORD <span>↗</span></a>
+</section>
+<section class="section philosophy" id="philosophy"><div class="eyebrow">WHAT WE BELIEVE IN</div><h2>THE WORLD IS<br><span>THE MAIN CHARACTER.</span></h2><div class="values"><div><b>01</b><span><strong>BUILD TOGETHER</strong><small>Make room for other builders and connect your creations.</small></span></div><div><b>02</b><span><strong>KEEP SURVIVAL MEANINGFUL</strong><small>Let the journey, challenge and collaboration matter.</small></span></div><div><b>03</b><span><strong>RESPECT THE WORLD</strong><small>Protect other players' builds and treat the community well.</small></span></div></div></section>
+<section class="section final-cta"><div class="eyebrow">YOUR STORY CAN BE PART OF THIS WORLD</div><h2>SEE YOU <span>IN DISCORD.</span></h2><p>Meet the builders. Share your ideas. Apply to join BrightForge SMP.</p><a class="button primary" href="https://discord.gg/WDc3c9wrBf" target="_blank" rel="noopener">JOIN BRIGHTFORGE <span>↗</span></a></section>
 </main>
-<footer><a class="brand" href="#home"><span class="brand-mark">BF</span><span>BRIGHTFORGE<small>SMP</small></span></a><span>BUILT FOR BUILDERS. MADE TO LAST.</span><a href="#home">BACK TO TOP ↑</a></footer>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<footer><a class="brand" href="#home"><span class="brand-mark">BF</span><span>BRIGHTFORGE<small>SMP</small></span></a><span>BUILT FOR BUILDERS. MADE TO LAST.</span><a href="https://discord.gg/WDc3c9wrBf" target="_blank" rel="noopener">DISCORD ↗</a></footer>
 <script src="script.js"></script>
 </body></html>
