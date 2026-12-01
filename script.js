@@ -55,3 +55,75 @@ window.addEventListener("load", () => {
     document.querySelectorAll(".reveal").forEach(el => el.classList.add("visible"));
   }
 });
+
+
+// Floating block particles: tiny, slow squares inspired by Minecraft pixels.
+(() => {
+  const canvas = document.getElementById("blockParticles");
+  if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  let width=0,height=0,particles=[],raf=0,last=0,pointerX=.5,pointerY=.5;
+  const palette=["103,197,244","93,157,190","131,190,208","75,129,160"];
+  const resize=()=>{
+    const dpr=Math.min(window.devicePixelRatio||1,1.5);
+    width=window.innerWidth;height=window.innerHeight;
+    canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+    canvas.style.width=width+"px";canvas.style.height=height+"px";
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    const count=Math.min(46,Math.max(18,Math.round(width*height/26000)));
+    particles=Array.from({length:count},()=>({
+      x:Math.random()*width,y:Math.random()*height,
+      size:2+Math.random()*5,speed:.12+Math.random()*.32,
+      drift:(Math.random()-.5)*.18,alpha:.08+Math.random()*.2,
+      color:palette[Math.floor(Math.random()*palette.length)],
+      phase:Math.random()*Math.PI*2
+    }));
+  };
+  const draw=(time)=>{
+    if(time-last<32){raf=requestAnimationFrame(draw);return}
+    last=time;
+    ctx.clearRect(0,0,width,height);
+    for(const p of particles){
+      p.y-=p.speed;p.x+=p.drift+Math.sin(time*.00035+p.phase)*.12;
+      if(p.y<-12){p.y=height+12;p.x=Math.random()*width}
+      if(p.x<-12)p.x=width+12;if(p.x>width+12)p.x=-12;
+      const px=(pointerX-.5)*7,py=(pointerY-.5)*7;
+      ctx.fillStyle="rgba("+p.color+","+(p.alpha*.78)+")";
+      ctx.fillRect(p.x+px,p.y+py,p.size,p.size);
+    }
+    raf=requestAnimationFrame(draw);
+  };
+  const move=e=>{pointerX=e.clientX/Math.max(width,1);pointerY=e.clientY/Math.max(height,1)};
+  window.addEventListener("resize",resize,{passive:true});
+  window.addEventListener("pointermove",move,{passive:true});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden){cancelAnimationFrame(raf)}else{last=0;raf=requestAnimationFrame(draw)}});
+  resize();raf=requestAnimationFrame(draw);
+})();
+
+// Reading progress indicator.
+(() => {
+  const bar=document.querySelector(".scroll-progress");
+  if(!bar)return;
+  let ticking=false;
+  const update=()=>{
+    const max=document.documentElement.scrollHeight-window.innerHeight;
+    bar.style.width=(max>0?window.scrollY/max*100:0)+"%";
+    ticking=false;
+  };
+  window.addEventListener("scroll",()=>{if(!ticking){requestAnimationFrame(update);ticking=true}},{passive:true});
+  update();
+})();
+
+// Soft magnetic response for primary actions on desktop.
+if(window.matchMedia("(hover:hover) and (pointer:fine)").matches && !window.matchMedia("(prefers-reduced-motion:reduce)").matches){
+  document.querySelectorAll(".button.primary,.nav-cta").forEach(button=>{
+    button.addEventListener("pointermove",event=>{
+      const r=button.getBoundingClientRect();
+      const dx=(event.clientX-r.left-r.width/2)/r.width;
+      const dy=(event.clientY-r.top-r.height/2)/r.height;
+      button.style.transform=`translate(${dx*5}px,${dy*4}px)`;
+    });
+    button.addEventListener("pointerleave",()=>{button.style.transform=""});
+  });
+}
