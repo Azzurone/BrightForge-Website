@@ -201,3 +201,20 @@ body:before{z-index:-1}
   border-color:rgba(151,220,255,.5)!important;
  }
 }
+
+
+/* VERSION 9 — keep the navigation above every animated page layer */
+.topbar{
+  position:sticky!important;
+  top:0!important;
+  z-index:100!important;
+  isolation:isolate;
+}
+main,footer{position:relative;z-index:1}
+nav#nav{z-index:105}
+@media(max-width:680px){
+  .topbar{position:sticky!important;z-index:100!important}
+  nav#nav{z-index:105!important}
+  nav#nav a{position:relative;z-index:1;color:#fff!important}
+  .menu-toggle{z-index:110!important}
+}
