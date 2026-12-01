@@ -46,3 +46,12 @@ if (heroImage && window.matchMedia("(hover:hover) and (pointer:fine)").matches &
     heroImage.querySelector("img").style.transform = "";
   });
 }
+
+// Make the motion system resilient if IntersectionObserver is unavailable
+// and stagger content in a calm, Apple-inspired sequence.
+window.addEventListener("load", () => {
+  document.documentElement.classList.add("page-ready");
+  if (!("IntersectionObserver" in window)) {
+    document.querySelectorAll(".reveal").forEach(el => el.classList.add("visible"));
+  }
+});
