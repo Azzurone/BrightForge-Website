@@ -1,17 +1,21 @@
 const menuToggle = document.getElementById("menuToggle");
 const nav = document.getElementById("nav");
-menuToggle.addEventListener("click", () => {
-  const open = nav.classList.toggle("open");
+const setMenuOpen = (open) => {
+  nav.classList.toggle("open", open);
   menuToggle.setAttribute("aria-expanded", String(open));
   menuToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
   menuToggle.textContent = open ? "×" : "☰";
+};
+menuToggle.addEventListener("click", () => {
+  setMenuOpen(!nav.classList.contains("open"));
 });
-nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
-  nav.classList.remove("open");
-  menuToggle.setAttribute("aria-expanded", "false");
-  menuToggle.setAttribute("aria-label", "Open navigation");
-  menuToggle.textContent = "☰";
-}));
+nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => setMenuOpen(false)));
+document.addEventListener("keydown", event => {
+  if(event.key === "Escape") setMenuOpen(false);
+});
+document.addEventListener("click", event => {
+  if(nav.classList.contains("open") && !nav.contains(event.target) && !menuToggle.contains(event.target)) setMenuOpen(false);
+});
 
 // Reveal sections gently as they enter the viewport.
 const revealTargets = document.querySelectorAll(".intro > *, .section-heading, .gallery-item, .steps article, .private-note, .values > div, .final-cta > *");
