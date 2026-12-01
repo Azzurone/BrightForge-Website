@@ -203,18 +203,31 @@ body:before{z-index:-1}
 }
 
 
-/* VERSION 9 — keep the navigation above every animated page layer */
+
+/* VERSION 10 — hard layer separation: header always paints above page content */
+html,body{isolation:isolate}
 .topbar{
   position:sticky!important;
   top:0!important;
-  z-index:100!important;
-  isolation:isolate;
+  z-index:2147483000!important;
+  isolation:isolate!important;
+  overflow:visible!important;
 }
-main,footer{position:relative;z-index:1}
-nav#nav{z-index:105}
+main,footer{
+  position:relative!important;
+  z-index:0!important;
+}
+#blockParticles{z-index:-1!important}
+.grain{z-index:0!important}
 @media(max-width:680px){
-  .topbar{position:sticky!important;z-index:100!important}
-  nav#nav{z-index:105!important}
-  nav#nav a{position:relative;z-index:1;color:#fff!important}
-  .menu-toggle{z-index:110!important}
+  .topbar{z-index:2147483000!important}
+  nav#nav{
+    position:absolute!important;
+    z-index:2147483001!important;
+    top:calc(100% + 10px)!important;
+    isolation:isolate!important;
+  }
+  nav#nav.open{visibility:visible!important;opacity:1!important}
+  .menu-toggle{position:relative!important;z-index:2147483002!important}
+  .nav-cta{position:relative!important;z-index:2147483002!important}
 }
