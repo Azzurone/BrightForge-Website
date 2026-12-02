@@ -87,7 +87,7 @@ function makeSpongeSchematicV2(name){
    nbtByteArray('BlockData',new Uint8Array(encoded)),
    nbtList('BlockEntities',10,[]),nbtList('Entities',10,[])
  ]);
- return concatBytes(new Uint8Array([10]),nbtString(''),schematic,new Uint8Array([0]));
+ return schematic;
 }
 async function exportSchematic(){
  const name=$('blueprintName').value.trim()||'Untitled build';
