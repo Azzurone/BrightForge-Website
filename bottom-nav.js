@@ -7,8 +7,9 @@
     { label: "Community", href: "community.html", icon: '<path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>', match: p => p.endsWith("/community.html") || p.endsWith("/application.html") || p.endsWith("/account.html") }
   ];
   const path = window.location.pathname;
-  const nav = document.createElement("nav");
+  const nav = document.createElement("div");
   nav.className = "bf-bottom-nav";
+  nav.setAttribute("role", "navigation");
   nav.setAttribute("aria-label", "Main navigation");
   links.forEach(item => {
     const a = document.createElement("a");
