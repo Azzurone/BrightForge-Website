@@ -172,3 +172,13 @@ input,select,textarea{background:rgba(5,13,27,.32)!important;backdrop-filter:blu
  .hero-image,.gallery-item,.gallery-item.gallery-wide{border-radius:25px!important}
 }
 @media(prefers-reduced-motion:reduce){body:after{animation:none!important}}
+
+
+/* WebGL optical layer: keep page content crisp above the animated glass reflections. */
+.bf-optical-surface{position:relative!important;isolation:isolate!important;overflow:hidden!important}
+.bf-optical-canvas{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:2!important;display:block!important;pointer-events:none!important;mix-blend-mode:screen!important;opacity:.88!important}
+.bf-optical-surface>*:not(.bf-optical-canvas){position:relative;z-index:3}
+.bf-optical-surface:not(.hero-image):not(.gallery-item){backdrop-filter:blur(34px) saturate(220%) brightness(1.16)!important;-webkit-backdrop-filter:blur(34px) saturate(220%) brightness(1.16)!important}
+.bf-optical-surface.hero-image img,.bf-optical-surface.gallery-item img{z-index:1!important}
+.bf-optical-surface.hero-image .image-caption,.bf-optical-surface.hero-image .image-arrow,.bf-optical-surface.gallery-item figcaption{z-index:4!important}
+@supports not (backdrop-filter:blur(1px)){.bf-optical-surface{background:rgba(24,40,64,.88)!important}}
