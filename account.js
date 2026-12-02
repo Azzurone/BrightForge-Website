@@ -74,6 +74,23 @@ function displayAuth() {
   show(dashboard, false);
   show(publicProfile, false);
 }
+function milestones(profile) {
+  const list = [];
+  if (profile.username && profile.display_name) list.push(["First Steps","Created a BrightForge builder identity"]);
+  if (profile.minecraft_java || profile.minecraft_bedrock) list.push(["Connected Builder","Added a Minecraft identity"]);
+  const count = (profile.build_images || []).length;
+  if (count >= 1) list.push(["First Showcase","Published a build to your portfolio"]);
+  if (count >= 3) list.push(["Gallery Keeper","Published three portfolio builds"]);
+  if (count >= 6) list.push(["Master Archivist","Filled all six portfolio slots"]);
+  return list;
+}
+function renderMilestones(target, profile) {
+  if (!target) return;
+  target.replaceChildren();
+  const earned = milestones(profile);
+  if (!earned.length) { target.textContent = "Your milestones will appear as you build your profile."; return; }
+  earned.forEach(([name, description]) => { const item = document.createElement("div"); item.className = "achievement-chip"; const strong = document.createElement("strong"); strong.textContent = name; const small = document.createElement("small"); small.textContent = description; item.append(strong, small); target.append(item); });
+}
 function renderProfile(profile) {
   $("dashboardName").textContent = profile.display_name || "BrightForge Builder";
   $("dashboardUsername").textContent = "@" + profile.username;
@@ -86,6 +103,7 @@ function renderProfile(profile) {
   window.brightForgeBuildImages = [...(profile.build_images || [])];
   renderBuildPreview(window.brightForgeBuildImages);
   setBanner(profile.banner_url, $("dashboardBanner"));
+  renderMilestones($("dashboardAchievements"), profile);
   $("profileBio").value = profile.bio || "";
   safeAvatar(profile.avatar_url, $("dashboardAvatar"), initials(profile.display_name));
   const url = new URL("account.html", window.location.href);
@@ -142,8 +160,30 @@ async function loadPublicProfile(username) {
   $("publicBedrock").textContent = data.minecraft_bedrock || "Not provided";
   safeAvatar(data.avatar_url, $("publicAvatar"), initials(data.display_name));
   setBanner(data.banner_url, $("publicBanner"));
+  renderMilestones($("publicAchievements"), data);
   const builds = $("publicBuilds"); builds.replaceChildren();
   (data.build_images || []).forEach((url, index) => { const img = document.createElement("img"); img.src = url; img.alt = "Build by " + data.display_name + ", image " + (index + 1); builds.append(img); });
+}
+
+
+async function searchBuilders() {
+  const input = $("builderSearch");
+  const status = $("builderSearchStatus");
+  const results = $("builderSearchResults");
+  const term = input.value.trim().replace(/[,%()]/g, "");
+  results.replaceChildren();
+  if (term.length < 2) { status.textContent = "Enter at least 2 characters."; return; }
+  status.textContent = "Searching builders…";
+  const { data, error } = await supabase.from("profiles").select("username,display_name,avatar_url,bio,minecraft_java,minecraft_bedrock").or("username.ilike.%"+term+"%,display_name.ilike.%"+term+"%").order("display_name").limit(20);
+  if (error) { status.textContent = "Search failed: " + error.message; return; }
+  status.textContent = data.length ? data.length + " builder profile(s) found." : "No builders found. Try another name.";
+  data.forEach(profile => {
+    const card = document.createElement("a"); card.className = "builder-result";
+    card.href = "account.html?user=" + encodeURIComponent(profile.username);
+    const avatar = document.createElement("div"); avatar.className = "result-avatar";
+    if (profile.avatar_url && /^https:\/\//i.test(profile.avatar_url)) { const img = document.createElement("img"); img.src = profile.avatar_url; img.alt = ""; avatar.append(img); } else avatar.textContent = (profile.display_name || "BF").slice(0,2).toUpperCase();
+    const info = document.createElement("div"); const name = document.createElement("strong"); name.textContent = profile.display_name; const handle = document.createElement("small"); handle.textContent = "@"+profile.username; const bio = document.createElement("p"); bio.textContent = profile.bio || "BrightForge builder"; info.append(name,handle,bio); card.append(avatar,info); results.append(card);
+  });
 }
 
 if (!configured) {
