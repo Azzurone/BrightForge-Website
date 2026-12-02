@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101923">
+<meta name="description" content="Create your BrightForge account and build your player profile.">
+<title>BrightForge Accounts — Player Profiles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=12">
+</head>
+<body class="account-page">
+<header class="topbar">
+<a class="brand" href="index.html"><span class="brand-mark">BF</span><span>BRIGHTFORGE<small>SMP</small></span></a>
+<a class="nav-cta" href="index.html">BACK TO WEBSITE ↗</a>
+</header>
+<main class="account-main">
+<div class="account-heading">
+<div class="eyebrow">YOUR PLACE IN THE WORLD</div>
+<h1>THE BRIGHTFORGE <span>ACCOUNT.</span></h1>
+<p>Create your player identity, connect your Minecraft name and share the builds you're proud of. Your email stays private; only your profile details are public.</p>
+</div>
+<div id="accountSetupNotice" class="account-panel account-hidden" role="status"></div>
+<section id="authShell" class="account-shell">
+<aside class="account-aside">
+<div><div class="account-mark">BF / PLAYER ID</div><h2>YOUR BUILDS.<br>YOUR IDENTITY.</h2><p>A home for your BrightForge community identity. Make a profile, add your Minecraft usernames and let other builders discover your work.</p></div>
+<div><div class="tool-kicker">BUILT FOR THE COMMUNITY</div><ul><li>One account for your player profile</li><li>Public profile link you can share</li><li>Edit your details whenever you need</li><li>No paid membership required</li></ul><p class="account-muted">BrightForge accounts do not grant server access. Join Discord and complete the application process separately.</p></div>
+</aside>
+<section class="account-panel">
+<div class="account-tabs" role="tablist" aria-label="Account actions">
+<button type="button" id="loginTab" aria-selected="true">LOG IN</button>
+<button type="button" id="signupTab" aria-selected="false">CREATE ACCOUNT</button>
+</div>
+<form id="loginForm" class="account-form">
+<label>EMAIL ADDRESS<input id="loginEmail" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></label>
+<label>PASSWORD<input id="loginPassword" type="password" autocomplete="current-password" required minlength="8" placeholder="Your password"></label>
+<button class="button primary" type="submit">LOG IN <span>↗</span></button>
+<button class="text-button" id="forgotPassword" type="button">FORGOT PASSWORD?</button>
+</form>
+<form id="signupForm" class="account-form account-hidden">
+<label>PROFILE USERNAME<input id="signupUsername" type="text" autocomplete="username" required minlength="3" maxlength="20" pattern="[A-Za-z0-9_]{3,20}" placeholder="blockbuilder_01"></label>
+<label>DISPLAY NAME<input id="signupDisplayName" type="text" required maxlength="32" placeholder="What should we call you?"></label>
+<label>EMAIL ADDRESS<input id="signupEmail" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></label>
+<label>PASSWORD<input id="signupPassword" type="password" autocomplete="new-password" required minlength="8" placeholder="At least 8 characters"></label>
+<button class="button primary" type="submit">CREATE MY ACCOUNT <span>✦</span></button>
+<p class="account-muted">Use a password you don't use elsewhere. You may need to confirm your email before logging in.</p>
+</form>
+<p class="account-message" id="authMessage" aria-live="polite"></p>
+</section>
+</section>
+<section id="dashboard" class="account-panel account-hidden">
+<div class="account-dashboard">
+<div class="profile-top">
+<div class="profile-avatar" id="dashboardAvatar">BF</div>
+<div><h2 id="dashboardName">Your profile</h2><p id="dashboardUsername">@username</p><a class="profile-public-link" id="publicProfileLink" href="#">VIEW PUBLIC PROFILE ↗</a></div>
+</div>
+<form id="profileForm" class="account-form">
+<label>DISPLAY NAME<input id="profileDisplayName" maxlength="32" required></label>
+<label>PROFILE USERNAME<input id="profileUsername" minlength="3" maxlength="20" pattern="[A-Za-z0-9_]{3,20}" required></label>
+<label>MINECRAFT JAVA USERNAME<input id="profileJava" maxlength="32" placeholder="Optional"></label>
+<label>MINECRAFT BEDROCK GAMERTAG<input id="profileBedrock" maxlength="32" placeholder="Optional"></label>
+<label>AVATAR IMAGE URL<input id="profileAvatarUrl" type="url" maxlength="500" placeholder="https://... (optional)"></label>
+<label>ABOUT ME<textarea id="profileBio" maxlength="240" placeholder="Tell the community a little about your building style..."></textarea></label>
+<button class="button primary" type="submit">SAVE PROFILE <span>✓</span></button>
+</form>
+<div class="account-actions"><button class="account-secondary" id="signOut" type="button">LOG OUT</button></div>
+<p class="account-message" id="profileMessage" aria-live="polite"></p>
+<p class="account-muted">Your email and password are never displayed on your public profile. Keep personal contact details out of your bio.</p>
+</div>
+</section>
+<section id="publicProfile" class="public-profile account-hidden">
+<div class="account-panel">
+<div class="profile-top"><div class="profile-avatar" id="publicAvatar">BF</div><div><h2 id="publicName">Builder</h2><p id="publicUsername">@builder</p></div></div>
+<div class="public-field"><small>ABOUT THE BUILDER</small><p id="publicBio"></p></div>
+<div class="public-field"><small>MINECRAFT JAVA</small><p id="publicJava"></p></div>
+<div class="public-field"><small>MINECRAFT BEDROCK</small><p id="publicBedrock"></p></div>
+<p class="account-muted">BrightForge player profile · Email and account credentials are private.</p>
+</div>
+</section>
+</main>
+<footer class="account-footer"><span>BRIGHTFORGE SMP · PLAYER ACCOUNTS</span><a href="https://discord.gg/WDc3c9wrBf" target="_blank" rel="noopener">COMMUNITY DISCORD ↗</a></footer>
+<script type="module" src="account.js?v=1"></script>
+</body>
+</html>
