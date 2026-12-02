@@ -336,3 +336,23 @@ main,footer{
 .public-builds{grid-template-columns:repeat(2,minmax(0,1fr))}
 .public-profile .profile-banner{margin:-42px -42px 24px;height:210px}
 @media(max-width:760px){.profile-banner{margin:-23px -23px 18px;height:130px}.public-profile .profile-banner{margin:-23px -23px 18px;height:150px}.build-preview{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* BUILDER DISCOVERY AND MILESTONES */
+.discover-section{max-width:980px;margin:0 auto 28px;padding:clamp(22px,4vw,34px)}
+.discover-section h2{font:800 clamp(24px,4vw,36px) Oxanium;margin:8px 0}
+.discover-section h2 span{color:var(--blue)}
+.discover-search{display:flex;gap:10px;margin:18px 0}
+.discover-search input{flex:1;min-width:0;background:#0b1822;border:1px solid #ffffff25;color:white;padding:14px 16px;font:inherit;outline:none}
+.builder-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.builder-result{display:flex;align-items:center;gap:13px;padding:14px;background:#0b1822a8;border:1px solid #ffffff18;transition:.2s}
+.builder-result:hover{border-color:var(--blue);transform:translateY(-2px)}
+.result-avatar{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;background:#1c394a;color:var(--blue);font:800 15px Oxanium;overflow:hidden}
+.result-avatar img{width:100%;height:100%;object-fit:cover}
+.builder-result strong,.builder-result small{display:block}
+.builder-result small{color:var(--blue);font-size:11px;margin-top:3px}
+.builder-result p{font-size:11px;color:var(--muted);margin:5px 0 0}
+.achievement-list{display:flex;gap:9px;flex-wrap:wrap}
+.achievement-chip{padding:10px 13px;background:#142a38;border:1px solid #67c5f455;display:grid;gap:4px}
+.achievement-chip strong{font:700 11px Oxanium;color:#a9e2ff}
+.achievement-chip small{font-size:10px;color:#a5b2bc}
+@media(max-width:650px){.builder-results{grid-template-columns:1fr}.discover-search{flex-direction:column}}
