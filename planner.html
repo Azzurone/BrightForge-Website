@@ -25,6 +25,7 @@
 <label class="planner-field">BUILD NAME<input id="blueprintName" maxlength="50" value="Untitled build" placeholder="Name your build"></label>
 <div class="planner-actions">
 <button class="button primary" id="saveBlueprint" type="button">SAVE BUILD</button>
+<button class="button primary" id="exportSchematic" type="button">EXPORT .SCHEM</button>
 <button class="button ghost" id="exportBlueprint" type="button">EXPORT JSON</button>
 <button class="button ghost" id="undoBlock" type="button">UNDO LAST</button>
 <button class="button ghost danger-button" id="clearBuild" type="button">CLEAR BUILD</button>
@@ -41,8 +42,8 @@
 <div class="planner-statusbar"><span id="blockTotal">0 BLOCKS PLACED</span><span>24 × 24 BUILD AREA · 24 BLOCKS HIGH</span><span id="plannerStatus" aria-live="polite">READY</span></div>
 </div>
 </section>
-<p class="planner-disclaimer">This is a browser-based planning preview, not a Minecraft world editor. The 3D viewport uses vanilla Minecraft Java block textures. Saved blueprints export as JSON and do not automatically create a world or schematic file.</p>
+<p class="planner-disclaimer">This is a browser-based planning preview, not a Minecraft world editor. The 3D viewport uses vanilla Minecraft Java block textures. Export a Sponge Schematic v2 (.schem) for WorldEdit-compatible tools, or keep a BrightForge JSON backup. The schematic uses vanilla block IDs; its Minecraft DataVersion is marked unspecified.</p>
 </main>
 <footer><a class="brand" href="index.html"><span class="brand-mark">BF</span><span>BRIGHTFORGE<small>SMP</small></span></a><span>BUILT FOR BUILDERS. MADE TO LAST.</span><a href="community.html">COMMUNITY HUB ↗</a><a href="https://discord.gg/WDc3c9wrBf" target="_blank" rel="noopener">DISCORD ↗</a></footer>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"}}</script><script type="module" src="planner.js?v=3"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"}}</script><script type="module" src="planner.js?v=4"></script>
 </body></html>
