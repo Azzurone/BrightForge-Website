@@ -372,3 +372,13 @@ main,footer{
 .top-search-button span{font-size:21px;line-height:10px}
 .top-search-button:hover{background:#1c4054;border-color:var(--blue);transform:translateY(-1px)}
 @media(max-width:650px){.account-topbar{gap:9px;padding:12px 14px}.account-topbar .brand{font-size:11px}.account-topbar .brand-mark{width:32px;height:32px}.account-top-actions{gap:7px}.top-search-button{padding:10px 11px;font-size:9px}.account-top-actions .nav-cta{display:none}.top-profile-button{width:38px;height:38px}.top-profile-menu{width:205px}}
+
+
+/* MAIN WEBSITE HEADER: BUILDER SEARCH + ACCOUNT AVATAR */
+.header-quick-actions{display:flex;align-items:center;gap:11px;margin-left:auto;flex:0 0 auto}
+.header-search-icon,.header-profile-icon{width:42px;height:42px;display:grid;place-items:center;border:1px solid #8bdcff55;background:linear-gradient(145deg,#1d3544eF,#101e29ed);color:#d9f3ff;transition:transform .22s,border-color .22s,background .22s,box-shadow .22s}
+.header-search-icon svg,.header-profile-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.header-profile-icon{border-radius:50%;background:linear-gradient(145deg,#28516a,#132734);box-shadow:inset 0 0 0 3px #ffffff08}
+.header-search-icon:hover,.header-profile-icon:hover{transform:translateY(-2px);border-color:var(--blue);background:#21465b;box-shadow:0 0 20px #67c5f433}
+@media(max-width:760px){.topbar{gap:10px}.header-quick-actions{gap:7px}.header-search-icon,.header-profile-icon{width:37px;height:37px}.header-quick-actions .nav-cta{display:none}.menu-toggle{order:3}.header-quick-actions{order:2}.brand{order:1}nav{order:4}}
+@media(max-width:430px){.header-search-icon,.header-profile-icon{width:34px;height:34px}.header-search-icon svg,.header-profile-icon svg{width:18px;height:18px}.header-quick-actions{gap:6px}}
