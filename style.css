@@ -795,3 +795,90 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @media(prefers-reduced-transparency:reduce){
  .topbar,.nav-cta,.button,.tool-card,.application-panel,.account-panel,.community-build-card{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(18,30,46,.96)}
 }
+
+
+/* ==========================================================
+   BRIGHTFORGE — OPTICAL LIQUID GLASS v2
+   Pointer-following reflections, layered specular highlights,
+   chromatic edge light, and subtle SVG surface micro-warp.
+   ========================================================== */
+:root{
+ --bf-glass-tint:rgba(195,225,255,.075);
+ --bf-glass-edge:rgba(255,255,255,.34);
+ --bf-glass-shadow:0 24px 70px rgba(0,0,0,.38),0 3px 12px rgba(6,18,34,.28),inset 0 1px 0 rgba(255,255,255,.48),inset 0 -1px 0 rgba(185,220,255,.13);
+}
+.bf-liquid-surface{
+ --bf-x:50%;--bf-y:0%;
+ position:relative!important;
+ isolation:isolate;
+ border:1px solid var(--bf-glass-edge)!important;
+ background-color:rgba(155,190,225,.075)!important;
+ background-image:
+  linear-gradient(128deg,rgba(255,255,255,.20) 0%,rgba(255,255,255,.055) 19%,transparent 42%,rgba(255,255,255,.035) 72%,rgba(155,205,255,.11) 100%)!important;
+ box-shadow:var(--bf-glass-shadow)!important;
+ -webkit-backdrop-filter:blur(28px) saturate(190%) contrast(112%);
+ backdrop-filter:blur(28px) saturate(190%) contrast(112%);
+}
+.bf-liquid-surface::after{
+ content:"";position:absolute;inset:0;z-index:8;pointer-events:none;
+ border-radius:inherit;
+ background:
+  radial-gradient(ellipse 48% 58% at var(--bf-x) var(--bf-y),rgba(255,255,255,.34),rgba(215,239,255,.12) 28%,transparent 70%),
+  linear-gradient(115deg,rgba(255,255,255,.22),transparent 18%,transparent 68%,rgba(177,220,255,.12)),
+  linear-gradient(180deg,rgba(255,255,255,.13),transparent 23%,transparent 78%,rgba(7,20,38,.12));
+ opacity:.56;mix-blend-mode:screen;
+ filter:url(#bf-glass-warp);
+ transition:opacity .35s ease,background-position .25s ease;
+}
+.bf-liquid-surface.bf-glass-lit::after{opacity:.95}
+.bf-liquid-surface:focus-within{border-color:rgba(220,242,255,.7)!important}
+.bf-liquid-surface:not(.button):not(.nav-cta){overflow:hidden}
+.topbar.bf-liquid-surface{
+ background-color:rgba(18,31,49,.46)!important;
+ border-color:rgba(255,255,255,.29)!important;
+ box-shadow:0 14px 48px #0005,inset 0 1px 0 #ffffff77,inset 0 -1px 0 #c7e5ff24!important;
+}
+.button.bf-liquid-surface,.nav-cta.bf-liquid-surface{
+ overflow:hidden!important;
+ transform:translateZ(0);
+ transition:transform .32s cubic-bezier(.2,.8,.2,1),box-shadow .32s ease,background .32s ease;
+}
+.button.bf-liquid-surface::after,.nav-cta.bf-liquid-surface::after{inset:-1px}
+.button.bf-liquid-surface:active,.nav-cta.bf-liquid-surface:active{transform:scale(.975)}
+.primary.bf-liquid-surface{
+ background:linear-gradient(145deg,rgba(235,249,255,.96),rgba(133,196,239,.83))!important;
+ color:#102238!important;border-color:rgba(255,255,255,.86)!important;
+ box-shadow:0 8px 30px rgba(101,179,232,.25),inset 0 1px 0 #fff,inset 0 -1px 0 #5794c266!important;
+}
+.hero-image.bf-liquid-surface,.gallery-item.bf-liquid-surface{
+ border:1px solid rgba(255,255,255,.42)!important;
+ box-shadow:0 30px 100px rgba(0,0,0,.48),inset 0 1px 0 #ffffffa6!important;
+}
+.hero-image.bf-liquid-surface::after,.gallery-item.bf-liquid-surface::after{
+ z-index:2;opacity:.68;
+ background:
+  radial-gradient(ellipse 60% 55% at var(--bf-x) var(--bf-y),rgba(230,247,255,.25),transparent 72%),
+  linear-gradient(135deg,rgba(255,255,255,.25),transparent 26%,transparent 75%,rgba(173,221,255,.16));
+}
+.tool-card.bf-liquid-surface,.application-panel.bf-liquid-surface,.account-panel.bf-liquid-surface,
+.intro-grid>div.bf-liquid-surface,.private-note.bf-liquid-surface,
+.community-build-card.bf-liquid-surface,.build-submit-panel.bf-liquid-surface{
+ background-color:rgba(185,215,245,.075)!important;
+}
+.tool-card.bf-liquid-surface::after,.application-panel.bf-liquid-surface::after,
+.account-panel.bf-liquid-surface::after,.intro-grid>div.bf-liquid-surface::after{
+ z-index:0;
+}
+.tool-card.bf-liquid-surface>*{position:relative;z-index:1}
+.bf-liquid-surface input,.bf-liquid-surface select,.bf-liquid-surface textarea{
+ background:rgba(4,13,26,.42)!important;
+ border-color:rgba(220,240,255,.24)!important;
+ box-shadow:inset 0 1px 8px rgba(0,0,0,.24),0 1px 0 rgba(255,255,255,.08)!important;
+}
+@media(hover:none){
+ .bf-liquid-surface::after{opacity:.72;background:radial-gradient(ellipse 80% 45% at 25% 0%,rgba(255,255,255,.22),transparent 70%),linear-gradient(135deg,rgba(255,255,255,.13),transparent 45%,rgba(170,215,255,.08))}
+}
+@media(prefers-reduced-motion:reduce){
+ .bf-liquid-surface::after{transition:none}
+ .button.bf-liquid-surface,.nav-cta.bf-liquid-surface{transition:none}
+}
