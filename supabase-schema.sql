@@ -149,3 +149,23 @@ on public.memberships for select to authenticated
 using (auth.uid() = user_id);
 -- Deliberately no client INSERT/UPDATE/DELETE grants or policies.
 -- A trusted adult-managed payment backend/admin process must verify payment before granting a membership.
+
+
+-- Private owner-only ForgeX membership tier.
+-- Run this migration in Supabase SQL Editor as the project owner.
+alter table public.memberships drop constraint if exists memberships_plan_check;
+alter table public.memberships
+  add constraint memberships_plan_check
+  check (plan in ('forge_plus','forge_eternal','forge_x'));
+
+-- After the migration above, grant ForgeX only to the profile username Azzurone.
+-- This is a privileged SQL Editor action; never expose it through the public website.
+insert into public.memberships (user_id, plan, status, expires_at)
+select id, 'forge_x', 'active', null
+from public.profiles
+where lower(username) = 'azzurone'
+on conflict (user_id) do update
+set plan = 'forge_x',
+    status = 'active',
+    expires_at = null,
+    updated_at = now();
