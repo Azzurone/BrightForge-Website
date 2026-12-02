@@ -33,6 +33,25 @@ function safeAvatar(url, container, fallback) {
     container.append(img);
   } else container.textContent = fallback;
 }
+function setBanner(url, container) {
+  container.style.backgroundImage = url && /^https:\/\//i.test(url) ? `linear-gradient(90deg,#10192366,#10192322),url("${url}")` : "";
+}
+function renderBuildPreview(images) {
+  const target = $("buildPreview");
+  if (!target) return;
+  target.replaceChildren();
+  images.forEach((url, index) => { const img = document.createElement("img"); img.src = url; img.alt = "Build portfolio image " + (index + 1); target.append(img); });
+}
+async function uploadImage(file, folder) {
+  if (!file) return null;
+  if (!["image/jpeg","image/png","image/webp"].includes(file.type)) throw new Error("Choose a JPG, PNG or WebP image.");
+  if (file.size > 5 * 1024 * 1024) throw new Error("Each image must be 5 MB or smaller.");
+  const ext = file.type === "image/jpeg" ? "jpg" : file.type.split("/")[1];
+  const path = currentUser.id + "/" + folder + "-" + Date.now() + "-" + Math.random().toString(36).slice(2) + "." + ext;
+  const { error } = await supabase.storage.from("brightforge-media").upload(path, file, { contentType: file.type });
+  if (error) throw error;
+  return supabase.storage.from("brightforge-media").getPublicUrl(path).data.publicUrl;
+}
 function initials(name) {
   return (name || "BF").trim().split(/\s+/).slice(0,2).map(part => part[0]).join("").toUpperCase() || "BF";
 }
@@ -63,6 +82,10 @@ function renderProfile(profile) {
   $("profileJava").value = profile.minecraft_java || "";
   $("profileBedrock").value = profile.minecraft_bedrock || "";
   $("profileAvatarUrl").value = profile.avatar_url || "";
+  $("profileBannerUrl").value = profile.banner_url || "";
+  window.brightForgeBuildImages = [...(profile.build_images || [])];
+  renderBuildPreview(window.brightForgeBuildImages);
+  setBanner(profile.banner_url, $("dashboardBanner"));
   $("profileBio").value = profile.bio || "";
   safeAvatar(profile.avatar_url, $("dashboardAvatar"), initials(profile.display_name));
   const url = new URL("account.html", window.location.href);
@@ -105,7 +128,7 @@ async function loadPublicProfile(username) {
   show(authShell, false);
   show(dashboard, false);
   show(publicProfile, true);
-  const { data, error } = await supabase.from("profiles").select("username,display_name,minecraft_java,minecraft_bedrock,bio,avatar_url").eq("username", username.toLowerCase()).single();
+  const { data, error } = await supabase.from("profiles").select("username,display_name,minecraft_java,minecraft_bedrock,bio,avatar_url,banner_url,build_images").eq("username", username.toLowerCase()).single();
   if (error || !data) {
     $("publicName").textContent = "Builder not found";
     $("publicUsername").textContent = "This profile may not exist.";
@@ -118,6 +141,9 @@ async function loadPublicProfile(username) {
   $("publicJava").textContent = data.minecraft_java || "Not provided";
   $("publicBedrock").textContent = data.minecraft_bedrock || "Not provided";
   safeAvatar(data.avatar_url, $("publicAvatar"), initials(data.display_name));
+  setBanner(data.banner_url, $("publicBanner"));
+  const builds = $("publicBuilds"); builds.replaceChildren();
+  (data.build_images || []).forEach((url, index) => { const img = document.createElement("img"); img.src = url; img.alt = "Build by " + data.display_name + ", image " + (index + 1); builds.append(img); });
 }
 
 if (!configured) {
@@ -207,6 +233,24 @@ if (!configured) {
     message(authMessage, error ? error.message : "If an account exists for that email, a password reset link has been sent.", !!error);
   });
 
+  $("avatarUpload").addEventListener("change", async event => {
+    try { const url = await uploadImage(event.target.files[0], "avatar"); if (url) $("profileAvatarUrl").value = url; message(profileMessage, "Avatar uploaded. Save your profile to publish it."); }
+    catch (error) { message(profileMessage, error.message, true); }
+    event.target.value = "";
+  });
+  $("bannerUpload").addEventListener("change", async event => {
+    try { const url = await uploadImage(event.target.files[0], "banner"); if (url) $("profileBannerUrl").value = url; message(profileMessage, "Banner uploaded. Save your profile to publish it."); }
+    catch (error) { message(profileMessage, error.message, true); }
+    event.target.value = "";
+  });
+  $("buildUploads").addEventListener("change", async event => {
+    const files = [...event.target.files];
+    if (window.brightForgeBuildImages.length + files.length > 6) { message(profileMessage, "Your portfolio can contain up to 6 images.", true); event.target.value = ""; return; }
+    try { for (const file of files) window.brightForgeBuildImages.push(await uploadImage(file, "build")); renderBuildPreview(window.brightForgeBuildImages); message(profileMessage, "Build images uploaded. Save your profile to publish them."); }
+    catch (error) { message(profileMessage, error.message, true); }
+    event.target.value = "";
+  });
+
   $("profileForm").addEventListener("submit", async event => {
     event.preventDefault();
     if (!currentUser) return displayAuth();
@@ -221,6 +265,8 @@ if (!configured) {
       minecraft_java: $("profileJava").value.trim(),
       minecraft_bedrock: $("profileBedrock").value.trim(),
       avatar_url: avatar,
+      banner_url: $("profileBannerUrl").value.trim(),
+      build_images: window.brightForgeBuildImages || [],
       bio: $("profileBio").value.trim()
     };
     const { data, error } = await supabase.from("profiles").upsert(updates).select().single();
