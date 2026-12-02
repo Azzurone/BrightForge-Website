@@ -208,7 +208,9 @@ if(window.matchMedia("(hover:hover) and (pointer:fine)").matches && !window.matc
   const closeLightbox = document.getElementById("closeLightbox");
   if (lightbox && lightboxImage) {
     document.querySelectorAll(".gallery-item img, .hero-image img").forEach(img => {
-      img.addEventListener("click", () => {
+      img.addEventListener("click", event => {
+        event.preventDefault();
+        event.stopPropagation();
         lightboxImage.src = img.currentSrc || img.src;
         lightboxImage.alt = img.alt;
         const caption = img.closest("figure")?.querySelector("figcaption b") ||
