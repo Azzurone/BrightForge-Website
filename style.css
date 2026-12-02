@@ -546,3 +546,8 @@ main,footer{
 .membership-account-card.forge-eternal-active h3,
 .membership-account-card.forge-eternal-active p,
 .membership-account-card.forge-eternal-active .profile-public-link{color:#ffdc83 !important}
+
+
+/* PUBLIC FORGEX OWNER BADGE */
+.public-membership-badge{display:inline-flex;align-items:center;gap:7px;margin-top:9px;padding:7px 11px;border:1px solid #bd91ff;border-radius:999px;background:linear-gradient(110deg,#39245e,#24183d);color:#e0caff;font:800 10px Oxanium;letter-spacing:1.3px;box-shadow:0 0 20px #a56cff35;text-shadow:0 0 10px #c8a2ff55;}
+.public-membership-badge[hidden]{display:none!important}
