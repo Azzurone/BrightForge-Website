@@ -93,3 +93,38 @@ for each row execute procedure public.set_brightforge_profile_updated_at();
 -- Site URL: https://azzurone.github.io/BrightForge-Website/
 -- Add this exact URL to Redirect URLs:
 -- https://azzurone.github.io/BrightForge-Website/account.html
+
+
+-- BrightForge builder banners and portfolio images.
+alter table public.profiles
+  add column if not exists banner_url text not null default '',
+  add column if not exists build_images text[] not null default '{}';
+
+-- Publicly readable portfolio images; uploads are restricted to each user's own folder.
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('brightforge-media', 'brightforge-media', true, 5242880, array['image/jpeg','image/png','image/webp'])
+on conflict (id) do update
+set public = true,
+    file_size_limit = 5242880,
+    allowed_mime_types = array['image/jpeg','image/png','image/webp'];
+
+drop policy if exists "BrightForge media is publicly viewable" on storage.objects;
+create policy "BrightForge media is publicly viewable"
+on storage.objects for select
+using (bucket_id = 'brightforge-media');
+
+drop policy if exists "Builders upload their own BrightForge media" on storage.objects;
+create policy "Builders upload their own BrightForge media"
+on storage.objects for insert to authenticated
+with check (bucket_id = 'brightforge-media' and (storage.foldername(name))[1] = auth.uid()::text);
+
+drop policy if exists "Builders update their own BrightForge media" on storage.objects;
+create policy "Builders update their own BrightForge media"
+on storage.objects for update to authenticated
+using (bucket_id = 'brightforge-media' and (storage.foldername(name))[1] = auth.uid()::text)
+with check (bucket_id = 'brightforge-media' and (storage.foldername(name))[1] = auth.uid()::text);
+
+drop policy if exists "Builders delete their own BrightForge media" on storage.objects;
+create policy "Builders delete their own BrightForge media"
+on storage.objects for delete to authenticated
+using (bucket_id = 'brightforge-media' and (storage.foldername(name))[1] = auth.uid()::text);
