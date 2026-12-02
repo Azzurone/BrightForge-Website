@@ -193,6 +193,8 @@ if (!configured) {
   [...document.querySelectorAll("#authShell input, #authShell button")].forEach(control => control.disabled = true);
 } else {
   supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  $("builderSearchButton").addEventListener("click", searchBuilders);
+  $("builderSearch").addEventListener("keydown", event => { if (event.key === "Enter") searchBuilders(); });
   const requestedUser = new URLSearchParams(location.search).get("user");
   const hashParams = new URLSearchParams(location.hash.slice(1));
   if (requestedUser) await loadPublicProfile(requestedUser);
