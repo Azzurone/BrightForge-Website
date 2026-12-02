@@ -182,3 +182,63 @@ from public.memberships
 where status = 'active' and plan = 'forge_x';
 
 grant select on public.public_membership_badges to anon, authenticated;
+
+
+-- Private BrightForge builder applications.
+-- Applicants can submit and view only their own records. Only the Azzurone
+-- profile can review all applications and update their review status.
+create table if not exists public.builder_applications (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  discord_username text not null check (char_length(discord_username) between 2 and 60),
+  minecraft_edition text not null check (minecraft_edition in ('Java Edition','Bedrock Edition','Both Java and Bedrock')),
+  java_username text not null default '' check (char_length(java_username) <= 32),
+  bedrock_gamertag text not null default '' check (char_length(bedrock_gamertag) <= 32),
+  experience text not null check (char_length(experience) <= 100),
+  build_style text not null check (char_length(build_style) <= 100),
+  portfolio_url text not null default '' check (portfolio_url = '' or portfolio_url ~ '^https://'),
+  build_story text not null check (char_length(build_story) between 30 and 1200),
+  why_join text not null check (char_length(why_join) between 30 and 1200),
+  teamwork text not null check (char_length(teamwork) between 25 and 1000),
+  activity text not null check (char_length(activity) <= 100),
+  status text not null default 'pending' check (status in ('pending','under_review','accepted','rejected')),
+  created_at timestamptz not null default now()
+);
+
+alter table public.builder_applications enable row level security;
+grant select, insert on public.builder_applications to authenticated;
+grant update (status) on public.builder_applications to authenticated;
+
+create unique index if not exists one_open_application_per_builder
+on public.builder_applications(user_id)
+where status in ('pending','under_review');
+
+drop policy if exists "Builders can submit their own applications" on public.builder_applications;
+create policy "Builders can submit their own applications"
+on public.builder_applications for insert to authenticated
+with check (auth.uid() = user_id);
+
+drop policy if exists "Builders can view their own applications" on public.builder_applications;
+create policy "Builders can view their own applications"
+on public.builder_applications for select to authenticated
+using (auth.uid() = user_id);
+
+drop policy if exists "Azzurone can review all builder applications" on public.builder_applications;
+create policy "Azzurone can review all builder applications"
+on public.builder_applications for select to authenticated
+using (exists (
+  select 1 from public.profiles
+  where profiles.id = auth.uid() and lower(profiles.username) = 'azzurone'
+));
+
+drop policy if exists "Azzurone can update application status" on public.builder_applications;
+create policy "Azzurone can update application status"
+on public.builder_applications for update to authenticated
+using (exists (
+  select 1 from public.profiles
+  where profiles.id = auth.uid() and lower(profiles.username) = 'azzurone'
+))
+with check (exists (
+  select 1 from public.profiles
+  where profiles.id = auth.uid() and lower(profiles.username) = 'azzurone'
+));
