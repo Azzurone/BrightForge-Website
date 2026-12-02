@@ -6,14 +6,14 @@
 <title>BrightForge SMP — Build Something That Lasts</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 <canvas id="blockParticles" aria-hidden="true"></canvas><div class="scroll-progress" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
 <header class="topbar">
 <a class="brand" href="#home" aria-label="BrightForge home"><span class="brand-mark">BF</span><span>BRIGHTFORGE<small>SMP</small></span></a>
 <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
-<nav id="nav"><a href="#about">ABOUT</a><a href="#showcase">SHOWCASE</a><a href="#journey">HOW TO JOIN</a><a href="#philosophy">OUR PHILOSOPHY</a></nav>
+<nav id="nav"><a href="#about">ABOUT</a><a href="#showcase">SHOWCASE</a><a href="#forge-tools">BUILDER TOOLS</a><a href="#journey">HOW TO JOIN</a><a href="#faq">FAQ</a><a href="#philosophy">OUR PHILOSOPHY</a></nav>
 <a class="nav-cta" href="https://discord.gg/WDc3c9wrBf" target="_blank" rel="noopener">JOIN DISCORD ↗</a>
 </header>
 <main>
@@ -36,14 +36,51 @@
 <figure class="gallery-item"><img src="showcase-3.png" alt="A detailed Minecraft garden viewed from a shaded archway"><figcaption><small>03 / DETAIL & DESIGN</small><b>The little things matter</b></figcaption></figure>
 <figure class="gallery-item gallery-wide"><img src="showcase-4.jpg" alt="Atmospheric night-time Minecraft forest landscape"><figcaption><small>04 / WORLDS & LANDSCAPES</small><b>Builds that belong in the world</b></figcaption></figure>
 </div></section>
-<section class="section journey-section" id="journey"><div class="section-heading"><div><div class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</div><h2>HOW TO <span>JOIN.</span></h2></div><p class="heading-aside">The first step is simple.<br>Come meet the community.</p></div>
+
+<section class="section forge-tools" id="forge-tools">
+  <div class="section-heading"><div><div class="eyebrow">A LITTLE SOMETHING FOR BUILDERS</div><h2>THE BUILDER <span>WORKSHOP.</span></h2></div><p class="heading-aside">Get inspired, plan your next build<br>and get ready to join the world.</p></div>
+  <div class="tool-grid">
+    <article class="tool-card challenge-card">
+      <div class="tool-kicker">01 / CREATIVE SPARK</div>
+      <h3>NEED A BUILD IDEA?</h3>
+      <p>Generate a fresh building challenge whenever inspiration runs dry.</p>
+      <div class="challenge-output" id="challengeOutput" aria-live="polite">Your next idea is waiting. Tap the button to forge a challenge.</div>
+      <div class="tool-actions"><button class="button primary" id="generateChallenge" type="button">GENERATE IDEA <span>✦</span></button><button class="button ghost" id="copyChallenge" type="button" disabled>COPY IDEA</button></div>
+      <small class="tool-status" id="challengeStatus" aria-live="polite"></small>
+    </article>
+    <article class="tool-card checklist-card">
+      <div class="tool-kicker">02 / JOINING PREP</div>
+      <h3>YOUR BUILDER CHECKLIST.</h3>
+      <p>Tick these off before applying. Your progress is saved on this device.</p>
+      <div class="checklist" id="joinChecklist">
+        <label><input type="checkbox" value="discord"> I've joined the BrightForge Discord.</label>
+        <label><input type="checkbox" value="rules"> I've read the community rules.</label>
+        <label><input type="checkbox" value="builds"> I've picked a few builds to show.</label>
+        <label><input type="checkbox" value="application"> I'm ready to submit my application.</label>
+      </div>
+      <div class="check-progress"><div class="check-progress-track"><span id="checkProgressBar"></span></div><b id="checkProgressText">0 of 4 complete</b></div>
+      <button class="text-button" id="resetChecklist" type="button">RESET CHECKLIST ↺</button>
+    </article>
+  </div>
+  <p class="local-note">Your checklist stays in your browser on this device. It is not sent to BrightForge or stored on a server.</p>
+</section>\n<section class="section journey-section" id="journey"><div class="section-heading"><div><div class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</div><h2>HOW TO <span>JOIN.</span></h2></div><p class="heading-aside">The first step is simple.<br>Come meet the community.</p></div>
 <div class="steps"><article><b>01</b><h3>JOIN THE DISCORD</h3><p>Enter the BrightForge Discord and get to know the community.</p></article><article><b>02</b><h3>READ & APPLY</h3><p>Check the server information and submit your builder application.</p></article><article><b>03</b><h3>GET REVIEWED</h3><p>Our team reviews applications. Keep an eye on your Discord and email.</p></article><article><b>04</b><h3>WELCOME TO BRIGHTFORGE</h3><p>Accepted members receive the connection details privately through our community.</p></article></div>
 <div class="private-note"><span>✦</span><p><b>Connection details are shared privately.</b><br>We don't publish the server address or port on this website. Join our Discord for the application process and member information.</p></div>
 <a class="button primary big-cta" href="https://discord.gg/WDc3c9wrBf" target="_blank" rel="noopener">JOIN THE BRIGHTFORGE DISCORD <span>↗</span></a>
 </section>
 <section class="section philosophy" id="philosophy"><div class="eyebrow">WHAT WE BELIEVE IN</div><h2>THE WORLD IS<br><span>THE MAIN CHARACTER.</span></h2><div class="values"><div><b>01</b><span><strong>BUILD TOGETHER</strong><small>Make room for other builders and connect your creations.</small></span></div><div><b>02</b><span><strong>KEEP SURVIVAL MEANINGFUL</strong><small>Let the journey, challenge and collaboration matter.</small></span></div><div><b>03</b><span><strong>RESPECT THE WORLD</strong><small>Protect other players' builds and treat the community well.</small></span></div></div></section>
-<section class="section final-cta"><div class="eyebrow">YOUR STORY CAN BE PART OF THIS WORLD</div><h2>SEE YOU <span>IN DISCORD.</span></h2><p>Meet the builders. Share your ideas. Apply to join BrightForge SMP.</p><a class="button primary" href="https://discord.gg/WDc3c9wrBf" target="_blank" rel="noopener">JOIN BRIGHTFORGE <span>↗</span></a></section>
+
+<section class="section faq-section" id="faq">
+  <div class="section-heading"><div><div class="eyebrow">GOOD QUESTIONS, CLEAR ANSWERS</div><h2>BEFORE YOU <span>JOIN.</span></h2></div><p class="heading-aside">A few things worth knowing<br>before your application.</p></div>
+  <div class="faq-list">
+    <details><summary>Is BrightForge free to join?<span>+</span></summary><p>Yes. BrightForge is free to join. Applicants go through the community's application process before receiving access.</p></details>
+    <details><summary>Can Java and Bedrock players join?<span>+</span></summary><p>Yes. BrightForge is designed for both Java and Bedrock players. Check the Discord for the current connection guidance.</p></details>
+    <details><summary>Is this a builders-only server?<span>+</span></summary><p>BrightForge is a builders-first SMP. You don't need to be a professional builder, but you should enjoy creating, improving and sharing a world with others.</p></details>
+    <details><summary>Does the server have shops or an economy?<span>+</span></summary><p>BrightForge focuses on building, survival and community rather than shop-driven progression or an economy grind.</p></details>
+    <details><summary>Where do I find the server address?</summary><p>Connection details are shared privately with accepted members. Join the Discord, read the information and follow the application process.</p></details>
+  </div>
+</section>\n<section class="section final-cta"><div class="eyebrow">YOUR STORY CAN BE PART OF THIS WORLD</div><h2>SEE YOU <span>IN DISCORD.</span></h2><p>Meet the builders. Share your ideas. Apply to join BrightForge SMP.</p><a class="button primary" href="https://discord.gg/WDc3c9wrBf" target="_blank" rel="noopener">JOIN BRIGHTFORGE <span>↗</span></a></section>
 </main>
 <footer><a class="brand" href="#home"><span class="brand-mark">BF</span><span>BRIGHTFORGE<small>SMP</small></span></a><span>BUILT FOR BUILDERS. MADE TO LAST.</span><a href="https://discord.gg/WDc3c9wrBf" target="_blank" rel="noopener">DISCORD ↗</a></footer>
-<script src="script.js?v=10"></script>
+<script src="script.js?v=11"></script>
 </body></html>
