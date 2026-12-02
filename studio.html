@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101923">
+<meta name="description" content="Create, organise and publish your creative projects with BrightForge Studio.">
+<title>BrightForge Studio — Create Something</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=26"><link rel="stylesheet" href="studio.css?v=1">
+</head>
+<body class="studio-page">
+<header class="topbar studio-topbar">
+<a class="brand" href="index.html"><img class="brand-logo" src="bf-logo.webp" alt="BrightForge logo"><span>BRIGHTFORGE<small>STUDIO</small></span></a>
+<nav><a href="index.html">HOME</a><a href="gallery.html">GALLERY</a><a href="account.html">ACCOUNT</a></nav>
+<a class="nav-cta" href="https://discord.gg/WDc3c9wrBf" target="_blank" rel="noopener noreferrer">COMMUNITY ↗</a>
+</header>
+<main class="studio-main">
+<section class="studio-hero">
+<div class="eyebrow">YOUR CREATIVE WORKSPACE</div>
+<h1>MAKE ROOM<br><span>FOR IDEAS.</span></h1>
+<p>Plan your next creation, keep track of its progress and share the finished work with the BrightForge community.</p>
+<div class="studio-hero-meta"><span>01 / CREATE</span><span>02 / DEVELOP</span><span>03 / SHARE</span></div>
+</section>
+<section id="studioAuth" class="studio-panel studio-auth" hidden>
+<div class="eyebrow">BRIGHTFORGE ACCOUNT REQUIRED</div><h2>YOUR WORKSPACE <span>AWAITS.</span></h2>
+<p>Sign in to create and manage projects. Published projects can be explored by everyone.</p>
+<a class="button primary" href="account.html">LOG IN OR CREATE ACCOUNT ↗</a>
+</section>
+<section id="studioWorkspace" hidden>
+<div class="studio-overview">
+<div><div class="eyebrow">YOUR WORKSPACE</div><h2>MY <span>PROJECTS.</span></h2><p id="studioWelcome" class="studio-muted">Your ideas, all in one place.</p></div>
+<button class="button primary" id="newProjectButton" type="button">＋ NEW PROJECT</button>
+</div>
+<div class="studio-stats" id="studioStats">
+<div><small>ALL PROJECTS</small><strong id="statAll">0</strong></div><div><small>IN PROGRESS</small><strong id="statProgress">0</strong></div><div><small>PUBLISHED</small><strong id="statPublished">0</strong></div>
+</div>
+<div class="studio-toolbar"><div class="studio-tabs" role="group" aria-label="Filter projects"><button class="active" data-filter="all" type="button">ALL</button><button data-filter="draft" type="button">DRAFTS</button><button data-filter="in_progress" type="button">IN PROGRESS</button><button data-filter="published" type="button">PUBLISHED</button></div><input id="projectSearch" type="search" maxlength="60" placeholder="Find a project…"></div>
+<p id="studioMessage" class="studio-message" aria-live="polite"></p>
+<div id="projectGrid" class="studio-project-grid"></div>
+</section>
+<section class="studio-public-section">
+<div class="studio-overview"><div><div class="eyebrow">FROM THE COMMUNITY</div><h2>OUT IN THE <span>WORLD.</span></h2><p class="studio-muted">A selection of projects shared by BrightForge creators.</p></div></div>
+<div id="publicProjectGrid" class="studio-project-grid public-project-grid"></div>
+<p id="publicProjectMessage" class="studio-message" aria-live="polite">Loading published projects…</p>
+</section>
+<section id="projectEditor" class="studio-editor studio-panel" hidden>
+<div class="studio-editor-heading"><div><div class="eyebrow" id="editorEyebrow">PROJECT WORKSPACE</div><h2 id="editorTitle">START SOMETHING <span>NEW.</span></h2></div><button id="closeEditor" class="studio-close" type="button" aria-label="Close editor">×</button></div>
+<form id="projectForm" class="studio-form">
+<input id="projectId" type="hidden">
+<label>PROJECT NAME<input id="projectName" required maxlength="70" placeholder="e.g. The Glasshouse District"></label>
+<label>CATEGORY<select id="projectCategory" required><option value="">Choose a category</option><option>Architecture</option><option>Minecraft</option><option>Digital Art</option><option>Graphic Design</option><option>Game Development</option><option>Programming</option><option>Photography</option><option>Writing</option><option>Other</option></select></label>
+<label class="studio-wide">PROJECT DESCRIPTION<textarea id="projectDescription" rows="4" maxlength="1200" required placeholder="What are you making? What is the idea behind it?"></textarea><small>20–1,200 characters. Keep it clear and useful.</small></label>
+<label>PROGRESS <span class="studio-range-line"><input id="projectProgress" type="range" min="0" max="100" step="5" value="0"><output id="progressOutput">0%</output></span></label>
+<label>STATUS<select id="projectStatus"><option value="draft">Private draft</option><option value="in_progress">In progress</option><option value="published">Published</option></select></label>
+<label class="studio-wide">COVER IMAGE URL <span class="studio-muted">(optional, HTTPS only)</span><input id="projectCover" type="url" maxlength="500" placeholder="https://…"></label>
+<div class="studio-form-actions"><button class="button primary" id="saveProject" type="submit">SAVE PROJECT ↗</button><button class="button ghost" id="cancelEditor" type="button">CANCEL</button><button class="studio-delete" id="deleteProject" type="button" hidden>DELETE PROJECT</button></div>
+<p id="editorMessage" class="studio-message" aria-live="polite"></p>
+</form>
+</section>
+</main>
+<footer class="account-footer"><span>BRIGHTFORGE STUDIO · CREATE SOMETHING THAT LASTS</span><a href="index.html">BACK TO BRIGHTFORGE ↗</a></footer>
+<script type="module" src="studio.js?v=1"></script>
+</body></html>
