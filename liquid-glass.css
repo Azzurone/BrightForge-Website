@@ -192,3 +192,8 @@ input,select,textarea{background:rgba(5,13,27,.32)!important;backdrop-filter:blu
 .bf-webgl-glass.bf-glass-lit{border-color:rgba(255,255,255,.72)!important}
 @media(prefers-reduced-motion:reduce){.bf-optics-canvas{opacity:.52!important}}
 @media(prefers-reduced-transparency:reduce){.bf-optics-canvas{display:none!important}}
+
+/* Keep typography above the shader; image surfaces keep their glint above imagery. */
+.bf-optical-surface:not(.hero-image):not(.gallery-item)>.bf-optical-canvas{z-index:0!important}
+.bf-optical-surface:not(.hero-image):not(.gallery-item)>:not(.bf-optical-canvas){position:relative;z-index:1}
+.bf-optical-surface.hero-image>.bf-optical-canvas,.bf-optical-surface.gallery-item>.bf-optical-canvas{z-index:2!important}
