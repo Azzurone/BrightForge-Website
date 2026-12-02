@@ -478,3 +478,20 @@ main,footer{
 .membership-home-card .button{align-self:flex-start}
 .membership-home-note{margin-top:22px;color:#8ea5b3;font-size:12px;line-height:1.7}
 @media(max-width:650px){.membership-home-grid{grid-template-columns:1fr}.membership-home-card{padding:23px}}
+
+
+/* FORGE ETERNAL — DISTINCT GOLDEN VISUAL IDENTITY */
+.membership-home-featured{background:linear-gradient(145deg,#332a17 0%,#211d17 55%,#171b20 100%);border:1px solid #d9ad4f99;box-shadow:inset 0 0 55px #e0b34a12,0 12px 36px #0003}
+.membership-home-featured h3 span{color:#f1c96b}
+.membership-home-featured .tool-kicker{color:#e8c36d}
+.membership-home-featured .membership-home-price{color:#e8d4a6}
+.membership-home-featured ul{color:#e5dcc7}
+.membership-home-featured .button.primary{background:linear-gradient(110deg,#e6bd62,#bd8730);color:#1b170f;border-color:#f4d78e}
+.membership-home-featured .button.primary:hover{box-shadow:0 0 25px #d7a84355}
+.membership-featured{background:linear-gradient(145deg,#332a17 0%,#211d17 55%,#171b20 100%);border:1px solid #d9ad4f99;box-shadow:inset 0 0 48px #e0b34a12}
+.membership-featured h3 span{color:#f1c96b}
+.membership-featured .tool-kicker{color:#e8c36d}
+.membership-featured .membership-price{color:#e8d4a6}
+.membership-featured ul{color:#e5dcc7}
+.membership-status{white-space:normal}
+.membership-featured .membership-status{border-color:#d9ad4f88;color:#f1cf7a}
