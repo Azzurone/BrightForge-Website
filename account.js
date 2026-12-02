@@ -109,14 +109,14 @@ if (!configured) {
 } else {
   supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
   const requestedUser = new URLSearchParams(location.search).get("user");
+  const hashParams = new URLSearchParams(location.hash.slice(1));
   if (requestedUser) await loadPublicProfile(requestedUser);
   const { data: { session } } = await supabase.auth.getSession();
   currentUser = session?.user || null;
   if (!requestedUser) {
-    if (currentUser) await loadOwnProfile();
+    if (currentUser && hashParams.get("type") !== "recovery") await loadOwnProfile();
     else displayAuth();
   }
-  const hashParams = new URLSearchParams(location.hash.slice(1));
   if (hashParams.get("type") === "recovery") {
     show(authShell, true);
     show($("loginForm"), false);
@@ -133,13 +133,14 @@ if (!configured) {
     const { error } = await supabase.auth.updateUser({ password });
     if (error) return message(authMessage, error.message, true);
     history.replaceState(null, "", location.pathname);
+    hashParams.delete("type");
     switchTab("login");
     message(authMessage, "Your password has been updated. You can now log in.");
   });
 
   supabase.auth.onAuthStateChange((_event, sessionNow) => {
     currentUser = sessionNow?.user || null;
-    if (!new URLSearchParams(location.search).has("user")) {
+    if (!new URLSearchParams(location.search).has("user") && hashParams.get("type") !== "recovery") {
       if (currentUser) loadOwnProfile();
       else displayAuth();
     }
