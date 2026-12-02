@@ -325,3 +325,14 @@ main,footer{
 .public-field p{margin:0;color:#d7e3e9;font-size:13px;line-height:1.8;overflow-wrap:anywhere}
 .account-footer{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;padding:25px 5vw;border-top:1px solid #ffffff13;color:#8295a2;font:700 9px Oxanium;letter-spacing:1px}
 @media(max-width:760px){.account-main{padding:48px 0 75px}.account-shell{grid-template-columns:1fr}.account-aside{min-height:unset;padding:23px}.account-panel{padding:23px}.account-aside ul{margin-bottom:0}.account-heading{margin-bottom:25px}}
+
+
+/* BUILDER IDENTITY PORTFOLIO */
+.profile-banner{height:170px;margin:-32px -32px 22px;background:#0b1822 center/cover no-repeat;border-bottom:1px solid #ffffff20}
+.profile-top{position:relative}
+.portfolio-editor{display:grid;gap:12px;padding:18px;background:#0b182266;border:1px solid #ffffff18}
+.build-preview,.public-builds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.build-preview img,.public-builds img{width:100%;aspect-ratio:1.25;object-fit:cover;border:1px solid #ffffff22;background:#0b1822}
+.public-builds{grid-template-columns:repeat(2,minmax(0,1fr))}
+.public-profile .profile-banner{margin:-42px -42px 24px;height:210px}
+@media(max-width:760px){.profile-banner{margin:-23px -23px 18px;height:130px}.public-profile .profile-banner{margin:-23px -23px 18px;height:150px}.build-preview{grid-template-columns:repeat(2,minmax(0,1fr))}}
