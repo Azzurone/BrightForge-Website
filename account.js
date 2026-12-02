@@ -186,6 +186,44 @@ async function searchBuilders() {
   });
 }
 
+
+const topProfileButton = $("topProfileButton");
+const topProfileMenu = $("topProfileMenu");
+topProfileButton?.addEventListener("click", () => {
+  const opening = topProfileMenu.hidden;
+  topProfileMenu.hidden = !opening;
+  topProfileButton.setAttribute("aria-expanded", String(opening));
+});
+document.addEventListener("click", event => {
+  if (topProfileMenu && !event.target.closest(".top-profile-wrap")) {
+    topProfileMenu.hidden = true;
+    topProfileButton?.setAttribute("aria-expanded", "false");
+  }
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && topProfileMenu) {
+    topProfileMenu.hidden = true;
+    topProfileButton?.setAttribute("aria-expanded", "false");
+  }
+});
+$("topMyProfile")?.addEventListener("click", () => {
+  topProfileMenu.hidden = true;
+  topProfileButton?.setAttribute("aria-expanded", "false");
+  if (dashboard?.classList.contains("account-hidden")) {
+    $("topAccountAccess")?.click();
+    $("authShell")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  } else $("dashboard")?.scrollIntoView({ behavior: "smooth", block: "start" });
+});
+$("topAccountAccess")?.addEventListener("click", () => {
+  topProfileMenu.hidden = true;
+  topProfileButton?.setAttribute("aria-expanded", "false");
+  if (!authShell?.classList.contains("account-hidden")) $("authShell")?.scrollIntoView({ behavior: "smooth", block: "start" });
+});
+$("topSearchButton")?.addEventListener("click", () => {
+  $("builderSearch")?.focus({ preventScroll: true });
+  $("builderSearch")?.scrollIntoView({ behavior: "smooth", block: "center" });
+});
+
 if (!configured) {
   show(setupNotice, true);
   setupNotice.innerHTML = '<div class="tool-kicker">ONE-TIME BACKEND SETUP REQUIRED</div><h2 style="font-family:Oxanium">Almost ready.</h2><p class="account-muted">The account interface is installed, but it needs BrightForge’s Supabase project URL and public anon/publishable key. The setup instructions are in <b>supabase-schema.sql</b> and <b>supabase-config.js</b> in the website repository. Do not put a service_role key here.</p>';
