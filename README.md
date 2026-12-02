@@ -14,3 +14,10 @@ Responsive static website with a dark, pixel-inspired visual theme.
 
 ## Free hosting
 This static site can be hosted on GitHub Pages or Cloudflare Pages using a free platform-provided subdomain.
+
+## Community Hub
+- `community.html` — official announcements/changelog and member feedback.
+- `community.js` — Supabase-backed updates, feedback submissions and owner moderation.
+- `community-hub-migration.sql` — database tables and row-level security policies required by the Community Hub.
+
+The Community Hub requires the migration to be run once in the Supabase SQL Editor. The owner account (profile username `Azzurone`) can publish updates and respond to feedback. Visitors can read published updates; signed-in builders can submit and track their own feedback.
