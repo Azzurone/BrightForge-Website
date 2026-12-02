@@ -242,3 +242,12 @@ with check (exists (
   select 1 from public.profiles
   where profiles.id = auth.uid() and lower(profiles.username) = 'azzurone'
 ));
+
+
+-- Application tracking + reviewer feedback (safe to run more than once).
+alter table public.builder_applications
+  add column if not exists reviewer_feedback text not null default '' check (char_length(reviewer_feedback) <= 1000),
+  add column if not exists reviewed_at timestamptz;
+
+revoke update on public.builder_applications from authenticated;
+grant update (status, reviewer_feedback, reviewed_at) on public.builder_applications to authenticated;
