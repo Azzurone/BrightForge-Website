@@ -131,3 +131,95 @@ if(window.matchMedia("(hover:hover) and (pointer:fine)").matches && !window.matc
     button.addEventListener("pointerleave",()=>{button.style.transform=""});
   });
 }
+
+
+// VERSION 11 — interactive builder workshop
+(() => {
+  const ideas = [
+    "Build a welcoming riverside village with a bridge, market square and public paths.",
+    "Design a mountain-side library with hidden reading rooms and a lookout tower.",
+    "Create a botanical greenhouse with themed gardens for different biomes.",
+    "Build a small harbour town with docks, warehouses, a lighthouse and homes.",
+    "Design a grand railway station that connects two distant towns.",
+    "Create a peaceful cliffside monastery with gardens and winding stairways.",
+    "Build a community festival ground with stalls, a stage and decorative lighting.",
+    "Design a woodland cabin settlement where every home has a unique shape.",
+    "Create a ruined fortress being reclaimed by nature, with a story told through details.",
+    "Build a civic town hall with a plaza, clock tower and notice board.",
+    "Design a desert oasis with shaded streets, water features and a caravan stop.",
+    "Create a large custom treehouse network connected by bridges and platforms."
+  ];
+  const output = document.getElementById("challengeOutput");
+  const generate = document.getElementById("generateChallenge");
+  const copy = document.getElementById("copyChallenge");
+  const status = document.getElementById("challengeStatus");
+  let currentIdea = "";
+  if (generate && output) {
+    generate.addEventListener("click", () => {
+      let next = ideas[Math.floor(Math.random() * ideas.length)];
+      if (ideas.length > 1 && next === currentIdea) next = ideas[(ideas.indexOf(next) + 1) % ideas.length];
+      currentIdea = next;
+      output.textContent = next;
+      copy.disabled = false;
+      status.textContent = "A new idea, ready for your world.";
+    });
+  }
+  if (copy) {
+    copy.addEventListener("click", async () => {
+      if (!currentIdea) return;
+      try {
+        await navigator.clipboard.writeText(currentIdea);
+        status.textContent = "Copied to clipboard.";
+      } catch {
+        status.textContent = "Copy isn't available here — select the idea text to copy it.";
+      }
+    });
+  }
+
+  const checklist = document.getElementById("joinChecklist");
+  const progressBar = document.getElementById("checkProgressBar");
+  const progressText = document.getElementById("checkProgressText");
+  const reset = document.getElementById("resetChecklist");
+  const storageKey = "brightforge-join-checklist-v1";
+  if (checklist && progressBar && progressText) {
+    const boxes = [...checklist.querySelectorAll('input[type="checkbox"]')];
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(storageKey) || "{}") || {}; } catch {}
+    boxes.forEach(box => { box.checked = saved[box.value] === true; });
+    const update = () => {
+      const done = boxes.filter(box => box.checked).length;
+      progressBar.style.width = (done / boxes.length * 100) + "%";
+      progressText.textContent = done + " of " + boxes.length + " complete";
+      const state = {};
+      boxes.forEach(box => state[box.value] = box.checked);
+      try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch {}
+    };
+    boxes.forEach(box => box.addEventListener("change", update));
+    if (reset) reset.addEventListener("click", () => {
+      boxes.forEach(box => box.checked = false);
+      update();
+    });
+    update();
+  }
+
+  const lightbox = document.getElementById("galleryLightbox");
+  const lightboxImage = document.getElementById("lightboxImage");
+  const lightboxCaption = document.getElementById("lightboxCaption");
+  const closeLightbox = document.getElementById("closeLightbox");
+  if (lightbox && lightboxImage) {
+    document.querySelectorAll(".gallery-item img, .hero-image img").forEach(img => {
+      img.addEventListener("click", () => {
+        lightboxImage.src = img.currentSrc || img.src;
+        lightboxImage.alt = img.alt;
+        const caption = img.closest("figure")?.querySelector("figcaption b") ||
+          img.closest(".hero-image")?.querySelector(".image-caption b");
+        lightboxCaption.textContent = caption?.textContent || img.alt;
+        lightbox.showModal();
+      });
+    });
+    closeLightbox?.addEventListener("click", () => lightbox.close());
+    lightbox.addEventListener("click", event => {
+      if (event.target === lightbox) lightbox.close();
+    });
+  }
+})();
