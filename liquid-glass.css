@@ -182,3 +182,13 @@ input,select,textarea{background:rgba(5,13,27,.32)!important;backdrop-filter:blu
 .bf-optical-surface.hero-image img,.bf-optical-surface.gallery-item img{z-index:1!important}
 .bf-optical-surface.hero-image .image-caption,.bf-optical-surface.hero-image .image-arrow,.bf-optical-surface.gallery-item figcaption{z-index:4!important}
 @supports not (backdrop-filter:blur(1px)){.bf-optical-surface{background:rgba(24,40,64,.88)!important}}
+
+
+/* LIQUID GLASS v3 — WebGL/GLSL optical surface layer */
+.bf-webgl-glass{position:relative!important;isolation:isolate!important;overflow:hidden!important}
+.bf-optics-canvas{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:block!important;z-index:1!important;pointer-events:none!important;mix-blend-mode:screen!important;opacity:.86!important;border-radius:inherit!important}
+.bf-webgl-glass>*:not(.bf-optics-canvas){position:relative!important;z-index:2!important}
+.bf-webgl-glass:after{z-index:0!important}
+.bf-webgl-glass.bf-glass-lit{border-color:rgba(255,255,255,.72)!important}
+@media(prefers-reduced-motion:reduce){.bf-optics-canvas{opacity:.52!important}}
+@media(prefers-reduced-transparency:reduce){.bf-optics-canvas{display:none!important}}
