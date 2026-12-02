@@ -356,3 +356,19 @@ main,footer{
 .achievement-chip strong{font:700 11px Oxanium;color:#a9e2ff}
 .achievement-chip small{font-size:10px;color:#a5b2bc}
 @media(max-width:650px){.builder-results{grid-template-columns:1fr}.discover-search{flex-direction:column}}
+
+
+/* ACCOUNT TOPBAR: QUICK SEARCH + INTERACTIVE PROFILE */
+.account-topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:16px}
+.top-profile-wrap{position:relative;flex:0 0 auto}
+.top-profile-button{width:42px;height:42px;border-radius:50%;border:1px solid #67c5f477;background:linear-gradient(145deg,#25475a,#122532);color:#bceaff;font-size:25px;display:grid;place-items:center;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s}
+.top-profile-button:hover,.top-profile-button[aria-expanded="true"]{transform:translateY(-2px);border-color:var(--blue);box-shadow:0 0 22px #67c5f433}
+.top-profile-menu{position:absolute;top:52px;left:0;width:220px;padding:8px;background:#14232ef2;backdrop-filter:blur(20px);border:1px solid #8bdcff44;box-shadow:0 18px 45px #0008;display:grid;gap:3px}
+.top-profile-menu[hidden]{display:none}
+.top-profile-menu a{padding:12px 13px;font-size:10px;font-weight:800;letter-spacing:1px;color:#eaf7ff;transition:background .2s,color .2s}
+.top-profile-menu a:hover{background:#67c5f422;color:#8edaff}
+.account-top-actions{margin-left:auto;display:flex;align-items:center;gap:12px}
+.top-search-button{display:inline-flex;align-items:center;gap:8px;padding:11px 15px;border:1px solid #67c5f477;background:#142b39;color:#c9efff;font-size:10px;font-weight:800;letter-spacing:1px;transition:.2s}
+.top-search-button span{font-size:21px;line-height:10px}
+.top-search-button:hover{background:#1c4054;border-color:var(--blue);transform:translateY(-1px)}
+@media(max-width:650px){.account-topbar{gap:9px;padding:12px 14px}.account-topbar .brand{font-size:11px}.account-topbar .brand-mark{width:32px;height:32px}.account-top-actions{gap:7px}.top-search-button{padding:10px 11px;font-size:9px}.account-top-actions .nav-cta{display:none}.top-profile-button{width:38px;height:38px}.top-profile-menu{width:205px}}
