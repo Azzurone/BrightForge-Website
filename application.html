@@ -60,6 +60,9 @@
 <p id="applicationMessage" class="account-message" role="status" aria-live="polite"></p>
 </form>
 </section>
+<section id="applicationTracking" class="application-panel" hidden>
+<div class="tool-kicker">YOUR APPLICATION</div><h2>APPLICATION <span>TRACKER.</span></h2><div id="applicationTrackingContent"></div>
+</section>
 <section id="applicationSubmitted" class="application-panel application-success" hidden>
 <div class="success-mark">✓</div><div class="eyebrow">APPLICATION RECEIVED</div><h2>THANKS FOR <span>APPLYING.</span></h2>
 <p>Your application has been securely submitted. The BrightForge team will review it. Keep an eye on your Discord messages for updates.</p>
@@ -68,6 +71,8 @@
 <section id="applicationAdmin" class="application-panel" hidden>
 <div class="tool-kicker">PRIVATE TEAM AREA</div><h2>APPLICATION <span>INBOX.</span></h2>
 <p class="account-muted">Only the BrightForge owner account can see this review panel.</p>
+<div class="application-admin-overview" id="applicationAdminStats"></div>
+<div class="application-admin-toolbar"><input id="applicationAdminSearch" type="search" placeholder="Search builder, Discord or Minecraft name"><select id="applicationAdminFilter"><option value="all">ALL STATUSES</option><option value="pending">PENDING</option><option value="under_review">UNDER REVIEW</option><option value="accepted">ACCEPTED</option><option value="rejected">REJECTED</option></select></div>
 <div id="applicationAdminList" class="application-admin-list">Loading applications…</div>
 </section>
 </main>
