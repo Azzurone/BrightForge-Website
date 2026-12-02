@@ -89,7 +89,7 @@ async function init(){
   setHidden(authPanel,true);
   const {data:existing,error:existingError}=await supabase.from("builder_applications").select("*").eq("user_id",user.id).order("created_at",{ascending:false}).limit(1).maybeSingle();
   if(existingError){setHidden(formPanel,false);message("Could not load your application status: "+existingError.message,true);}
-  else if(existing&&["pending","under_review","accepted"].includes(existing.status)){renderTracking(existing);}
+  else if(existing){renderTracking(existing);}
   else setHidden(formPanel,false);
   if((data.username||"").toLowerCase()==="azzurone")await loadAdminApplications();
 }
@@ -104,7 +104,7 @@ form?.addEventListener("submit",async event=>{
   const {data,error}=await supabase.from("builder_applications").insert(payload).select("*").single();
   $("appSubmit").disabled=false;
   if(error){message(error.code==="23505"?"You already have an application waiting for review.":error.message,true);return;}
-  setHidden(formPanel,true);renderTracking(data);setHidden(submittedPanel,false);
+  setHidden(formPanel,true);setHidden(submittedPanel,true);renderTracking(data);
   if((profile.username||"").toLowerCase()==="azzurone")await loadAdminApplications();
 });
 init();
