@@ -181,7 +181,7 @@ async function loadPublicProfile(username) {
   show(authShell, false);
   show(dashboard, false);
   show(publicProfile, true);
-  const { data, error } = await supabase.from("profiles").select("username,display_name,minecraft_java,minecraft_bedrock,bio,avatar_url,banner_url,build_images").eq("username", username.toLowerCase()).single();
+  const { data, error } = await supabase.from("profiles").select("id,username,display_name,minecraft_java,minecraft_bedrock,bio,avatar_url,banner_url,build_images").eq("username", username.toLowerCase()).single();
   if (error || !data) {
     $("publicName").textContent = "Builder not found";
     $("publicUsername").textContent = "This profile may not exist.";
@@ -190,6 +190,11 @@ async function loadPublicProfile(username) {
   }
   $("publicName").textContent = data.display_name;
   $("publicUsername").textContent = "@" + data.username;
+  const publicBadge = $("publicMembershipBadge");
+  if (publicBadge) {
+    const { data: publicMembership } = await supabase.from("public_membership_badges").select("plan").eq("user_id", data.id).maybeSingle();
+    publicBadge.hidden = publicMembership?.plan !== "forge_x";
+  }
   $("publicBio").textContent = data.bio || "This builder hasn't added a bio yet.";
   $("publicJava").textContent = data.minecraft_java || "Not provided";
   $("publicBedrock").textContent = data.minecraft_bedrock || "Not provided";
