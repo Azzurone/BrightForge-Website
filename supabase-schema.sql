@@ -216,7 +216,7 @@ where status in ('pending','under_review');
 drop policy if exists "Builders can submit their own applications" on public.builder_applications;
 create policy "Builders can submit their own applications"
 on public.builder_applications for insert to authenticated
-with check (auth.uid() = user_id);
+with check (auth.uid() = user_id and status = 'pending');
 
 drop policy if exists "Builders can view their own applications" on public.builder_applications;
 create policy "Builders can view their own applications"
