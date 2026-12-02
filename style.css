@@ -599,3 +599,26 @@ main,footer{
 .application-admin-actions select{background:#14232e;color:white;border:1px solid #405361;padding:12px}
 .application-admin-actions button{cursor:pointer}
 @media(max-width:650px){.application-main{padding:55px 16px 75px}.application-grid{grid-template-columns:1fr}.application-meta{gap:10px}.application-panel{padding:22px 17px}.application-progress{font-size:8px}.application-admin-heading{align-items:flex-start;flex-direction:column}}
+
+/* Application tracking and reviewer dashboard */
+.application-tracking-status{display:flex;align-items:center;gap:14px;padding:18px 20px;margin:20px 0;background:#0d1922;border:1px solid #67c5f455}
+.application-tracking-status strong{display:block;font:800 22px Oxanium;color:#eaf7ff;margin-top:4px}
+.application-tracking-status small,.application-review-feedback small{font:700 9px Oxanium;letter-spacing:1.4px;color:var(--blue)}
+.tracking-dot{width:12px;height:12px;border-radius:50%;background:#67c5f4;box-shadow:0 0 16px #67c5f4}
+.application-tracking-status.accepted{border-color:#65dca588}.application-tracking-status.accepted .tracking-dot{background:#65dca5;box-shadow:0 0 16px #65dca5}
+.application-tracking-status.rejected{border-color:#ff929288}.application-tracking-status.rejected .tracking-dot{background:#ff9292;box-shadow:0 0 16px #ff9292}
+.application-tracking-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:24px 0}
+.tracking-step{display:flex;align-items:center;gap:9px;padding:12px;background:#0d1922;border:1px solid #ffffff18;color:#8296a2;font:700 10px Oxanium}
+.tracking-step b{display:grid;place-items:center;width:25px;height:25px;border:1px solid #526573;border-radius:50%}
+.tracking-step.complete{color:#c9edff;border-color:#67c5f477}.tracking-step.complete b{background:#67c5f422;border-color:var(--blue);color:var(--blue)}
+.application-review-feedback{padding:17px;background:#67c5f40c;border-left:2px solid var(--blue);margin:20px 0}
+.application-review-feedback p{color:#d6e5ec;font-size:13px;line-height:1.8;white-space:pre-wrap}
+.application-admin-overview{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:20px 0}
+.application-stat{padding:15px;background:#0d1922;border:1px solid #ffffff20}
+.application-stat small{display:block;color:#93a9b6;font:700 8px Oxanium;letter-spacing:1px}
+.application-stat strong{display:block;color:#edf8ff;font:800 27px Oxanium;margin-top:6px}
+.application-admin-toolbar{display:grid;grid-template-columns:1fr 190px;gap:10px;margin:20px 0}
+.application-admin-toolbar input,.application-admin-toolbar select,.application-review-input{width:100%;min-width:0;padding:13px;background:#0d1922;color:#edf8ff;border:1px solid #405361;font:500 12px Inter}
+.application-review-input{display:block;margin-top:15px;resize:vertical;line-height:1.6}
+.application-admin-actions{margin-top:12px}
+@media(max-width:650px){.application-admin-overview{grid-template-columns:repeat(2,minmax(0,1fr))}.application-admin-toolbar{grid-template-columns:1fr}.application-tracking-steps{grid-template-columns:1fr}.tracking-step{padding:9px}}
