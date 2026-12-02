@@ -1,0 +1,193 @@
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./supabase-config.js";
+
+const $ = (id) => document.getElementById(id);
+const configured = SUPABASE_URL.startsWith("https://") &&
+  !SUPABASE_URL.includes("YOUR_SUPABASE") &&
+  SUPABASE_ANON_KEY.length > 20 &&
+  !SUPABASE_ANON_KEY.includes("YOUR_SUPABASE");
+
+const setupNotice = $("accountSetupNotice");
+const authShell = $("authShell");
+const dashboard = $("dashboard");
+const publicProfile = $("publicProfile");
+const authMessage = $("authMessage");
+const profileMessage = $("profileMessage");
+let supabase = null;
+let currentUser = null;
+
+function message(target, text, isError = false) {
+  if (!target) return;
+  target.textContent = text;
+  target.style.color = isError ? "#ffadad" : "#8edaff";
+}
+function show(element, visible) { element?.classList.toggle("account-hidden", !visible); }
+function safeAvatar(url, container, fallback) {
+  container.replaceChildren();
+  if (url && /^https:\/\//i.test(url)) {
+    const img = document.createElement("img");
+    img.src = url;
+    img.alt = "Player avatar";
+    img.referrerPolicy = "no-referrer";
+    img.onerror = () => { container.textContent = fallback; };
+    container.append(img);
+  } else container.textContent = fallback;
+}
+function initials(name) {
+  return (name || "BF").trim().split(/\s+/).slice(0,2).map(part => part[0]).join("").toUpperCase() || "BF";
+}
+function switchTab(tab) {
+  const login = tab === "login";
+  $("loginTab").setAttribute("aria-selected", String(login));
+  $("signupTab").setAttribute("aria-selected", String(!login));
+  show($("loginForm"), login);
+  show($("signupForm"), !login);
+  message(authMessage, "");
+}
+$("loginTab").addEventListener("click", () => switchTab("login"));
+$("signupTab").addEventListener("click", () => switchTab("signup"));
+
+function displayAuth() {
+  show(authShell, true);
+  show(dashboard, false);
+  show(publicProfile, false);
+}
+function renderProfile(profile) {
+  $("dashboardName").textContent = profile.display_name || "BrightForge Builder";
+  $("dashboardUsername").textContent = "@" + profile.username;
+  $("profileDisplayName").value = profile.display_name || "";
+  $("profileUsername").value = profile.username || "";
+  $("profileJava").value = profile.minecraft_java || "";
+  $("profileBedrock").value = profile.minecraft_bedrock || "";
+  $("profileAvatarUrl").value = profile.avatar_url || "";
+  $("profileBio").value = profile.bio || "";
+  safeAvatar(profile.avatar_url, $("dashboardAvatar"), initials(profile.display_name));
+  const url = new URL("account.html", window.location.href);
+  url.searchParams.set("user", profile.username);
+  $("publicProfileLink").href = url.toString();
+}
+async function loadOwnProfile() {
+  if (!currentUser) return displayAuth();
+  const { data, error } = await supabase.from("profiles").select("*").eq("id", currentUser.id).single();
+  if (error) {
+    displayAuth();
+    message(authMessage, "We couldn't load your profile. Check that the BrightForge database setup has been completed.", true);
+    return;
+  }
+  show(authShell, false);
+  show(publicProfile, false);
+  show(dashboard, true);
+  renderProfile(data);
+}
+async function loadPublicProfile(username) {
+  show(authShell, false);
+  show(dashboard, false);
+  show(publicProfile, true);
+  const { data, error } = await supabase.from("profiles").select("username,display_name,minecraft_java,minecraft_bedrock,bio,avatar_url").eq("username", username.toLowerCase()).single();
+  if (error || !data) {
+    $("publicName").textContent = "Builder not found";
+    $("publicUsername").textContent = "This profile may not exist.";
+    ["publicBio","publicJava","publicBedrock"].forEach(id => $(id).textContent = "—");
+    return;
+  }
+  $("publicName").textContent = data.display_name;
+  $("publicUsername").textContent = "@" + data.username;
+  $("publicBio").textContent = data.bio || "This builder hasn't added a bio yet.";
+  $("publicJava").textContent = data.minecraft_java || "Not provided";
+  $("publicBedrock").textContent = data.minecraft_bedrock || "Not provided";
+  safeAvatar(data.avatar_url, $("publicAvatar"), initials(data.display_name));
+}
+
+if (!configured) {
+  show(setupNotice, true);
+  setupNotice.innerHTML = '<div class="tool-kicker">ONE-TIME BACKEND SETUP REQUIRED</div><h2 style="font-family:Oxanium">Almost ready.</h2><p class="account-muted">The account interface is installed, but it needs BrightForge’s Supabase project URL and public anon/publishable key. The setup instructions are in <b>supabase-schema.sql</b> and <b>supabase-config.js</b> in the website repository. Do not put a service_role key here.</p>';
+  displayAuth();
+  [...document.querySelectorAll("#authShell input, #authShell button")].forEach(control => control.disabled = true);
+} else {
+  supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  const requestedUser = new URLSearchParams(location.search).get("user");
+  if (requestedUser) await loadPublicProfile(requestedUser);
+  const { data: { session } } = await supabase.auth.getSession();
+  currentUser = session?.user || null;
+  if (!requestedUser) {
+    if (currentUser) await loadOwnProfile();
+    else displayAuth();
+  }
+  supabase.auth.onAuthStateChange((_event, sessionNow) => {
+    currentUser = sessionNow?.user || null;
+    if (!new URLSearchParams(location.search).has("user")) {
+      if (currentUser) loadOwnProfile();
+      else displayAuth();
+    }
+  });
+
+  $("signupForm").addEventListener("submit", async event => {
+    event.preventDefault();
+    const username = $("signupUsername").value.trim().toLowerCase();
+    const displayName = $("signupDisplayName").value.trim();
+    const email = $("signupEmail").value.trim();
+    const password = $("signupPassword").value;
+    if (!/^[a-z0-9_]{3,20}$/.test(username)) return message(authMessage, "Username must be 3–20 characters: letters, numbers or underscores.", true);
+    message(authMessage, "Creating your account…");
+    const { data, error } = await supabase.auth.signUp({
+      email, password,
+      options: { data: { username, display_name: displayName }, emailRedirectTo: new URL("account.html", location.href).toString() }
+    });
+    if (error) return message(authMessage, error.message, true);
+    if (data.session) {
+      currentUser = data.user;
+      await loadOwnProfile();
+    } else {
+      message(authMessage, "Account created. Check your inbox for the confirmation email, then come back here to log in.");
+      switchTab("login");
+    }
+  });
+
+  $("loginForm").addEventListener("submit", async event => {
+    event.preventDefault();
+    message(authMessage, "Logging in…");
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email: $("loginEmail").value.trim(),
+      password: $("loginPassword").value
+    });
+    if (error) return message(authMessage, error.message, true);
+    currentUser = data.user;
+    await loadOwnProfile();
+  });
+
+  $("forgotPassword").addEventListener("click", async () => {
+    const email = $("loginEmail").value.trim();
+    if (!email) return message(authMessage, "Enter your email address first.", true);
+    const redirectTo = new URL("account.html", location.href).toString();
+    const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo });
+    message(authMessage, error ? error.message : "If an account exists for that email, a password reset link has been sent.", !!error);
+  });
+
+  $("profileForm").addEventListener("submit", async event => {
+    event.preventDefault();
+    if (!currentUser) return displayAuth();
+    const username = $("profileUsername").value.trim().toLowerCase();
+    const avatar = $("profileAvatarUrl").value.trim();
+    if (!/^[a-z0-9_]{3,20}$/.test(username)) return message(profileMessage, "Username must be 3–20 characters: letters, numbers or underscores.", true);
+    if (avatar && !/^https:\/\//i.test(avatar)) return message(profileMessage, "Avatar URL must start with https://", true);
+    message(profileMessage, "Saving your profile…");
+    const updates = {
+      id: currentUser.id, username,
+      display_name: $("profileDisplayName").value.trim(),
+      minecraft_java: $("profileJava").value.trim(),
+      minecraft_bedrock: $("profileBedrock").value.trim(),
+      avatar_url: avatar,
+      bio: $("profileBio").value.trim()
+    };
+    const { data, error } = await supabase.from("profiles").upsert(updates).select().single();
+    if (error) return message(profileMessage, error.message.includes("profiles_username_key") ? "That profile username is already taken." : error.message, true);
+    renderProfile(data);
+    message(profileMessage, "Profile saved successfully.");
+  });
+
+  $("signOut").addEventListener("click", async () => {
+    const { error } = await supabase.auth.signOut();
+    if (error) message(profileMessage, error.message, true);
+    else { currentUser = null; displayAuth(); }
+  });
+}
