@@ -42,6 +42,9 @@ function switchTab(tab) {
   $("signupTab").setAttribute("aria-selected", String(!login));
   show($("loginForm"), login);
   show($("signupForm"), !login);
+  show($("recoveryForm"), false);
+  show($("loginTab"), true);
+  show($("signupTab"), true);
   message(authMessage, "");
 }
 $("loginTab").addEventListener("click", () => switchTab("login"));
@@ -113,6 +116,27 @@ if (!configured) {
     if (currentUser) await loadOwnProfile();
     else displayAuth();
   }
+  const hashParams = new URLSearchParams(location.hash.slice(1));
+  if (hashParams.get("type") === "recovery") {
+    show(authShell, true);
+    show($("loginForm"), false);
+    show($("signupForm"), false);
+    show($("loginTab"), false);
+    show($("signupTab"), false);
+    show($("recoveryForm"), true);
+    message(authMessage, "Choose a new password for your BrightForge account.");
+  }
+  $("recoveryForm").addEventListener("submit", async event => {
+    event.preventDefault();
+    const password = $("recoveryPassword").value;
+    if (password.length < 8) return message(authMessage, "Use at least 8 characters.", true);
+    const { error } = await supabase.auth.updateUser({ password });
+    if (error) return message(authMessage, error.message, true);
+    history.replaceState(null, "", location.pathname);
+    switchTab("login");
+    message(authMessage, "Your password has been updated. You can now log in.");
+  });
+
   supabase.auth.onAuthStateChange((_event, sessionNow) => {
     currentUser = sessionNow?.user || null;
     if (!new URLSearchParams(location.search).has("user")) {
@@ -138,8 +162,8 @@ if (!configured) {
       currentUser = data.user;
       await loadOwnProfile();
     } else {
-      message(authMessage, "Account created. Check your inbox for the confirmation email, then come back here to log in.");
       switchTab("login");
+      message(authMessage, "Account created. Check your inbox for the confirmation email, then come back here to log in.");
     }
   });
 
