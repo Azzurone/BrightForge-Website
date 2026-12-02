@@ -1,84 +1,84 @@
-/* BrightForge optical glass renderer — WebGL specular/reflection layer.
-   CSS backdrop-filter supplies the live backdrop blur; this shader adds a
-   continuously-lit optical surface with Fresnel edges and chromatic glints. */
+/* BrightForge WebGL Liquid Glass optics.
+   GLSL renders animated Fresnel rims, environment reflections and subtle spectral dispersion.
+   CSS backdrop-filter supplies the live DOM backdrop; the shader supplies the optical surface. */
 (() => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const finePointer = matchMedia("(hover:hover) and (pointer:fine)").matches;
-  const selector = ".topbar,.nav-cta,.button,.tool-card,.intro-grid>div,.private-note,.steps,.challenge-output,.checklist,.application-panel,.account-panel,.account-card,.profile-card,.membership-card,.build-submit-panel,.community-build-card,.hero-image,.gallery-item,.faq-item,.application-stat";
-  const targets = [...document.querySelectorAll(selector)].slice(0, 22);
-  if (!targets.length) return;
-  const vertex = `attribute vec2 p; varying vec2 v; void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}`;
-  const fragment = `
-    precision highp float;
-    varying vec2 v;
-    uniform vec2 resolution;
-    uniform vec2 pointer;
-    uniform float time;
-    uniform float hover;
+  const coarse = matchMedia("(pointer: coarse)").matches;
+  const selectors = [
+    ".topbar", ".nav-cta", ".button", ".tool-card", ".intro-grid > div",
+    ".private-note", ".steps", ".application-panel", ".account-panel",
+    ".account-card", ".profile-card", ".membership-card", ".build-submit-panel",
+    ".community-build-card", ".application-admin-card", ".build-admin-item",
+    ".hero-image", ".gallery-item", ".application-progress",
+    ".application-tracking-status", ".application-review-feedback"
+  ].join(",");
+  const vertex = `attribute vec2 p; varying vec2 uv; void main(){uv=p*.5+.5;gl_Position=vec4(p,0.,1.);}`;
+  const fragment = `precision highp float;
+    varying vec2 uv; uniform vec2 resolution; uniform vec2 pointer; uniform float time;
+    uniform float radius; uniform float intensity;
     float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+    float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+      return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+1.),f.x),f.y);}
     void main(){
-      vec2 uv=v; vec2 px=1.0/resolution;
-      float edge=min(min(uv.x,1.0-uv.x),min(uv.y,1.0-uv.y));
-      float rim=1.0-smoothstep(0.0,0.035,edge);
-      float inner=1.0-smoothstep(0.0,0.12,edge);
-      vec2 lightPos=mix(vec2(.18,.94),pointer,hover);
-      float d=length((uv-lightPos)*vec2(1.0,.78));
-      float broad=exp(-d*d*9.0);
-      float streak=exp(-pow((uv.y-(.82-uv.x*.48+sin(time*.22)*.025))/.035,2.0));
-      float sweep=exp(-pow((uv.x-(.08+mod(time*.035,1.2)))/.018,2.0))*smoothstep(.15,.7,uv.y);
-      float grain=hash(floor(gl_FragCoord.xy*.5)+floor(time*3.0))-.5;
-      float fresnel=pow(1.0-clamp(edge*15.0,0.0,1.0),2.2);
-      float a=clamp(rim*.43+fresnel*.18+broad*.12*hover+streak*.075+sweep*.055+grain*.008,0.0,.62);
-      vec3 cool=vec3(.67,.84,1.0), warm=vec3(1.0,.83,.91);
-      vec3 col=mix(cool,warm,smoothstep(.15,.95,uv.x));
-      col+=vec3(.22,.38,.56)*broad*.55;
-      col+=vec3(.42,.20,.34)*sweep*.35;
-      col+=vec3(.18,.42,.58)*fresnel*.35;
-      gl_FragColor=vec4(col,a);
+      vec2 q=uv; vec2 px=1./resolution;
+      float edge=min(min(q.x,1.-q.x),min(q.y,1.-q.y));
+      float rim=1.-smoothstep(.002,.075,edge);
+      float top=smoothstep(.92,.995,q.y);
+      vec2 delta=q-pointer;
+      float spot=exp(-dot(delta*vec2(1.25,1.7),delta*vec2(1.25,1.7))*15.);
+      float sweep=pow(max(0.,1.-abs(q.x-q.y*.62-.12-sin(time*.22)*.08)*5.),7.);
+      float n=noise(q*vec2(18.,12.)+time*.025);
+      float fresnel=pow(1.-clamp(edge*5.2,0.,1.),2.2);
+      vec3 spectral=vec3(.66,.84,1.)*smoothstep(.2,.95,q.y)+vec3(.34,.62,1.)*rim;
+      vec3 col=spectral*(.12+rim*.40+fresnel*.12)+vec3(1.)*(spot*.44+sweep*.12+top*.09);
+      col+=vec3(.30,.52,.82)*n*.035;
+      float alpha=(rim*.36+fresnel*.12+spot*.30+sweep*.10+top*.055)*intensity;
+      gl_FragColor=vec4(col,alpha);
     }`;
-  let program=null, buffer=null, gl=null, raf=0, start=performance.now(), items=[];
-  const first=targets.find(el=>el.getBoundingClientRect().width>0);
-  if(!first)return;
-  const probe=document.createElement("canvas");
-  gl=probe.getContext("webgl",{alpha:true,antialias:false,premultipliedAlpha:false});
-  if(!gl)return;
-  const compile=(type,source)=>{const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s};
-  try{
-    program=gl.createProgram();gl.attachShader(program,compile(gl.VERTEX_SHADER,vertex));gl.attachShader(program,compile(gl.FRAGMENT_SHADER,fragment));gl.linkProgram(program);
-    if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
-  }catch(e){console.warn("BrightForge glass shader unavailable",e);return;}
-  const pos=gl.getAttribLocation(program,"p"),res=gl.getUniformLocation(program,"resolution"),ptr=gl.getUniformLocation(program,"pointer"),tm=gl.getUniformLocation(program,"time"),hov=gl.getUniformLocation(program,"hover");
-  buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
-  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.useProgram(program);gl.enableVertexAttribArray(pos);gl.vertexAttribPointer(pos,2,gl.FLOAT,false,0,0);
-  const setup=el=>{
-    if(el.dataset.bfOptical==="1")return;
-    el.dataset.bfOptical="1";el.classList.add("bf-optical-surface");
-    const c=document.createElement("canvas");c.className="bf-optical-canvas";c.setAttribute("aria-hidden","true");el.prepend(c);
-    const item={el,c,hover:0,x:.5,y:.85,w:0,h:0,dpr:1};items.push(item);
-    if(finePointer){
-      el.addEventListener("pointermove",e=>{const r=el.getBoundingClientRect();item.x=(e.clientX-r.left)/r.width;item.y=1-(e.clientY-r.top)/r.height;item.hover=1;});
-      el.addEventListener("pointerleave",()=>{item.hover=0;});
+  function shader(gl,type,source){const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){gl.deleteShader(s);return null;}return s;}
+  function mount(el){
+    if(el.dataset.bfOptics) return;
+    el.dataset.bfOptics="1";el.classList.add("bf-webgl-glass");
+    const canvas=document.createElement("canvas");canvas.className="bf-optics-canvas";canvas.setAttribute("aria-hidden","true");
+    el.prepend(canvas);
+    const gl=canvas.getContext("webgl",{alpha:true,antialias:true,premultipliedAlpha:false,powerPreference:"low-power"});
+    if(!gl){canvas.remove();el.classList.remove("bf-webgl-glass");return;}
+    const vs=shader(gl,gl.VERTEX_SHADER,vertex),fs=shader(gl,gl.FRAGMENT_SHADER,fragment);
+    if(!vs||!fs){canvas.remove();return;}
+    const program=gl.createProgram();gl.attachShader(program,vs);gl.attachShader(program,fs);gl.linkProgram(program);
+    if(!gl.getProgramParameter(program,gl.LINK_STATUS)){canvas.remove();return;}
+    const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]),gl.STATIC_DRAW);
+    gl.useProgram(program);const loc=gl.getAttribLocation(program,"p");gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+    const uniforms={resolution:gl.getUniformLocation(program,"resolution"),pointer:gl.getUniformLocation(program,"pointer"),time:gl.getUniformLocation(program,"time"),intensity:gl.getUniformLocation(program,"intensity")};
+    let px=.5,py=.5,raf=0,visible=true,last=0;
+    const resize=()=>{const r=el.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,coarse?1.25:1.7);canvas.width=Math.max(1,Math.round(r.width*dpr));canvas.height=Math.max(1,Math.round(r.height*dpr));gl.viewport(0,0,canvas.width,canvas.height);};
+    const draw=t=>{if(!visible||document.hidden)return;if(reduce&&last)return;if(t-last<(coarse?50:32)){raf=requestAnimationFrame(draw);return;}last=t;
+      gl.uniform2f(uniforms.resolution,canvas.width,canvas.height);gl.uniform2f(uniforms.pointer,px,py);
+      gl.uniform1f(uniforms.time,reduce?0:t*.001);gl.uniform1f(uniforms.intensity,coarse?.58:.82);
+      gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLES,0,6);
+      if(!reduce)raf=requestAnimationFrame(draw);
+    };
+    el.addEventListener("pointermove",e=>{const r=el.getBoundingClientRect();px=(e.clientX-r.left)/r.width;py=1-(e.clientY-r.top)/r.height;},{passive:true});
+    el.addEventListener("pointerleave",()=>{px=.5;py=.82;},{passive:true});
+    if("IntersectionObserver"in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible&&!reduce){last=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(draw);}else cancelAnimationFrame(raf);}).observe(el);
+    new ResizeObserver(resize).observe(el);resize();raf=requestAnimationFrame(draw);
+  }
+  function attach(){
+    const all=[...document.querySelectorAll(selectors)];
+    const cap=coarse?5:9;
+    all.slice(0,cap).forEach(mount);
+    // Keep the existing pointer-tracked SVG micro-warp as a fallback layer.
+    if(!document.getElementById("bf-glass-defs")){
+      const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.id="bf-glass-defs";svg.setAttribute("aria-hidden","true");
+      svg.style.cssText="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none";
+      svg.innerHTML='<filter id="bf-glass-warp" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency=".018 .026" numOctaves="2" seed="8" result="grain"/><feDisplacementMap in="SourceGraphic" in2="grain" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter>';document.body.prepend(svg);
     }
-  };
-  targets.forEach(setup);
-  const resize=item=>{
-    const r=item.el.getBoundingClientRect();if(!r.width||!r.height)return false;
-    const dpr=Math.min(devicePixelRatio||1,1.5),w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);
-    if(item.c.width!==w||item.c.height!==h){item.c.width=w;item.c.height=h;item.dpr=dpr;}
-    item.w=w;item.h=h;return true;
-  };
-  const draw=now=>{
-    gl.useProgram(program);gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.enableVertexAttribArray(pos);gl.vertexAttribPointer(pos,2,gl.FLOAT,false,0,0);
-    for(const it of items){
-      if(!it.el.isConnected||!resize(it))continue;
-      gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,it.w,it.h);
-      gl.uniform2f(res,it.w,it.h);gl.uniform2f(ptr,it.x,it.y);gl.uniform1f(tm,(now-start)/1000);gl.uniform1f(hov,it.hover);
-      gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
-    }
-    if(!reduce)raf=requestAnimationFrame(draw);
-  };
-  draw(performance.now());
-  if(!reduce)raf=requestAnimationFrame(draw);
-  document.addEventListener("visibilitychange",()=>{if(document.hidden)cancelAnimationFrame(raf);else if(!reduce)raf=requestAnimationFrame(draw);});
-  window.addEventListener("resize",()=>{items.forEach(resize);},{passive:true});
+    all.forEach(el=>{if(el.dataset.bfGlassPointer)return;el.dataset.bfGlassPointer="1";
+      el.addEventListener("pointermove",e=>{const r=el.getBoundingClientRect();el.style.setProperty("--bf-x",((e.clientX-r.left)/r.width*100)+"%");el.style.setProperty("--bf-y",((e.clientY-r.top)/r.height*100)+"%");el.classList.add("bf-glass-lit");},{passive:true});
+      el.addEventListener("pointerleave",()=>el.classList.remove("bf-glass-lit"),{passive:true});
+      el.addEventListener("focusin",()=>el.classList.add("bf-glass-lit"));el.addEventListener("focusout",()=>el.classList.remove("bf-glass-lit"));
+    });
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",attach,{once:true});else attach();
 })();
