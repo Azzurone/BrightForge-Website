@@ -1,5 +1,5 @@
 const $=id=>document.getElementById(id);
-const TEXTURE_BASE="https://mcasset.cloud/26.1.2/assets/minecraft/textures/block/";
+const TEXTURE_BASE="https://assets.mcasset.cloud/26.1.2/assets/minecraft/textures/block/";
 const blockSets={
 medieval:[["Stone Bricks","stone_bricks"],["Spruce Planks","spruce_planks"],["Deepslate Tiles","deepslate_tiles"],["Mossy Cobblestone","mossy_cobblestone"],["Dark Oak Planks","dark_oak_planks"],["Cobblestone","cobblestone"],["Andesite","andesite"],["Spruce Trapdoor","spruce_trapdoor"],["Moss Block","moss_block"]],
 modern:[["White Concrete","white_concrete"],["Smooth Quartz","smooth_quartz"],["Gray Concrete","gray_concrete"],["Blackstone","blackstone"],["Glass","glass"],["Polished Andesite","polished_andesite"],["Iron Block","iron_block"],["Sea Lantern","sea_lantern"],["Stripped Birch Log","stripped_birch_log"]],
