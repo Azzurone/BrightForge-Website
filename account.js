@@ -71,10 +71,29 @@ function renderProfile(profile) {
 }
 async function loadOwnProfile() {
   if (!currentUser) return displayAuth();
-  const { data, error } = await supabase.from("profiles").select("*").eq("id", currentUser.id).single();
+  let { data, error } = await supabase.from("profiles").select("*").eq("id", currentUser.id).single();
+
+  // Accounts created before the profiles table/trigger existed won't have a profile row.
+  // Create that missing row on first successful login.
+  if (error && error.code === "PGRST116") {
+    const metadata = currentUser.user_metadata || {};
+    const requested = String(metadata.username || "").trim().toLowerCase();
+    const username = /^[a-z0-9_]{3,20}$/.test(requested)
+      ? requested
+      : "builder_" + currentUser.id.replace(/-/g, "").slice(0, 12);
+    const displayName = String(metadata.display_name || "BrightForge Builder").trim().slice(0, 32) || "BrightForge Builder";
+    const created = await supabase.from("profiles").upsert({
+      id: currentUser.id,
+      username,
+      display_name: displayName
+    }, { onConflict: "id" }).select("*").single();
+    data = created.data;
+    error = created.error;
+  }
+
   if (error) {
     displayAuth();
-    message(authMessage, "We couldn't load your profile. Check that the BrightForge database setup has been completed.", true);
+    message(authMessage, "Profile setup failed: " + error.message + " (code: " + (error.code || "unknown") + "). Please send us this error text.", true);
     return;
   }
   show(authShell, false);
