@@ -276,3 +276,52 @@ main,footer{
  .faq-list summary{font-size:12px;padding:19px 2px}
  .faq-list details p{font-size:12px}
 }
+
+
+/* VERSION 12 — BrightForge account and player profile */
+.account-page{min-height:100vh;background:radial-gradient(ellipse at 80% 12%,#24536a55,transparent 42%),var(--bg)}
+.account-main{width:min(1080px,calc(100% - 40px));margin:0 auto;padding:76px 0 110px}
+.account-heading{text-align:center;margin:0 auto 34px;max-width:720px}
+.account-heading .eyebrow{justify-content:center}
+.account-heading h1{font:800 clamp(38px,6vw,68px)/1.02 Oxanium;letter-spacing:-2px;margin:18px 0}
+.account-heading h1 span{color:var(--blue)}
+.account-heading p{color:#aebdc7;font-size:13px;line-height:1.8}
+.account-shell{display:grid;grid-template-columns:.85fr 1.15fr;gap:18px;align-items:stretch}
+.account-aside,.account-panel{background:linear-gradient(145deg,#203744ed,#14232dee);border:1px solid #ffffff20;box-shadow:0 24px 70px #0005;clip-path:var(--panel-cut);padding:32px}
+.account-aside{display:flex;flex-direction:column;justify-content:space-between;min-height:510px}
+.account-aside h2{font:800 30px/1.08 Oxanium;margin:20px 0 12px}
+.account-aside p,.account-aside li{color:#aebdc7;font-size:12px;line-height:1.9}
+.account-aside ul{padding-left:18px}
+.account-aside .account-mark{font:800 38px Oxanium;color:var(--blue);letter-spacing:2px}
+.account-panel{min-width:0}
+.account-tabs{display:flex;gap:8px;border-bottom:1px solid #ffffff20;padding-bottom:16px;margin-bottom:24px}
+.account-tabs button{background:#ffffff09;color:#aebdc7;border:1px solid #ffffff15;padding:11px 16px;font:700 10px Oxanium;letter-spacing:1px;cursor:pointer}
+.account-tabs button[aria-selected=true]{background:#67c5f426;color:#fff;border-color:#67c5f477}
+.account-form{display:grid;gap:14px}
+.account-form label{display:grid;gap:7px;color:#c9d8e1;font:700 10px Oxanium;letter-spacing:1px}
+.account-form input,.account-form textarea{width:100%;border:1px solid #ffffff25;background:#0b1822;color:#f3f6f8;padding:14px 15px;font:13px Inter;outline:none;border-radius:2px}
+.account-form input:focus,.account-form textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #67c5f41c}
+.account-form textarea{min-height:90px;resize:vertical;line-height:1.6}
+.account-form .button{border:0;justify-content:center;cursor:pointer;margin-top:5px}
+.account-message{min-height:22px;color:#8edaff;font-size:11px;line-height:1.6;margin:14px 0 0}
+.account-muted{color:#8195a2;font-size:10px;line-height:1.7}
+.account-hidden{display:none!important}
+.account-dashboard{display:grid;gap:18px}
+.profile-top{display:flex;align-items:center;gap:17px;padding-bottom:20px;border-bottom:1px solid #ffffff20}
+.profile-avatar{width:76px;height:76px;flex:0 0 76px;border:1px solid #67c5f477;background:#0b1822;display:grid;place-items:center;overflow:hidden;color:var(--blue);font:800 24px Oxanium}
+.profile-avatar img{width:100%;height:100%;object-fit:cover}
+.profile-top h2{font:800 23px Oxanium;margin:0 0 5px}
+.profile-top p{margin:0;color:#9db0bc;font-size:11px}
+.profile-public-link{color:var(--blue);font:700 9px Oxanium;letter-spacing:1px;word-break:break-all}
+.account-actions{display:flex;gap:10px;flex-wrap:wrap}
+.account-actions button{cursor:pointer}
+.account-secondary{background:transparent;color:#d7e0e6;border:1px solid #50616e;padding:13px 16px;font:700 9px Oxanium;letter-spacing:1px}
+.public-profile{max-width:760px;margin:0 auto}
+.public-profile .account-panel{padding:clamp(22px,5vw,42px)}
+.public-profile .profile-top{align-items:flex-start}
+.public-profile .profile-avatar{width:100px;height:100px;flex-basis:100px;font-size:30px}
+.public-field{padding:17px 0;border-bottom:1px solid #ffffff17}
+.public-field small{display:block;color:var(--blue);font:700 9px Oxanium;letter-spacing:1.4px;margin-bottom:7px}
+.public-field p{margin:0;color:#d7e3e9;font-size:13px;line-height:1.8;overflow-wrap:anywhere}
+.account-footer{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;padding:25px 5vw;border-top:1px solid #ffffff13;color:#8295a2;font:700 9px Oxanium;letter-spacing:1px}
+@media(max-width:760px){.account-main{padding:48px 0 75px}.account-shell{grid-template-columns:1fr}.account-aside{min-height:unset;padding:23px}.account-panel{padding:23px}.account-aside ul{margin-bottom:0}.account-heading{margin-bottom:25px}}
