@@ -7,7 +7,7 @@
 <title>BrightForge Accounts — Player Profiles</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="style.css?v=14">
 </head>
 <body class="account-page">
 <header class="topbar">
@@ -21,6 +21,14 @@
 <p>Create your player identity, connect your Minecraft name and share the builds you're proud of. Your email stays private; only your profile details are public.</p>
 </div>
 <div id="accountSetupNotice" class="account-panel account-hidden" role="status"></div>
+<section class="discover-section account-panel">
+  <div class="eyebrow">THE BRIGHTFORGE COMMUNITY</div>
+  <h2>FIND A <span>BUILDER.</span></h2>
+  <p class="account-muted">Search public player profiles by username or display name.</p>
+  <div class="discover-search"><input id="builderSearch" type="search" maxlength="40" placeholder="Search builders…"><button id="builderSearchButton" class="button primary" type="button">SEARCH ↗</button></div>
+  <div id="builderSearchStatus" class="account-muted" aria-live="polite">Search for a builder to get started.</div>
+  <div id="builderSearchResults" class="builder-results"></div>
+</section>
 <section id="authShell" class="account-shell">
 <aside class="account-aside">
 <div><div class="account-mark">BF / PLAYER ID</div><h2>YOUR BUILDS.<br>YOUR IDENTITY.</h2><p>A home for your BrightForge community identity. Make a profile, add your Minecraft usernames and let other builders discover your work.</p></div>
@@ -65,6 +73,7 @@
 <label>UPLOAD AVATAR<input id="avatarUpload" type="file" accept="image/png,image/jpeg,image/webp"></label>
 <label>PROFILE BANNER IMAGE URL<input id="profileBannerUrl" type="url" maxlength="500" placeholder="https://... (optional)"></label>
 <label>UPLOAD PROFILE BANNER<input id="bannerUpload" type="file" accept="image/png,image/jpeg,image/webp"></label>
+<div class="public-field"><small>YOUR BUILDER MILESTONES</small><div id="dashboardAchievements" class="achievement-list"></div></div>
 <div class="portfolio-editor"><div class="tool-kicker">YOUR BUILD PORTFOLIO</div><p class="account-muted">Upload up to 6 images of builds you are proud of. Use screenshots you have permission to share.</p><label>ADD BUILD IMAGES<input id="buildUploads" type="file" accept="image/png,image/jpeg,image/webp" multiple></label><div id="buildPreview" class="build-preview"></div></div>
 <label>ABOUT ME<textarea id="profileBio" maxlength="240" placeholder="Tell the community a little about your building style..."></textarea></label>
 <button class="button primary" type="submit">SAVE PROFILE <span>✓</span></button>
@@ -78,7 +87,7 @@
 <div class="account-panel">
 <div class="profile-banner" id="publicBanner"></div>
 <div class="profile-top"><div class="profile-avatar" id="publicAvatar">BF</div><div><h2 id="publicName">Builder</h2><p id="publicUsername">@builder</p></div></div>
-<div class="public-field"><small>BUILD PORTFOLIO</small><div id="publicBuilds" class="public-builds"></div></div>
+<div class="public-field"><small>ACHIEVEMENTS</small><div id="publicAchievements" class="achievement-list"></div></div>
 <div class="public-field"><small>BUILD PORTFOLIO</small><div id="publicBuilds" class="public-builds"></div></div>
 <div class="public-field"><small>ABOUT THE BUILDER</small><p id="publicBio"></p></div>
 <div class="public-field"><small>MINECRAFT JAVA</small><p id="publicJava"></p></div>
@@ -88,6 +97,6 @@
 </section>
 </main>
 <footer class="account-footer"><span>BRIGHTFORGE SMP · PLAYER ACCOUNTS</span><a href="https://discord.gg/WDc3c9wrBf" target="_blank" rel="noopener">COMMUNITY DISCORD ↗</a></footer>
-<script type="module" src="account.js?v=4"></script>
+<script type="module" src="account.js?v=5"></script>
 </body>
 </html>
