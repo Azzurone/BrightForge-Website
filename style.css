@@ -495,3 +495,31 @@ main,footer{
 .membership-featured ul{color:#e5dcc7}
 .membership-status{white-space:normal}
 .membership-featured .membership-status{border-color:#d9ad4f88;color:#f1cf7a}
+
+
+/* HARD OVERRIDE: ETERNAL MUST READ AS GOLD, INCLUDING MOBILE */
+.membership-home-grid>.membership-home-card.membership-home-featured{
+  background:linear-gradient(145deg,#493817 0%,#302713 52%,#211b10 100%) !important;
+  border:1.5px solid #f0c45e !important;
+  box-shadow:inset 0 0 0 1px #f7df9b35,inset 0 0 65px #e6b94a24,0 14px 38px #0005 !important;
+}
+.membership-home-grid>.membership-home-card.membership-home-featured h3,
+.membership-home-grid>.membership-home-card.membership-home-featured h3 span{color:#ffdc83 !important}
+.membership-home-grid>.membership-home-card.membership-home-featured .tool-kicker,
+.membership-home-grid>.membership-home-card.membership-home-featured .membership-home-price{color:#f3d99c !important}
+.membership-home-grid>.membership-home-card.membership-home-featured ul{color:#f4e8c9 !important}
+.membership-home-grid>.membership-home-card.membership-home-featured .button.primary{
+  background:linear-gradient(110deg,#f7d77e,#c58b2d) !important;
+  color:#241a08 !important;border:1px solid #ffe6a6 !important;
+}
+.membership-section .membership-grid>.membership-card.membership-featured{
+  background:linear-gradient(145deg,#493817 0%,#302713 52%,#211b10 100%) !important;
+  border:1.5px solid #f0c45e !important;
+  box-shadow:inset 0 0 0 1px #f7df9b35,inset 0 0 60px #e6b94a24,0 14px 38px #0005 !important;
+}
+.membership-section .membership-grid>.membership-card.membership-featured h3,
+.membership-section .membership-grid>.membership-card.membership-featured h3 span{color:#ffdc83 !important}
+.membership-section .membership-grid>.membership-card.membership-featured .tool-kicker,
+.membership-section .membership-grid>.membership-card.membership-featured .membership-price{color:#f3d99c !important}
+.membership-section .membership-grid>.membership-card.membership-featured ul{color:#f4e8c9 !important}
+.membership-section .membership-grid>.membership-card.membership-featured .membership-status{border-color:#e9c15d !important;color:#ffdc83 !important}
