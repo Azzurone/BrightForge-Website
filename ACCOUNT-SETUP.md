@@ -42,3 +42,13 @@ Create a test account, confirm the email, log in, edit the profile, then open th
 - Accounts are separate from server applications. Creating a website account does not grant Minecraft server access.
 - Avatar support currently uses an HTTPS image URL; image uploads are not configured.
 - This is a community profile system, not a payment or membership system.
+
+
+## 6. Enable the Community Hub
+1. Open the Supabase Dashboard for the same project.
+2. Open **SQL Editor → New query**.
+3. Copy and run the complete `community-hub-migration.sql` file from this repository.
+4. Open `community.html` on the published site. Everyone can read published announcements; signed-in builders can send feedback and track replies.
+5. Sign in with the BrightForge owner profile (`Azzurone`) to see the private publishing and feedback-review tools.
+
+The migration uses row-level security. Builders can read only their own feedback; only the owner profile can review all submissions and publish announcements. Do not add a Supabase service-role key to the website.
