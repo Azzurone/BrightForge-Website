@@ -129,9 +129,19 @@ async function loadMembership() {
     status.textContent = "You currently have a free BrightForge account. You can support the community when memberships open.";
     return;
   }
-  name.textContent = data.plan === "forge_eternal" ? "FORGE ETERNAL" : "FORGE PLUS";
-  status.textContent = data.plan === "forge_eternal" ? "Lifetime supporter membership · Active" :
-    "Forge Plus membership · Active" + (data.expires_at ? " · Renews/ends " + new Date(data.expires_at).toLocaleDateString() : "");
+  const membershipCard = name.closest(".membership-account-card");
+  membershipCard?.classList.toggle("forge-x-active", data.plan === "forge_x");
+  membershipCard?.classList.toggle("forge-eternal-active", data.plan === "forge_eternal");
+  if (data.plan === "forge_x") {
+    name.textContent = "FORGEX";
+    status.textContent = "Private owner membership · Active · Reserved for Azzurone";
+  } else if (data.plan === "forge_eternal") {
+    name.textContent = "FORGE ETERNAL";
+    status.textContent = "Lifetime supporter membership · Active";
+  } else {
+    name.textContent = "FORGE PLUS";
+    status.textContent = "Forge Plus membership · Active" + (data.expires_at ? " · Renews/ends " + new Date(data.expires_at).toLocaleDateString() : "");
+  }
 }
 
 async function loadOwnProfile() {
