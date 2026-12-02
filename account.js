@@ -110,6 +110,30 @@ function renderProfile(profile) {
   url.searchParams.set("user", profile.username);
   $("publicProfileLink").href = url.toString();
 }
+
+async function loadMembership() {
+  const name = $("membershipPlanName");
+  const status = $("membershipStatusText");
+  if (!currentUser || !name || !status) return;
+  const { data, error } = await supabase.from("memberships")
+    .select("plan,status,expires_at")
+    .eq("user_id", currentUser.id)
+    .maybeSingle();
+  if (error) {
+    name.textContent = "FREE BUILDER";
+    status.textContent = "Membership status will appear here once membership records are enabled.";
+    return;
+  }
+  if (!data || data.status !== "active") {
+    name.textContent = "FREE BUILDER";
+    status.textContent = "You currently have a free BrightForge account. You can support the community when memberships open.";
+    return;
+  }
+  name.textContent = data.plan === "forge_eternal" ? "FORGE ETERNAL" : "FORGE PLUS";
+  status.textContent = data.plan === "forge_eternal" ? "Lifetime supporter membership · Active" :
+    "Forge Plus membership · Active" + (data.expires_at ? " · Renews/ends " + new Date(data.expires_at).toLocaleDateString() : "");
+}
+
 async function loadOwnProfile() {
   if (!currentUser) return displayAuth();
   let { data, error } = await supabase.from("profiles").select("*").eq("id", currentUser.id).single();
@@ -141,6 +165,7 @@ async function loadOwnProfile() {
   show(publicProfile, false);
   show(dashboard, true);
   renderProfile(data);
+  await loadMembership();
 }
 async function loadPublicProfile(username) {
   show(authShell, false);
