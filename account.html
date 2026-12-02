@@ -51,6 +51,7 @@
 </section>
 <section id="dashboard" class="account-panel account-hidden">
 <div class="account-dashboard">
+<div class="profile-banner" id="dashboardBanner"></div>
 <div class="profile-top">
 <div class="profile-avatar" id="dashboardAvatar">BF</div>
 <div><h2 id="dashboardName">Your profile</h2><p id="dashboardUsername">@username</p><a class="profile-public-link" id="publicProfileLink" href="#">VIEW PUBLIC PROFILE ↗</a></div>
@@ -60,7 +61,11 @@
 <label>PROFILE USERNAME<input id="profileUsername" minlength="3" maxlength="20" pattern="[A-Za-z0-9_]{3,20}" required></label>
 <label>MINECRAFT JAVA USERNAME<input id="profileJava" maxlength="32" placeholder="Optional"></label>
 <label>MINECRAFT BEDROCK GAMERTAG<input id="profileBedrock" maxlength="32" placeholder="Optional"></label>
-<label>AVATAR IMAGE URL<input id="profileAvatarUrl" type="url" maxlength="500" placeholder="https://... (optional)"></label>\n<label>UPLOAD AVATAR<input id="avatarUpload" type="file" accept="image/png,image/jpeg,image/webp"></label>\n<label>PROFILE BANNER IMAGE URL<input id="profileBannerUrl" type="url" maxlength="500" placeholder="https://... (optional)"></label>\n<label>UPLOAD PROFILE BANNER<input id="bannerUpload" type="file" accept="image/png,image/jpeg,image/webp"></label>\n<div class="portfolio-editor"><div class="tool-kicker">YOUR BUILD PORTFOLIO</div><p class="account-muted">Upload up to 6 images of builds you are proud of. Use screenshots you have permission to share.</p><label>ADD BUILD IMAGES<input id="buildUploads" type="file" accept="image/png,image/jpeg,image/webp" multiple></label><div id="buildPreview" class="build-preview"></div></div>
+<label>AVATAR IMAGE URL<input id="profileAvatarUrl" type="url" maxlength="500" placeholder="https://... (optional)"></label>
+<label>UPLOAD AVATAR<input id="avatarUpload" type="file" accept="image/png,image/jpeg,image/webp"></label>
+<label>PROFILE BANNER IMAGE URL<input id="profileBannerUrl" type="url" maxlength="500" placeholder="https://... (optional)"></label>
+<label>UPLOAD PROFILE BANNER<input id="bannerUpload" type="file" accept="image/png,image/jpeg,image/webp"></label>
+<div class="portfolio-editor"><div class="tool-kicker">YOUR BUILD PORTFOLIO</div><p class="account-muted">Upload up to 6 images of builds you are proud of. Use screenshots you have permission to share.</p><label>ADD BUILD IMAGES<input id="buildUploads" type="file" accept="image/png,image/jpeg,image/webp" multiple></label><div id="buildPreview" class="build-preview"></div></div>
 <label>ABOUT ME<textarea id="profileBio" maxlength="240" placeholder="Tell the community a little about your building style..."></textarea></label>
 <button class="button primary" type="submit">SAVE PROFILE <span>✓</span></button>
 </form>
@@ -71,8 +76,11 @@
 </section>
 <section id="publicProfile" class="public-profile account-hidden">
 <div class="account-panel">
+<div class="profile-banner" id="publicBanner"></div>
 <div class="profile-top"><div class="profile-avatar" id="publicAvatar">BF</div><div><h2 id="publicName">Builder</h2><p id="publicUsername">@builder</p></div></div>
-<div class="public-field"><small>BUILD PORTFOLIO</small><div id="publicBuilds" class="public-builds"></div></div>\n<div class="public-field"><small>ABOUT THE BUILDER</small><p id="publicBio"></p></div>
+<div class="public-field"><small>BUILD PORTFOLIO</small><div id="publicBuilds" class="public-builds"></div></div>
+<div class="public-field"><small>BUILD PORTFOLIO</small><div id="publicBuilds" class="public-builds"></div></div>
+<div class="public-field"><small>ABOUT THE BUILDER</small><p id="publicBio"></p></div>
 <div class="public-field"><small>MINECRAFT JAVA</small><p id="publicJava"></p></div>
 <div class="public-field"><small>MINECRAFT BEDROCK</small><p id="publicBedrock"></p></div>
 <p class="account-muted">BrightForge player profile · Email and account credentials are private.</p>
@@ -80,6 +88,6 @@
 </section>
 </main>
 <footer class="account-footer"><span>BRIGHTFORGE SMP · PLAYER ACCOUNTS</span><a href="https://discord.gg/WDc3c9wrBf" target="_blank" rel="noopener">COMMUNITY DISCORD ↗</a></footer>
-<script type="module" src="account.js?v=3"></script>
+<script type="module" src="account.js?v=4"></script>
 </body>
 </html>
