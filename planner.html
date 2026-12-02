@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101923">
+<meta name="description" content="Build in 3D with BrightForge's voxel planner. Place blocks, orbit your design and save blueprints.">
+<title>3D Build Planner — BrightForge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=26"><link rel="stylesheet" href="planner.css?v=1">
+</head>
+<body class="planner-page">
+<header class="topbar workshop-topbar">
+<a class="brand" href="index.html"><span class="brand-mark">BF</span><span>BRIGHTFORGE<small>3D PLANNER</small></span></a>
+<nav><a href="index.html">HOME</a><a href="tools.html">WORKSHOP</a><a href="studio.html">STUDIO</a><a href="gallery.html">GALLERY</a></nav>
+<a class="nav-cta" href="https://discord.gg/WDc3c9wrBf" target="_blank" rel="noopener noreferrer">COMMUNITY ↗</a>
+</header>
+<main class="planner-main">
+<section class="planner-intro"><div class="eyebrow">05 / DESIGN BEFORE YOU BUILD</div><h1>3D BUILD <span>PLANNER.</span></h1><p>Place blocks on a voxel grid, stack them into structures, orbit your design and save a blueprint in your browser.</p></section>
+<section class="planner-shell" aria-label="3D building editor">
+<aside class="planner-sidebar">
+<div class="planner-side-head"><span>BLOCK PALETTE</span><small id="selectedBlockLabel">STONE</small></div>
+<div class="planner-blocks" id="plannerBlocks"></div>
+<div class="planner-divider"></div>
+<label class="planner-field">BUILD NAME<input id="blueprintName" maxlength="50" value="Untitled build" placeholder="Name your build"></label>
+<div class="planner-actions">
+<button class="button primary" id="saveBlueprint" type="button">SAVE BUILD</button>
+<button class="button ghost" id="exportBlueprint" type="button">EXPORT JSON</button>
+<button class="button ghost" id="undoBlock" type="button">UNDO LAST</button>
+<button class="button ghost danger-button" id="clearBuild" type="button">CLEAR BUILD</button>
+</div>
+<p class="planner-help">Tap a block to select it. Tap the grid to place it. Tap an existing block to add one on the face you select. Use the right mouse button to remove a block, or switch to Eraser on touch screens.</p>
+<div class="planner-saved"><div class="planner-side-head"><span>SAVED BUILDS</span><small id="savedCount">0</small></div><div id="savedBlueprints" class="saved-blueprints"><p>No saved builds yet.</p></div></div>
+</aside>
+<div class="planner-workspace">
+<div class="planner-toolbar">
+<div class="planner-tools" role="group" aria-label="Editing tools"><button class="tool-mode active" data-mode="place" type="button">＋ PLACE</button><button class="tool-mode" data-mode="erase" type="button">⌫ ERASE</button></div>
+<div class="planner-view-actions"><button id="resetCamera" type="button">RESET VIEW</button><button id="toggleGrid" type="button" aria-pressed="true">GRID ON</button></div>
+</div>
+<div class="planner-canvas-wrap" id="plannerCanvasWrap"><div id="plannerCanvas" aria-label="Interactive 3D voxel building canvas"></div><div class="planner-hint" id="plannerHint">SELECT A BLOCK · TAP THE GRID TO PLACE</div><div class="planner-loading" id="plannerLoading">Loading 3D workspace…</div></div>
+<div class="planner-statusbar"><span id="blockTotal">0 BLOCKS PLACED</span><span>24 × 24 BUILD AREA · 24 BLOCKS HIGH</span><span id="plannerStatus" aria-live="polite">READY</span></div>
+</div>
+</section>
+<p class="planner-disclaimer">This is a browser-based planning preview, not a Minecraft world editor. The current version uses simplified block colours in the 3D viewport; saved blueprints export as JSON and do not automatically create a world or schematic file.</p>
+</main>
+<footer><a class="brand" href="index.html"><span class="brand-mark">BF</span><span>BRIGHTFORGE<small>SMP</small></span></a><span>BUILT FOR BUILDERS. MADE TO LAST.</span><a href="community.html">COMMUNITY HUB ↗</a><a href="https://discord.gg/WDc3c9wrBf" target="_blank" rel="noopener">DISCORD ↗</a></footer>
+<script type="module" src="planner.js?v=1"></script>
+</body></html>
