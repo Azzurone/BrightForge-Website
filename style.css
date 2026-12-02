@@ -427,3 +427,22 @@ main,footer{
  .topbar>.header-quick-actions .header-profile-icon,.topbar>.header-quick-actions .header-search-icon{width:34px!important;height:34px!important;flex-basis:34px!important}
  .topbar>.menu-toggle{width:34px!important;height:34px!important;flex-basis:34px!important;font-size:19px!important}
 }
+
+
+/* MOBILE HEADER FINAL ALIGNMENT — pin actions to one row, never let them wrap */
+@media(max-width:680px){
+ .topbar{position:sticky!important;height:70px!important;min-height:70px!important;padding:0 12px!important;display:flex!important;align-items:center!important;flex-wrap:nowrap!important;overflow:visible!important}
+ .topbar>.brand{position:relative!important;z-index:5!important;order:1!important;flex:0 1 auto!important;max-width:calc(100% - 170px)!important;margin:0!important}
+ .topbar>.header-quick-actions{position:absolute!important;right:62px!important;top:50%!important;transform:translateY(-50%)!important;z-index:6!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-end!important;gap:7px!important;width:auto!important;height:42px!important;margin:0!important;padding:0!important;white-space:nowrap!important}
+ .topbar>.header-quick-actions .header-profile-icon,.topbar>.header-quick-actions .header-search-icon{position:static!important;display:grid!important;place-items:center!important;visibility:visible!important;opacity:1!important;transform:none!important;float:none!important;width:36px!important;height:36px!important;flex:0 0 36px!important;border-radius:50%!important;background:linear-gradient(145deg,#24485c,#142a38)!important;color:#dff5ff!important}
+ .topbar>.header-quick-actions .nav-cta{display:none!important;visibility:hidden!important}
+ .topbar>.menu-toggle{position:absolute!important;right:12px!important;top:50%!important;transform:translateY(-50%)!important;z-index:7!important;display:grid!important;place-items:center!important;width:38px!important;height:38px!important;flex:0 0 38px!important;margin:0!important;padding:0!important}
+ .topbar>nav#nav{order:9!important}
+}
+@media(max-width:390px){
+ .topbar>.header-quick-actions{right:56px!important;gap:4px!important}
+ .topbar>.header-quick-actions .header-profile-icon,.topbar>.header-quick-actions .header-search-icon{width:32px!important;height:32px!important;flex-basis:32px!important}
+ .topbar>.menu-toggle{right:9px!important;width:35px!important;height:35px!important}
+ .topbar>.brand>span:last-child{font-size:9px!important;letter-spacing:1.3px!important}
+ .topbar>.brand .brand-mark{width:32px!important;height:32px!important}
+}
