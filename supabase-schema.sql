@@ -251,3 +251,45 @@ alter table public.builder_applications
 
 revoke update on public.builder_applications from authenticated;
 grant update (status, reviewer_feedback, reviewed_at) on public.builder_applications to authenticated;
+
+
+
+-- BrightForge community build gallery.
+create table if not exists public.community_builds (
+ id uuid primary key default gen_random_uuid(),
+ user_id uuid not null references auth.users(id) on delete cascade,
+ title text not null check (char_length(title) between 3 and 60),
+ category text not null check (category in ('Medieval','Modern','Fantasy','Terraforming','Interior','Redstone','Other')),
+ description text not null check (char_length(description) between 10 and 400),
+ image_url text not null check (image_url ~ '^https://'),
+ status text not null default 'pending' check (status in ('pending','approved','rejected')),
+ created_at timestamptz not null default now()
+);
+alter table public.community_builds enable row level security;
+grant select,insert,update on public.community_builds to authenticated;
+grant select on public.community_builds to anon;
+drop policy if exists "Public can view approved community builds" on public.community_builds;
+create policy "Public can view approved community builds" on public.community_builds for select to anon,authenticated using (status='approved');
+drop policy if exists "Builders can view own community build submissions" on public.community_builds;
+create policy "Builders can view own community build submissions" on public.community_builds for select to authenticated using (auth.uid()=user_id);
+drop policy if exists "Azzurone can view all community build submissions" on public.community_builds;
+create policy "Azzurone can view all community build submissions" on public.community_builds for select to authenticated using (exists(select 1 from public.profiles p where p.id=auth.uid() and lower(p.username)='azzurone'));
+drop policy if exists "Builders can submit own community builds" on public.community_builds;
+create policy "Builders can submit own community builds" on public.community_builds for insert to authenticated with check (auth.uid()=user_id and status='pending');
+drop policy if exists "Azzurone can moderate community builds" on public.community_builds;
+create policy "Azzurone can moderate community builds" on public.community_builds for update to authenticated using (exists(select 1 from public.profiles p where p.id=auth.uid() and lower(p.username)='azzurone')) with check (exists(select 1 from public.profiles p where p.id=auth.uid() and lower(p.username)='azzurone'));
+create table if not exists public.build_likes (
+ build_id uuid not null references public.community_builds(id) on delete cascade,
+ user_id uuid not null references auth.users(id) on delete cascade,
+ created_at timestamptz not null default now(),
+ primary key(build_id,user_id)
+);
+alter table public.build_likes enable row level security;
+grant select,insert,delete on public.build_likes to authenticated;
+grant select on public.build_likes to anon;
+drop policy if exists "Anyone can view build appreciation counts" on public.build_likes;
+create policy "Anyone can view build appreciation counts" on public.build_likes for select to anon,authenticated using (exists(select 1 from public.community_builds b where b.id=build_id and b.status='approved'));
+drop policy if exists "Builders can appreciate approved builds once" on public.build_likes;
+create policy "Builders can appreciate approved builds once" on public.build_likes for insert to authenticated with check (auth.uid()=user_id and exists(select 1 from public.community_builds b where b.id=build_id and b.status='approved'));
+drop policy if exists "Builders can remove their own appreciation" on public.build_likes;
+create policy "Builders can remove their own appreciation" on public.build_likes for delete to authenticated using (auth.uid()=user_id);
