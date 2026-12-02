@@ -128,3 +128,24 @@ drop policy if exists "Builders delete their own BrightForge media" on storage.o
 create policy "Builders delete their own BrightForge media"
 on storage.objects for delete to authenticated
 using (bucket_id = 'brightforge-media' and (storage.foldername(name))[1] = auth.uid()::text);
+
+
+-- BrightForge membership records. Only trusted server-side administration may grant or change memberships.
+create table if not exists public.memberships (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  plan text not null check (plan in ('forge_plus','forge_eternal')),
+  status text not null default 'active' check (status in ('active','cancelled','expired','pending')),
+  started_at timestamptz not null default now(),
+  expires_at timestamptz,
+  updated_at timestamptz not null default now(),
+  constraint eternal_has_no_expiry check (plan <> 'forge_eternal' or expires_at is null)
+);
+
+alter table public.memberships enable row level security;
+grant select on table public.memberships to authenticated;
+drop policy if exists "Builders can view their own membership" on public.memberships;
+create policy "Builders can view their own membership"
+on public.memberships for select to authenticated
+using (auth.uid() = user_id);
+-- Deliberately no client INSERT/UPDATE/DELETE grants or policies.
+-- A trusted adult-managed payment backend/admin process must verify payment before granting a membership.
