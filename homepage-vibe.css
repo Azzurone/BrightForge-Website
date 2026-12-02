@@ -1,0 +1,42 @@
+/* Homepage atmosphere + live dispatch */
+.world-dispatch{position:relative;overflow:hidden;background:linear-gradient(115deg,#14232e 0%,#101b25 58%,#142b38 100%);border-top:1px solid #ffffff12;border-bottom:1px solid #ffffff12}
+.world-dispatch:before{content:"";position:absolute;width:520px;height:520px;border:1px solid #67c5f410;border-radius:50%;right:-180px;top:-260px;box-shadow:0 0 0 55px #67c5f407,0 0 0 110px #67c5f405;pointer-events:none}
+.dispatch-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,5vw,72px);position:relative}
+.dispatch-feature{min-height:330px;padding:34px;position:relative;overflow:hidden;background:linear-gradient(145deg,#1d3544,#12222d 72%);border:1px solid #8bcff322;box-shadow:0 24px 65px #0003;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.dispatch-feature:after{content:"";position:absolute;inset:auto -70px -140px auto;width:300px;height:300px;border:1px solid #67c5f426;border-radius:50%;box-shadow:0 0 0 35px #67c5f40a,0 0 0 70px #67c5f408;pointer-events:none}
+.dispatch-feature .tool-kicker{color:#8ba8b9;display:flex;align-items:center;gap:9px}
+.dispatch-feature .tool-kicker i,.dispatch-live i{width:7px;height:7px;border-radius:50%;background:#65dca5;box-shadow:0 0 12px #65dca5;display:inline-block}
+.dispatch-feature h3{font:800 clamp(31px,4vw,48px)/1.02 Oxanium;letter-spacing:-1.5px;margin:25px 0 15px;position:relative;z-index:1}
+.dispatch-feature h3 span{color:var(--blue)}
+.dispatch-feature>p{max-width:390px;color:#aebdc7;font-size:13px;line-height:1.85;position:relative;z-index:1}
+.dispatch-feature .text-link{position:relative;z-index:1;margin-top:18px}
+.dispatch-orbit{position:absolute;right:-34px;top:25px;width:160px;height:160px;border:1px solid #67c5f41c;border-radius:50%;animation:dispatch-turn 36s linear infinite}
+.dispatch-orbit:before,.dispatch-orbit:after{content:"";position:absolute;inset:18px;border:1px solid #67c5f41b;border-radius:50%}
+.dispatch-orbit:after{inset:42px}
+.dispatch-orbit span{position:absolute;width:6px;height:6px;background:#67c5f4;border-radius:50%;box-shadow:0 0 15px #67c5f4}
+.dispatch-orbit span:nth-child(1){top:20px;left:30px}.dispatch-orbit span:nth-child(2){right:12px;top:85px}.dispatch-orbit span:nth-child(3){bottom:14px;left:65px}
+@keyframes dispatch-turn{to{transform:rotate(360deg)}}
+.dispatch-feed{border-top:1px solid #ffffff2b;display:flex;flex-direction:column;min-width:0}
+.dispatch-feed-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 0;color:#8fa4b2;font:700 9px Oxanium;letter-spacing:1.4px;border-bottom:1px solid #ffffff20}
+.dispatch-live{display:flex;align-items:center;gap:8px;color:#65dca5;font-size:8px}
+.home-updates{display:grid}
+.home-update{padding:21px 0;border-bottom:1px solid #ffffff18;animation:dispatch-in .55s both}
+.home-update:nth-child(2){animation-delay:.08s}.home-update:nth-child(3){animation-delay:.16s}
+@keyframes dispatch-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.home-update-meta{color:var(--blue);font:700 9px Oxanium;letter-spacing:1.2px}
+.home-update h3{font:700 18px Oxanium;margin:9px 0 7px}
+.home-update>p,.home-update-details p{font-size:12px;line-height:1.8;color:#aebbc4;margin:0}
+.home-update-details{margin-top:12px}
+.home-update-details summary{cursor:pointer;color:#d9e7ef;font:700 9px Oxanium;letter-spacing:1.2px;list-style:none}
+.home-update-details summary:after{content:"  +";color:var(--blue)}
+.home-update-details[open] summary:after{content:"  −"}
+.home-update-details p{padding-top:10px;white-space:pre-wrap}
+.dispatch-empty{padding:30px 0;color:#aebbc4}
+.dispatch-empty strong{display:block;color:#e5eef3;font:700 16px Oxanium;margin:10px 0}
+.dispatch-empty p,.dispatch-loading{font-size:12px;line-height:1.8;color:#9eafb9}
+.dispatch-empty-mark{font-size:20px;color:var(--blue)}
+.dispatch-all{display:flex;justify-content:space-between;align-items:center;padding:17px 0;color:var(--blue);font:700 9px Oxanium;letter-spacing:1.3px;margin-top:auto}
+.dispatch-all span{font-size:16px;transition:transform .25s}
+.dispatch-all:hover span{transform:translate(4px,-4px)}
+@media(max-width:760px){.dispatch-layout{grid-template-columns:1fr}.dispatch-feature{min-height:300px;padding:26px}.dispatch-orbit{right:-58px;top:0}.dispatch-feed{margin-top:5px}}
+@media(prefers-reduced-motion:reduce){.dispatch-orbit{animation:none}.home-update{animation:none}}
