@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101923">
+<meta name="description" content="Apply to join BrightForge SMP, a builders-first Minecraft community.">
+<title>Apply to BrightForge SMP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=23">
+</head>
+<body class="application-page">
+<div class="grain" aria-hidden="true"></div>
+<header class="topbar account-topbar">
+<a class="brand" href="index.html"><span class="brand-mark">BF</span><span>BRIGHTFORGE<small>SMP</small></span></a>
+<div class="account-top-actions"><a class="nav-cta" href="index.html">BACK TO WEBSITE ↗</a></div>
+</header>
+<main class="application-main">
+<section class="application-intro">
+<div class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</div>
+<h1>BUILDER <span>APPLICATION.</span></h1>
+<p>BrightForge is a builders-first SMP. Tell us about your Minecraft experience, show us what you enjoy creating, and let us know how you'd contribute to a shared world.</p>
+<div class="application-meta"><span>✦ FREE TO APPLY</span><span>✦ REVIEWED BY THE TEAM</span><span>✦ JAVA + BEDROCK</span></div>
+</section>
+<section id="applicationAuth" class="application-panel">
+<div class="tool-kicker">FIRST, YOUR BRIGHTFORGE ACCOUNT</div>
+<h2>LOG IN TO <span>CONTINUE.</span></h2>
+<p class="account-muted">Applications are linked to your BrightForge profile so the team can contact you through the Discord details you provide. Your email and password are never included in the application.</p>
+<a class="button primary" href="account.html">LOG IN / CREATE ACCOUNT <span>↗</span></a>
+</section>
+<section id="applicationFormPanel" class="application-panel" hidden>
+<div class="application-progress"><span>APPLICATION FORM</span><span>ABOUT 5 MINUTES</span></div>
+<form id="builderApplicationForm" class="application-form">
+<div class="application-section-title"><small>01 / PLAYER DETAILS</small><h2>WHO'S <span>APPLYING?</span></h2></div>
+<div class="application-grid">
+<label>BRIGHTFORGE USERNAME<input id="appProfileName" type="text" readonly></label>
+<label>DISCORD USERNAME<input id="appDiscord" maxlength="60" required placeholder="Your Discord username"></label>
+<label>MINECRAFT EDITION<select id="appEdition" required><option value="">Choose one</option><option>Java Edition</option><option>Bedrock Edition</option><option>Both Java and Bedrock</option></select></label>
+<label>JAVA USERNAME <small>(IF APPLICABLE)</small><input id="appJava" maxlength="32" placeholder="Minecraft Java name"></label>
+<label>BEDROCK GAMERTAG <small>(IF APPLICABLE)</small><input id="appBedrock" maxlength="32" placeholder="Minecraft gamertag"></label>
+</div>
+<div class="application-section-title"><small>02 / YOUR BUILDS</small><h2>SHOW US WHAT YOU <span>CREATE.</span></h2></div>
+<label>HOW WOULD YOU DESCRIBE YOUR BUILDING EXPERIENCE?
+<select id="appExperience" required><option value="">Choose one</option><option>I'm just getting started</option><option>Beginner — learning the basics</option><option>Intermediate — comfortable with detailed builds</option><option>Experienced — confident with large projects</option><option>Advanced — I enjoy complex, highly detailed builds</option></select></label>
+<label>WHAT DO YOU ENJOY BUILDING MOST?
+<select id="appStyle" required><option value="">Choose your favourite</option><option>Medieval / fantasy</option><option>Modern / contemporary</option><option>Organic / nature / landscaping</option><option>Japanese / Asian-inspired</option><option>Industrial / steampunk</option><option>Survival-friendly houses and towns</option><option>A bit of everything</option></select></label>
+<label>LINK TO YOUR BUILDS OR PORTFOLIO <small>(OPTIONAL)</small><input id="appPortfolio" type="url" maxlength="500" placeholder="https://..."><span class="field-hint">A link to screenshots or your BrightForge profile is perfect. Only share work you're allowed to show.</span></label>
+<label>DESCRIBE ONE BUILD YOU'RE PROUD OF <textarea id="appBuildStory" required minlength="30" maxlength="1200" rows="4" placeholder="What did you build, what inspired it, and what part was your favourite?"></textarea></label>
+<div class="application-section-title"><small>03 / COMMUNITY</small><h2>WHY <span>BRIGHTFORGE?</span></h2></div>
+<label>WHY WOULD YOU LIKE TO JOIN BRIGHTFORGE? <textarea id="appWhy" required minlength="30" maxlength="1200" rows="4" placeholder="Tell us what you're looking for in a builders-first SMP."></textarea></label>
+<label>HOW WOULD YOU CONTRIBUTE TO A SHARED WORLD? <textarea id="appTeamwork" required minlength="25" maxlength="1000" rows="3" placeholder="For example: town projects, roads, helping other builders, community builds..."></textarea></label>
+<label>HOW OFTEN DO YOU EXPECT TO PLAY?
+<select id="appActivity" required><option value="">Choose one</option><option>Most days</option><option>A few times a week</option><option>Mostly on weekends</option><option>My schedule varies</option></select></label>
+<div class="application-agreement">
+<label class="application-check"><input id="appRules" type="checkbox" required><span>I understand BrightForge is a community-focused survival server. I agree to respect other players, their builds, and the server rules if accepted.</span></label>
+<label class="application-check"><input id="appTruth" type="checkbox" required><span>I confirm that the information and build examples in this application are honest and represent my own work or clearly credited collaboration.</span></label>
+</div>
+<p class="application-privacy">Privacy: your answers are visible only to you and the BrightForge application reviewers. They are not shown on your public profile. Do not include your home address, phone number, passwords, or other private information.</p>
+<button class="button primary application-submit" id="appSubmit" type="submit">SUBMIT APPLICATION <span>✦</span></button>
+<p id="applicationMessage" class="account-message" role="status" aria-live="polite"></p>
+</form>
+</section>
+<section id="applicationSubmitted" class="application-panel application-success" hidden>
+<div class="success-mark">✓</div><div class="eyebrow">APPLICATION RECEIVED</div><h2>THANKS FOR <span>APPLYING.</span></h2>
+<p>Your application has been securely submitted. The BrightForge team will review it. Keep an eye on your Discord messages for updates.</p>
+<a class="button ghost" href="index.html">BACK TO BRIGHTFORGE ↗</a>
+</section>
+<section id="applicationAdmin" class="application-panel" hidden>
+<div class="tool-kicker">PRIVATE TEAM AREA</div><h2>APPLICATION <span>INBOX.</span></h2>
+<p class="account-muted">Only the BrightForge owner account can see this review panel.</p>
+<div id="applicationAdminList" class="application-admin-list">Loading applications…</div>
+</section>
+</main>
+<footer class="account-footer"><span>BRIGHTFORGE SMP · BUILDER APPLICATIONS</span><a href="https://discord.gg/WDc3c9wrBf" target="_blank" rel="noopener">COMMUNITY DISCORD ↗</a></footer>
+<script type="module" src="application.js?v=1"></script>
+</body></html>
