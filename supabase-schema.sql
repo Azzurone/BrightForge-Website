@@ -169,3 +169,16 @@ set plan = 'forge_x',
     status = 'active',
     expires_at = null,
     updated_at = now();
+
+
+-- Public display for the private ForgeX owner badge.
+-- This view exposes only the active ForgeX plan and account UUID; it does not
+-- expose emails, passwords, other membership records, or any write capability.
+create or replace view public.public_membership_badges
+with (security_barrier = true)
+as
+select user_id, plan
+from public.memberships
+where status = 'active' and plan = 'forge_x';
+
+grant select on public.public_membership_badges to anon, authenticated;
