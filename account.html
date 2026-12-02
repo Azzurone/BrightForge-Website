@@ -7,12 +7,13 @@
 <title>BrightForge Accounts — Player Profiles</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="style.css?v=15">
 </head>
 <body class="account-page">
-<header class="topbar">
+<header class="topbar account-topbar">
+<div class="top-profile-wrap"><button class="top-profile-button" id="topProfileButton" type="button" aria-label="Open profile menu" aria-expanded="false" title="Profile">♙</button><div class="top-profile-menu" id="topProfileMenu" hidden><a href="#dashboard" id="topMyProfile">MY PROFILE</a><a href="#authShell" id="topAccountAccess">LOG IN / CREATE ACCOUNT</a><a href="index.html">BACK TO WEBSITE</a></div></div>
 <a class="brand" href="index.html"><span class="brand-mark">BF</span><span>BRIGHTFORGE<small>SMP</small></span></a>
-<a class="nav-cta" href="index.html">BACK TO WEBSITE ↗</a>
+<div class="account-top-actions"><a class="top-search-button" href="#builderSearch" id="topSearchButton"><span>⌕</span> SEARCH BUILDERS</a><a class="nav-cta" href="index.html">BACK TO WEBSITE ↗</a></div>
 </header>
 <main class="account-main">
 <div class="account-heading">
@@ -97,6 +98,6 @@
 </section>
 </main>
 <footer class="account-footer"><span>BRIGHTFORGE SMP · PLAYER ACCOUNTS</span><a href="https://discord.gg/WDc3c9wrBf" target="_blank" rel="noopener">COMMUNITY DISCORD ↗</a></footer>
-<script type="module" src="account.js?v=6"></script>
+<script type="module" src="account.js?v=7"></script>
 </body>
 </html>
