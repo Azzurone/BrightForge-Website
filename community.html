@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101923">
+<meta name="description" content="BrightForge SMP announcements, changelog and community feedback.">
+<title>Community Hub — BrightForge SMP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=26">
+</head>
+<body class="community-page">
+<div class="grain" aria-hidden="true"></div>
+<header class="topbar account-topbar">
+<a class="brand" href="index.html"><img class="brand-logo" src="bf-logo.webp" alt="BrightForge BF logo"><span>BRIGHTFORGE<small>SMP</small></span></a>
+<div class="account-top-actions"><a class="nav-cta" href="account.html">MY ACCOUNT ↗</a><a class="nav-cta" href="index.html">BACK TO WEBSITE ↗</a></div>
+</header>
+<main class="community-main">
+<section class="community-intro">
+<div class="eyebrow">THE COMMUNITY BOARD</div>
+<h1>WHAT'S <span>HAPPENING.</span></h1>
+<p>Official news, world updates, events and a direct line to the BrightForge team.</p>
+<div class="community-shortcuts"><a class="button primary" href="#updates">LATEST UPDATES ↓</a><a class="button ghost" href="#feedback">SEND FEEDBACK ↓</a></div>
+</section>
+<section class="community-panel" id="updates">
+<div class="section-heading"><div><div class="eyebrow">OFFICIAL BRIGHTFORGE NEWS</div><h2>UPDATES & <span>ANNOUNCEMENTS.</span></h2></div><p class="heading-aside">The latest from<br>the BrightForge team.</p></div>
+<div id="updatesStatus" class="community-muted" role="status" aria-live="polite">Loading updates…</div>
+<div id="updatesList" class="updates-list"></div>
+</section>
+<section class="community-panel" id="feedback">
+<div class="section-heading"><div><div class="eyebrow">HELP SHAPE THE COMMUNITY</div><h2>IDEAS, BUGS & <span>FEEDBACK.</span></h2></div><p class="heading-aside">Tell us what's working,<br>and what needs attention.</p></div>
+<div id="feedbackAuthNotice" class="community-notice">Log in to your BrightForge account to send feedback and track your submissions. <a href="account.html">LOG IN / CREATE ACCOUNT ↗</a></div>
+<form id="feedbackForm" class="community-form" hidden>
+<label>FEEDBACK TYPE<select id="feedbackCategory" required><option value="Suggestion">Suggestion</option><option value="Bug report">Bug report</option><option value="Question">Question</option><option value="Other">Other</option></select></label>
+<label>SUBJECT<input id="feedbackTitle" maxlength="100" minlength="3" required placeholder="A short summary"></label>
+<label>DETAILS<textarea id="feedbackMessage" maxlength="2000" minlength="10" rows="5" required placeholder="Describe your suggestion, issue or question. Please don't include passwords or private contact details."></textarea></label>
+<button class="button primary" id="feedbackSubmit" type="submit">SEND TO THE TEAM ↗</button>
+<p id="feedbackFormStatus" class="community-muted" role="status" aria-live="polite"></p>
+</form>
+<div class="community-submissions">
+<h3 id="feedbackListHeading">YOUR FEEDBACK</h3>
+<div id="feedbackList" class="feedback-list"><p class="community-muted">Log in to see your submissions.</p></div>
+</div>
+</section>
+<section class="community-panel community-admin" id="communityAdmin" hidden>
+<div class="eyebrow">PRIVATE TEAM AREA</div><h2>COMMUNITY <span>CONTROL ROOM.</span></h2>
+<div class="community-admin-grid">
+<form id="announcementForm" class="community-form">
+<h3>PUBLISH AN UPDATE</h3>
+<label>TITLE<input id="updateTitle" maxlength="100" minlength="3" required></label>
+<label>TYPE<select id="updateCategory"><option>Announcement</option><option>Update</option><option>Event</option><option>Maintenance</option></select></label>
+<label>SHORT SUMMARY<input id="updateSummary" maxlength="240" minlength="10" required></label>
+<label>DETAILS<textarea id="updateBody" maxlength="4000" minlength="10" rows="6" required></textarea></label>
+<label class="community-check"><input id="updatePublished" type="checkbox" checked> Publish immediately</label>
+<button class="button primary" type="submit">PUBLISH UPDATE ↗</button>
+<p id="announcementStatus" class="community-muted" role="status"></p>
+</form>
+<div><h3>FEEDBACK INBOX</h3><div id="adminFeedbackList" class="feedback-list">Loading feedback…</div></div>
+</div>
+</section>
+</main>
+<footer class="account-footer"><span>BRIGHTFORGE SMP · COMMUNITY HUB</span><a href="https://discord.gg/WDc3c9wrBf" target="_blank" rel="noopener">COMMUNITY DISCORD ↗</a></footer>
+<script type="module" src="community.js?v=1"></script>
+</body></html>
