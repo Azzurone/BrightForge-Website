@@ -523,3 +523,26 @@ main,footer{
 .membership-section .membership-grid>.membership-card.membership-featured .membership-price{color:#f3d99c !important}
 .membership-section .membership-grid>.membership-card.membership-featured ul{color:#f4e8c9 !important}
 .membership-section .membership-grid>.membership-card.membership-featured .membership-status{border-color:#e9c15d !important;color:#ffdc83 !important}
+
+
+/* PRIVATE OWNER MEMBERSHIP — FORGEX */
+.membership-account-card.forge-x-active{
+  background:linear-gradient(125deg,#30204d 0%,#201833 58%,#171426 100%) !important;
+  border:1.5px solid #b88cff !important;
+  box-shadow:inset 0 0 42px #a56cff22,0 10px 30px #0004 !important;
+}
+.membership-account-card.forge-x-active .tool-kicker,
+.membership-account-card.forge-x-active h3,
+.membership-account-card.forge-x-active p,
+.membership-account-card.forge-x-active .profile-public-link{
+  color:#d7baff !important;
+}
+.membership-account-card.forge-eternal-active{
+  background:linear-gradient(125deg,#493817 0%,#302713 58%,#211b10 100%) !important;
+  border:1.5px solid #f0c45e !important;
+  box-shadow:inset 0 0 42px #e6b94a22,0 10px 30px #0004 !important;
+}
+.membership-account-card.forge-eternal-active .tool-kicker,
+.membership-account-card.forge-eternal-active h3,
+.membership-account-card.forge-eternal-active p,
+.membership-account-card.forge-eternal-active .profile-public-link{color:#ffdc83 !important}
