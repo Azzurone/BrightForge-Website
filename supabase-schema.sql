@@ -19,6 +19,11 @@ create table if not exists public.profiles (
 
 alter table public.profiles enable row level security;
 
+-- Explicit API privileges: RLS policies above still control which rows users can access.
+grant usage on schema public to anon, authenticated;
+grant select on table public.profiles to anon, authenticated;
+grant insert, update on table public.profiles to authenticated;
+
 drop policy if exists "Profiles are publicly viewable" on public.profiles;
 create policy "Profiles are publicly viewable"
 on public.profiles for select
