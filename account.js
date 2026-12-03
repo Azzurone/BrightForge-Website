@@ -114,14 +114,34 @@ function renderProfile(profile) {
 async function loadMembership() {
   const name = $("membershipPlanName"), status = $("membershipStatusText");
   if (!currentUser || !name || !status) return;
-  const { data: founder } = await supabase.from("founder_memberships").select("user_id").eq("user_id", currentUser.id).maybeSingle();
-  const isFounder = !!founder;
-  const { data, error } = await supabase.from("memberships").select("plan,status,expires_at").eq("user_id", currentUser.id).maybeSingle();
+
   const membershipCard = name.closest(".membership-account-card");
+  const { data: founder, error: founderError } = await supabase
+    .from("founder_memberships")
+    .select("user_id")
+    .eq("user_id", currentUser.id)
+    .maybeSingle();
+  const isFounder = !!founder && !founderError;
   membershipCard?.classList.toggle("forge-infinity-active", isFounder);
+  if (founderError) console.error("Forge Infinty founder lookup failed:", founderError);
+
+  const { data, error } = await supabase
+    .from("memberships")
+    .select("plan,status,expires_at")
+    .eq("user_id", currentUser.id)
+    .maybeSingle();
+
+  // Founder recognition is independent of the paid membership table.
+  // Never let a memberships-table error hide an assigned founder tier.
+  if (error) console.error("BrightForge membership lookup failed:", error);
+  if (error && isFounder) {
+    name.textContent = "FORGE INFINTY";
+    status.textContent = "Founding member · Permanent crystal recognition · Not purchasable";
+    return;
+  }
   if (error) {
     name.textContent = "MEMBERSHIP STATUS";
-    status.textContent = "Membership status will appear here once membership records are enabled." + (isFounder ? " · Forge Infinty founding member" : "");
+    status.textContent = "Membership data could not be loaded. Please refresh and try again.";
     return;
   }
   if (!data || data.status !== "active") {
