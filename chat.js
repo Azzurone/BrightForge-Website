@@ -135,7 +135,7 @@ async function sendMessage(event){
 }
 async function init(){
  const {data:{session}}=await supabase.auth.getSession();user=session?.user||null;
- if(!user){setNotice("Please log in to your BrightForge account to use chat.");$("chatInput").disabled=true;$("chatSend").disabled=true;const link=document.createElement("a");link.href="account.html";link.className="chat-login-link";link.textContent="LOG IN / CREATE ACCOUNT ↗";$("chatNotice").append(" ",link);$("chatPeople").textContent="Sign in to see builders.";return;}
+ if(!user){setNotice("Please log in to your BrightForge account to use chat.");$("chatInput").disabled=true;$("chatSend").disabled=true;$("enablePushButton").disabled=true;$("enablePushButton").textContent="SIGN IN TO ENABLE NOTIFICATIONS";const link=document.createElement("a");link.href="account.html";link.className="chat-login-link";link.textContent="LOG IN / CREATE ACCOUNT ↗";$("chatNotice").append(" ",link);$("chatPeople").textContent="Sign in to see builders.";return;}
  const [{data:myProfile,error:profileError},{data:directory,error:directoryError}]=await Promise.all([
   supabase.from("profiles").select("id,username,display_name,avatar_url").eq("id",user.id).maybeSingle(),
   supabase.from("profiles").select("id,username,display_name,avatar_url").order("display_name",{ascending:true})
