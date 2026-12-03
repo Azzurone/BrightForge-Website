@@ -1,0 +1,19 @@
+{
+  "name": "BrightForge SMP",
+  "short_name": "BrightForge",
+  "description": "A builders-first Minecraft community.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#101923",
+  "theme_color": "#101923",
+  "icons": [
+    {
+      "src": "bf-app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
