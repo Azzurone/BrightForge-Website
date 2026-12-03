@@ -112,31 +112,26 @@ function renderProfile(profile) {
 }
 
 async function loadMembership() {
-  const name = $("membershipPlanName");
-  const status = $("membershipStatusText");
+  const name = $("membershipPlanName"), status = $("membershipStatusText");
   if (!currentUser || !name || !status) return;
-  const { data, error } = await supabase.from("memberships")
-    .select("plan,status,expires_at")
-    .eq("user_id", currentUser.id)
-    .maybeSingle();
+  const { data: founder } = await supabase.from("founder_memberships").select("user_id").eq("user_id", currentUser.id).maybeSingle();
+  const isFounder = !!founder;
+  const { data, error } = await supabase.from("memberships").select("plan,status,expires_at").eq("user_id", currentUser.id).maybeSingle();
+  const membershipCard = name.closest(".membership-account-card");
+  membershipCard?.classList.toggle("forge-infinity-active", isFounder);
   if (error) {
-    name.textContent = "FREE BUILDER";
-    status.textContent = "Membership status will appear here once membership records are enabled.";
+    name.textContent = "MEMBERSHIP STATUS";
+    status.textContent = "Membership status will appear here once membership records are enabled." + (isFounder ? " · Forge Infinty founding member" : "");
     return;
   }
   if (!data || data.status !== "active") {
     name.textContent = "FREE BUILDER";
-    status.textContent = "You currently have a free BrightForge account. You can support the community when memberships open.";
+    status.textContent = "You currently have a free BrightForge account." + (isFounder ? " · Forge Infinty founding member · Permanent recognition" : " You can support the community when memberships open.");
     return;
   }
-  const membershipCard = name.closest(".membership-account-card");
   membershipCard?.classList.toggle("forge-x-active", data.plan === "forge_x");
   membershipCard?.classList.toggle("forge-eternal-active", data.plan === "forge_eternal");
-  membershipCard?.classList.toggle("forge-infinity-active", data.plan === "forge_infinty");
-  if (data.plan === "forge_infinty") {
-    name.textContent = "FORGE INFINTY";
-    status.textContent = "Founding member · Crystal edition · Permanent recognition";
-  } else if (data.plan === "forge_x") {
+  if (data.plan === "forge_x") {
     name.textContent = "FORGEX";
     status.textContent = "Private owner membership · Active · Reserved for Azzurone";
   } else if (data.plan === "forge_eternal") {
@@ -146,6 +141,7 @@ async function loadMembership() {
     name.textContent = "FORGE PLUS";
     status.textContent = "Forge Plus membership · Active" + (data.expires_at ? " · Renews/ends " + new Date(data.expires_at).toLocaleDateString() : "");
   }
+  if (isFounder) status.textContent += " · Forge Infinty founding member · Permanent recognition";
 }
 
 async function loadOwnProfile() {
@@ -197,12 +193,14 @@ async function loadPublicProfile(username) {
   const publicBadge = $("publicMembershipBadge");
   if (publicBadge) {
     const { data: publicMembership } = await supabase.from("public_membership_badges").select("plan").eq("user_id", data.id).maybeSingle();
-    const isFounder = publicMembership?.plan === "forge_infinty";
     const isForgeX = publicMembership?.plan === "forge_x";
-    publicBadge.hidden = !isFounder && !isForgeX;
-    publicBadge.classList.toggle("forge-infinty-badge", isFounder);
-    publicBadge.classList.toggle("forge-x-badge", isForgeX);
-    publicBadge.textContent = isFounder ? "✧ FORGE INFINTY · FOUNDING MEMBER" : "✦ FORGEX · OWNER";
+    publicBadge.hidden = !isForgeX;
+    publicBadge.textContent = "✦ FORGEX · OWNER";
+  }
+  const founderBadge = $("publicFounderBadge");
+  if (founderBadge) {
+    const { data: founder } = await supabase.from("founder_memberships").select("user_id").eq("user_id", data.id).maybeSingle();
+    founderBadge.hidden = !founder;
   }
   $("publicBio").textContent = data.bio || "This builder hasn't added a bio yet.";
   $("publicJava").textContent = data.minecraft_java || "Not provided";
