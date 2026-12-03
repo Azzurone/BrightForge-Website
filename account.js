@@ -132,7 +132,11 @@ async function loadMembership() {
   const membershipCard = name.closest(".membership-account-card");
   membershipCard?.classList.toggle("forge-x-active", data.plan === "forge_x");
   membershipCard?.classList.toggle("forge-eternal-active", data.plan === "forge_eternal");
-  if (data.plan === "forge_x") {
+  membershipCard?.classList.toggle("forge-infinity-active", data.plan === "forge_infinty");
+  if (data.plan === "forge_infinty") {
+    name.textContent = "FORGE INFINTY";
+    status.textContent = "Founding member · Crystal edition · Permanent recognition";
+  } else if (data.plan === "forge_x") {
     name.textContent = "FORGEX";
     status.textContent = "Private owner membership · Active · Reserved for Azzurone";
   } else if (data.plan === "forge_eternal") {
@@ -193,7 +197,12 @@ async function loadPublicProfile(username) {
   const publicBadge = $("publicMembershipBadge");
   if (publicBadge) {
     const { data: publicMembership } = await supabase.from("public_membership_badges").select("plan").eq("user_id", data.id).maybeSingle();
-    publicBadge.hidden = publicMembership?.plan !== "forge_x";
+    const isFounder = publicMembership?.plan === "forge_infinty";
+    const isForgeX = publicMembership?.plan === "forge_x";
+    publicBadge.hidden = !isFounder && !isForgeX;
+    publicBadge.classList.toggle("forge-infinty-badge", isFounder);
+    publicBadge.classList.toggle("forge-x-badge", isForgeX);
+    publicBadge.textContent = isFounder ? "✧ FORGE INFINTY · FOUNDING MEMBER" : "✦ FORGEX · OWNER";
   }
   $("publicBio").textContent = data.bio || "This builder hasn't added a bio yet.";
   $("publicJava").textContent = data.minecraft_java || "Not provided";
