@@ -6,7 +6,7 @@ const $ = id => document.getElementById(id);
 const safeText = value => String(value || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const initials = value => String(value || "?").trim().split(/\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase();
 const timeLabel = value => new Date(value).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
-const VAPID_PUBLIC_KEY = "BD0y6p__VIJagcOYSkJQHYX-vScI5NqNWVwBQq-e9vnhYnSZ8bb2cCYYEHZAxRXNvhOnfYljbDYMcMIjf3HruCk";
+const VAPID_PUBLIC_KEY = "BPW9jil4yMYlGpAOD6mGpreWHrx1TXYgtyWgTyBhSXHFE6t21saImRrlepG5U5TbjN7xyT44sQncBsqXkBRMMhg";
 let user=null, profile=null, people=[], activePeer=null, activeRoom="global", messageChannel=null, onlineIds=new Set(), refreshTimer=null;
 let unreadCounts={};
 function setNotice(message,error=false){$("chatNotice").textContent=message;$("chatNotice").classList.toggle("is-error",error);}
