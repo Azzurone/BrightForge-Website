@@ -1,5 +1,5 @@
-const CACHE_NAME = "brightforge-shell-v2";
-const CORE = ["./", "./index.html", "./manifest.webmanifest", "./bf-app-icon.svg", "./logo/Untitled%20design_20261104_125615_0000.png", "./style.css", "./navigation.css", "./homepage-vibe.css", "./bottom-nav.css", "./script.js", "./pwa.js"];
+const CACHE_NAME = "brightforge-shell-v3";
+const CORE = ["./", "./index.html", "./manifest.webmanifest", "./bf-app-icon.svg", "./logo/Untitled%20design_20261104_125615_0000.png?v=2", "./style.css", "./navigation.css", "./homepage-vibe.css", "./bottom-nav.css", "./script.js", "./pwa.js"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));
 });
