@@ -6,11 +6,47 @@ const $ = id => document.getElementById(id);
 const safeText = value => String(value || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const initials = value => String(value || "?").trim().split(/\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase();
 const timeLabel = value => new Date(value).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
+const VAPID_PUBLIC_KEY = "BD0y6p__VIJagcOYSkJQHYX-vScI5NqNWVwBQq-e9vnhYnSZ8bb2cCYYEHZAxRXNvhOnfYljbDYMcMIjf3HruCk";
 let user=null, profile=null, people=[], activePeer=null, activeRoom="global", messageChannel=null, onlineIds=new Set(), refreshTimer=null;
 let unreadCounts={};
 function setNotice(message,error=false){$("chatNotice").textContent=message;$("chatNotice").classList.toggle("is-error",error);}
 function avatarMarkup(person,cls="chat-message-avatar"){return person?.avatar_url ? '<span class="'+cls+'"><img src="'+safeText(person.avatar_url)+'" alt=""></span>' : '<span class="'+cls+'">'+safeText(initials(person?.display_name||person?.username))+'</span>';}
 function readKey(id){return "bf-chat-read-"+user.id+"-"+id;}
+function base64UrlToBytes(value){
+ const padding="=".repeat((4-value.length%4)%4);
+ const base64=(value+padding).replace(/-/g,"+").replace(/_/g,"/");
+ const raw=atob(base64), output=new Uint8Array(raw.length);
+ for(let i=0;i<raw.length;i++)output[i]=raw.charCodeAt(i);
+ return output;
+}
+async function setupPushNotifications(){
+ const button=$("enablePushButton");
+ if(!("serviceWorker" in navigator)||!("PushManager" in window)||!("Notification" in window)){
+  setNotice("This browser doesn't support phone push notifications.",true);return;
+ }
+ if(Notification.permission==="denied"){
+  setNotice("Notifications are blocked in your browser settings. Allow them for BrightForge, then try again.",true);return;
+ }
+ button.disabled=true;button.textContent="SETTING UP…";
+ try{
+  const permission=Notification.permission==="granted"?"granted":await Notification.requestPermission();
+  if(permission!=="granted")throw new Error("Notification permission wasn't granted.");
+  const registration=await navigator.serviceWorker.register("./sw.js");
+  await navigator.serviceWorker.ready;
+  let subscription=await registration.pushManager.getSubscription();
+  if(!subscription)subscription=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:base64UrlToBytes(VAPID_PUBLIC_KEY)});
+  const {error}=await supabase.from("bf_push_subscriptions").upsert({
+   user_id:user.id,endpoint:subscription.endpoint,subscription:subscription.toJSON(),updated_at:new Date().toISOString()
+  },{onConflict:"endpoint"});
+  if(error)throw error;
+  button.textContent="✓ NOTIFICATIONS ON";
+  button.classList.add("push-enabled");
+  setNotice("Phone notifications are enabled on this device.");
+ }catch(error){
+  button.disabled=false;button.textContent="ENABLE PHONE NOTIFICATIONS";
+  setNotice("Couldn't enable notifications: "+error.message,true);
+ }
+}
 async function loadUnreadCounts(){
  try{
   const {data,error}=await supabase.from("bf_chat_messages").select("sender_id,created_at").eq("room_type","dm").eq("recipient_id",user.id).order("created_at",{ascending:false}).limit(500);
@@ -88,10 +124,14 @@ async function sendMessage(event){
  const body=$("chatInput").value.trim();if(!body)return;
  const button=$("chatSend");button.disabled=true;
  const payload={room_type:activeRoom,sender_id:user.id,recipient_id:activeRoom==="dm"?activePeer.id:null,body};
- const {error}=await supabase.from("bf_chat_messages").insert(payload);
+ const {data:sentMessage,error}=await supabase.from("bf_chat_messages").insert(payload).select("id").single();
  button.disabled=false;
  if(error){setNotice("Message wasn't sent: "+error.message,true);return;}
  $("chatInput").value="";$("chatInput").focus();await loadMessages();
+ if(activeRoom==="dm"&&sentMessage?.id){
+  const {error:pushError}=await supabase.functions.invoke("send-dm-push",{body:{message_id:sentMessage.id}});
+  if(pushError)console.warn("BrightForge push notification service:",pushError.message);
+ }
 }
 async function init(){
  const {data:{session}}=await supabase.auth.getSession();user=session?.user||null;
@@ -110,6 +150,7 @@ async function init(){
  window.addEventListener("bf-presence-update",event=>applyPresence(event.detail||[]));
 }
 $("globalRoom").addEventListener("click",openGlobal);
+$("enablePushButton").addEventListener("click",setupPushNotifications);
 $("chatMemberSearch").addEventListener("input",renderPeople);
 $("chatComposer").addEventListener("submit",sendMessage);
 $("chatInput").addEventListener("keydown",event=>{if(event.key==="Enter"&&!event.shiftKey){event.preventDefault();$("chatComposer").requestSubmit();}});
