@@ -1,4 +1,4 @@
-const CACHE_NAME = "brightforge-shell-v6";
+const CACHE_NAME = "brightforge-shell-v7";
 const CORE = [
   "./",
   "./index.html",
@@ -15,7 +15,6 @@ const CORE = [
 self.addEventListener("install", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    // Cache files independently so one missing/slow asset cannot block installation.
     await Promise.all(CORE.map(async path => {
       try {
         const response = await fetch(path, { cache: "reload" });
@@ -46,10 +45,32 @@ self.addEventListener("fetch", event => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
+  // Always check the network first for pages and code so deployed fixes appear
+  // promptly. Fall back to the cached response only when offline.
+  const isUpdateSensitive = request.mode === "navigate" ||
+    /\\.(?:html|js|css)(?:$|\\?)/i.test(url.pathname + url.search);
+
   event.respondWith((async () => {
+    if (isUpdateSensitive) {
+      try {
+        const response = await fetch(request, { cache: "no-cache" });
+        if (response && response.ok && response.type === "basic") {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then(cache => cache.put(request, copy)).catch(() => {});
+        }
+        return response;
+      } catch (error) {
+        const cached = await caches.match(request);
+        if (cached) return cached;
+        return new Response("You are offline. Reconnect to the internet and try again.", {
+          status: 503,
+          headers: { "Content-Type": "text/plain; charset=utf-8" }
+        });
+      }
+    }
+
     const cached = await caches.match(request);
     if (cached) return cached;
-
     try {
       const response = await fetch(request);
       if (response && response.ok && response.type === "basic") {
