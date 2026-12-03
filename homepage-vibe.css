@@ -40,3 +40,13 @@
 .dispatch-all:hover span{transform:translate(4px,-4px)}
 @media(max-width:760px){.dispatch-layout{grid-template-columns:1fr}.dispatch-feature{min-height:300px;padding:26px}.dispatch-orbit{right:-58px;top:0}.dispatch-feed{margin-top:5px}}
 @media(prefers-reduced-motion:reduce){.dispatch-orbit{animation:none}.home-update{animation:none}}
+
+
+/* BrightForge Discord server widget */
+.discord-community-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,350px);gap:clamp(28px,6vw,80px);align-items:center;padding:clamp(22px,4vw,48px);border:1px solid rgba(150,190,220,.18);border-radius:18px;background:linear-gradient(135deg,rgba(24,39,54,.82),rgba(13,21,31,.94));}
+.discord-community-copy h3{font-family:Oxanium, sans-serif;font-size:clamp(2rem,5vw,4rem);line-height:.98;margin:18px 0;}
+.discord-community-copy h3 span{color:var(--accent,#9dc8e8);}
+.discord-community-copy p{max-width:480px;line-height:1.75;color:var(--muted,#aab7c4);margin:0 0 24px;}
+.discord-widget-wrap{width:100%;max-width:350px;justify-self:center;overflow:hidden;border:1px solid rgba(160,190,220,.2);border-radius:12px;background:#202225;box-shadow:0 18px 55px rgba(0,0,0,.28);}
+.discord-widget-wrap iframe{display:block;width:100%;max-width:350px;height:500px;border:0;}
+@media(max-width:760px){.discord-community-panel{grid-template-columns:1fr;padding:20px;}.discord-widget-wrap{justify-self:stretch;max-width:350px;width:100%;}.discord-widget-wrap iframe{width:100%;}}
