@@ -617,3 +617,71 @@ a.brand > img.brand-logo {
 .community-admin-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;margin-top:24px}
 .feedback-admin-controls{display:grid;gap:10px;margin-top:16px}
 @media(max-width:760px){.community-main{width:min(100% - 28px,1120px);padding-top:42px}.community-panel{padding:40px 0}.community-admin{padding:18px}.community-admin-grid{grid-template-columns:1fr}.community-shortcuts .button{width:100%;justify-content:center}}
+
+
+/* GLOBAL MOBILE WIDTH / RIGHT-GAP FIX */
+html {
+  width:100%;
+  max-width:100%;
+  overflow-x:clip;
+}
+body {
+  width:100%;
+  max-width:100%;
+  overflow-x:clip;
+}
+main, header, footer, section, .section {
+  max-width:100%;
+  min-width:0;
+}
+main > section,
+.section {
+  box-sizing:border-box;
+}
+.hero,
+.intro-grid,
+.philosophy,
+.dispatch-layout,
+.tool-grid,
+.gallery,
+.steps,
+.membership-grid,
+.membership-home-grid {
+  min-width:0;
+  max-width:100%;
+}
+.hero > *,
+.intro-grid > *,
+.philosophy > *,
+.dispatch-layout > *,
+.tool-grid > *,
+.gallery > *,
+.steps > * {
+  min-width:0;
+}
+img, video, canvas, iframe {
+  max-width:100%;
+}
+#blockParticles {
+  width:100%;
+  max-width:100%;
+  left:0;
+  right:0;
+}
+@media(max-width:680px) {
+  .section {
+    width:100%;
+    padding-left:22px;
+    padding-right:22px;
+  }
+  .hero-actions,
+  .build-gallery-home-cta {
+    max-width:100%;
+    flex-wrap:wrap;
+  }
+  .hero-actions .button,
+  .build-gallery-home-cta .button {
+    max-width:100%;
+    white-space:normal;
+  }
+}
