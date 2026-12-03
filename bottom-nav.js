@@ -4,6 +4,7 @@
     { label: "Builds", href: "gallery.html", icon: '<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/>', match: p => p.endsWith("/gallery.html") },
     { label: "Studio", href: "studio.html", icon: '<path d="M12 3 4 7v10l8 4 8-4V7z"/><path d="m4 7 8 4 8-4M12 11v10"/>', match: p => p.endsWith("/studio.html") },
     { label: "Tools", href: "tools.html", icon: '<path d="m14.7 6.3 3 3"/><path d="M4 20 14.5 9.5"/><path d="M13 5a5 5 0 0 0 6 6l-3 3-6-6z"/><path d="m5 19 2-2"/>', match: p => /\/(tools|planner|mobs|modpacks|technical)\.html$/.test(p) },
+    { label: "Members", href: "members.html", icon: '<path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 8v6M17 11h6"/>', match: p => p.endsWith("/members.html") },
     { label: "Community", href: "community.html", icon: '<path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>', match: p => p.endsWith("/community.html") || p.endsWith("/application.html") || p.endsWith("/account.html") }
   ];
   const path = window.location.pathname;
