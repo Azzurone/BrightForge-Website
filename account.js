@@ -257,87 +257,14 @@ async function loadPublicProfile(username) {
 function addProfileChatButton(peer) {
   document.getElementById("profileChatButton")?.remove();
   const header = $("publicAvatar")?.parentElement;
-  if (!header || !peer?.id) return;
-  const button = document.createElement("button");
-  button.id = "profileChatButton";
-  button.type = "button";
-  button.className = "profile-chat-open";
-  button.innerHTML = '<span aria-hidden="true">✉</span> MESSAGE';
-  button.addEventListener("click", () => openProfileChat(peer));
-  header.append(button);
-}
-let profileChatChannel = null;
-async function openProfileChat(peer) {
-  if (!currentUser) {
-    const go = confirm("Please log in to your BrightForge account to message this builder. Open the login page?");
-    if (go) location.href = "account.html#authShell";
-    return;
-  }
-  if (peer.id === currentUser.id) return;
-  let modal = $("profileChatModal");
-  if (!modal) {
-    modal = document.createElement("section");
-    modal.id = "profileChatModal";
-    modal.className = "profile-chat-modal";
-    modal.innerHTML = '<div class="profile-chat-window" role="dialog" aria-modal="true" aria-labelledby="profileChatTitle"><header><div><small>BRIGHTFORGE DIRECT MESSAGE</small><h3 id="profileChatTitle">Builder</h3></div><button type="button" id="profileChatClose" aria-label="Close chat">×</button></header><div id="profileChatMessages" class="profile-chat-messages" aria-live="polite"></div><form id="profileChatForm"><textarea id="profileChatInput" maxlength="1000" rows="1" placeholder="Write a message…" required></textarea><button type="submit">SEND ↗</button></form><p id="profileChatStatus">Private conversation · Only you and this builder can read it.</p></div>';
-    document.body.append(modal);
-    $("profileChatClose").addEventListener("click", closeProfileChat);
-    modal.addEventListener("click", event => { if (event.target === modal) closeProfileChat(); });
-    $("profileChatForm").addEventListener("submit", async event => {
-      event.preventDefault();
-      const body = $("profileChatInput").value.trim();
-      if (!body || !window.bfProfileChatPeer) return;
-      const send = event.currentTarget.querySelector("button");
-      send.disabled = true;
-      const { error } = await supabase.from("bf_chat_messages").insert({
-        room_type: "dm", sender_id: currentUser.id,
-        recipient_id: window.bfProfileChatPeer.id, body
-      });
-      send.disabled = false;
-      if (error) { $("profileChatStatus").textContent = "Couldn't send: " + error.message; return; }
-      $("profileChatInput").value = "";
-      await loadProfileChatMessages(window.bfProfileChatPeer);
-    });
-  }
-  window.bfProfileChatPeer = peer;
-  $("profileChatTitle").textContent = peer.display_name || peer.username;
-  modal.classList.add("is-open");
-  $("profileChatInput").focus();
-  await loadProfileChatMessages(peer);
-  if (profileChatChannel) await supabase.removeChannel(profileChatChannel);
-  profileChatChannel = supabase.channel("profile-dm-" + currentUser.id + "-" + peer.id)
-    .on("postgres_changes", {event:"INSERT",schema:"public",table:"bf_chat_messages"}, payload => {
-      const row = payload.new;
-      if (row.room_type === "dm" &&
-        ((row.sender_id === currentUser.id && row.recipient_id === peer.id) ||
-         (row.sender_id === peer.id && row.recipient_id === currentUser.id))) {
-        void loadProfileChatMessages(peer);
-      }
-    }).subscribe();
-}
-async function loadProfileChatMessages(peer) {
-  const { data, error } = await supabase.from("bf_chat_messages")
-    .select("id,sender_id,body,created_at")
-    .eq("room_type","dm")
-    .or("and(sender_id.eq." + currentUser.id + ",recipient_id.eq." + peer.id + "),and(sender_id.eq." + peer.id + ",recipient_id.eq." + currentUser.id + ")")
-    .order("created_at",{ascending:true}).limit(100);
-  const target = $("profileChatMessages");
-  if (!target) return;
-  target.replaceChildren();
-  if (error) { $("profileChatStatus").textContent = "Chat database setup may be required: " + error.message; return; }
-  if (!data?.length) { const empty=document.createElement("p"); empty.className="profile-chat-empty"; empty.textContent="This is the beginning of your conversation."; target.append(empty); }
-  (data||[]).forEach(row => {
-    const bubble=document.createElement("div");
-    bubble.className="profile-chat-bubble" + (row.sender_id===currentUser.id ? " mine" : "");
-    const body=document.createElement("p"); body.textContent=row.body;
-    const time=document.createElement("small"); time.textContent=new Date(row.created_at).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
-    bubble.append(body,time); target.append(bubble);
-  });
-  target.scrollTop=target.scrollHeight;
-}
-async function closeProfileChat() {
-  $("profileChatModal")?.classList.remove("is-open");
-  if (profileChatChannel) { await supabase.removeChannel(profileChatChannel); profileChatChannel=null; }
+  if (!header || !peer?.id || peer.id === currentUser?.id) return;
+  const link = document.createElement("a");
+  link.id = "profileChatButton";
+  link.className = "profile-chat-open";
+  link.href = "chat.html?dm=" + encodeURIComponent(peer.username);
+  link.setAttribute("aria-label", "Open direct message with " + (peer.display_name || peer.username));
+  link.innerHTML = '<span class="profile-chat-icon" aria-hidden="true">▰</span><span>MESSAGE</span><span class="profile-chat-arrow" aria-hidden="true">↗</span>';
+  header.append(link);
 }
 
 async function searchBuilders() {
