@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101923"><link rel="manifest" href="manifest.webmanifest">
+<title>Members — BrightForge SMP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=26"><link rel="stylesheet" href="bottom-nav.css?v=3">
+<style>
+.members-main{width:min(1080px,calc(100% - 36px));margin:0 auto;padding:70px 0 110px}
+.members-hero{margin-bottom:34px}.members-hero h1{font:800 clamp(38px,7vw,68px) Oxanium;line-height:1.05;margin:12px 0}.members-hero h1 span{color:var(--blue,#8bdcff)}.members-hero p{color:#a9bac5;max-width:620px;line-height:1.7}
+.members-toolbar{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:18px;background:#142330;border:1px solid #8bdcff24}
+.members-search{flex:1;min-width:210px;max-width:430px;background:#0c1720;border:1px solid #456071;color:#edf7fc;padding:13px 15px;border-radius:4px;font:inherit}
+.members-stats{display:flex;gap:18px;color:#a9bac5;font-size:13px}.members-stats b{color:#eef8fc}
+.members-status{color:#8ea5b3;font-size:12px;margin:15px 2px}
+.member-group{margin-top:25px}.member-group-title{font:700 12px Oxanium;letter-spacing:1.5px;color:#93aab8;border-bottom:1px solid #52697955;padding:0 4px 11px;margin-bottom:8px}
+.member-rows{display:grid;gap:3px}.member-row{display:flex;align-items:center;gap:13px;padding:10px 12px;color:inherit;text-decoration:none;border-radius:5px;transition:background .15s}.member-row:hover{background:#1b3040}
+.member-avatar{width:40px;height:40px;border-radius:50%;background:#233c4c;display:grid;place-items:center;position:relative;flex:none;overflow:visible;color:#dff5ff;font:700 13px Oxanium}.member-avatar img{width:40px;height:40px;object-fit:cover;border-radius:50%}
+.presence-dot{position:absolute;width:11px;height:11px;border-radius:50%;background:#687783;border:2px solid #101923;right:-1px;bottom:0}.presence-dot.is-online{background:#43d18b}
+.member-identity{display:grid;gap:3px;min-width:0}.member-identity b{font-size:14px;overflow:hidden;text-overflow:ellipsis}.member-identity small{color:#8299a8;font-size:12px}
+.member-state{margin-left:auto;color:#8b9ba6;font-size:12px}.member-state.is-online{color:#63dda0}
+.members-empty{padding:28px;text-align:center;color:#9aafbd;background:#142330;border:1px solid #8bdcff24}
+@media(max-width:600px){.members-main{padding-top:45px}.members-toolbar{align-items:stretch}.members-search{max-width:none}.members-stats{justify-content:space-between}}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="topbar account-topbar">
+<a class="brand" href="index.html"><span class="brand-mark">BF</span><span>BRIGHTFORGE<small>SMP</small></span></a>
+<div class="account-top-actions"><a class="nav-cta" href="account.html">MY ACCOUNT ↗</a><a class="nav-cta" href="community.html">COMMUNITY ↗</a></div>
+</header>
+<main class="members-main">
+<section class="members-hero"><div class="eyebrow">THE PEOPLE BEHIND THE BUILDS</div><h1>BRIGHTFORGE <span>MEMBERS.</span></h1><p>Everyone in the community, arranged alphabetically. Green means currently online; grey means offline.</p></section>
+<div class="members-toolbar"><input id="memberSearch" class="members-search" type="search" placeholder="Search members…" aria-label="Search members"><div class="members-stats"><span><b id="onlineCount">0</b> online</span><span><b id="totalCount">0</b> members</span></div></div>
+<div id="membersStatus" class="members-status" role="status" aria-live="polite">Connecting to the member directory…</div>
+<div id="membersList"></div>
+</main>
+<footer><a class="brand" href="index.html"><span class="brand-mark">BF</span><span>BRIGHTFORGE<small>SMP</small></span></a><span>BUILT FOR BUILDERS. MADE TO LAST.</span></footer>
+<script type="module" src="presence.js?v=1"></script><script type="module" src="members.js?v=1"></script><script src="bottom-nav.js?v=3"></script><script src="pwa.js" defer></script>
+</body></html>
