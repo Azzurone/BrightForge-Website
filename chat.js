@@ -103,7 +103,10 @@ async function init(){
  if(profileError||!myProfile){setNotice("Your BrightForge profile could not be loaded. Please sign in again.",true);return;}
  if(directoryError){setNotice("Couldn't load the member list: "+directoryError.message,true);return;}
  profile=myProfile;people=directory||[];$("chatInput").disabled=false;$("chatSend").disabled=false;
- applyPresence(window.bfOnlineMembers||[]);await loadUnreadCounts();await openGlobal();
+ applyPresence(window.bfOnlineMembers||[]);await loadUnreadCounts();
+ const requestedDM=new URLSearchParams(location.search).get("dm");
+ const requestedPeer=requestedDM?people.find(p=>p.username?.toLowerCase()===requestedDM.toLowerCase()):null;
+ if(requestedPeer) await openDM(requestedPeer); else await openGlobal();
  window.addEventListener("bf-presence-update",event=>applyPresence(event.detail||[]));
 }
 $("globalRoom").addEventListener("click",openGlobal);
