@@ -263,7 +263,7 @@ function addProfileChatButton(peer) {
   link.className = "profile-chat-open";
   link.href = "chat.html?dm=" + encodeURIComponent(peer.username);
   link.setAttribute("aria-label", "Open direct message with " + (peer.display_name || peer.username));
-  link.innerHTML = '<span class="profile-chat-icon" aria-hidden="true">▰</span><span>MESSAGE</span><span class="profile-chat-arrow" aria-hidden="true">↗</span>';
+  link.innerHTML = '<span class="profile-chat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.8-3A7.5 7.5 0 1 1 20 11.5Z"/></svg></span><span>MESSAGE</span><span class="profile-chat-arrow" aria-hidden="true">↗</span>';
   header.append(link);
 }
 
