@@ -1,4 +1,4 @@
-const CACHE_NAME = "brightforge-shell-v7";
+const CACHE_NAME = "brightforge-shell-v8";
 const CORE = [
   "./",
   "./index.html",
@@ -9,7 +9,11 @@ const CORE = [
   "./homepage-vibe.css",
   "./bottom-nav.css",
   "./script.js",
-  "./pwa.js"
+  "./pwa.js",
+  "./members.html",
+  "./members.js",
+  "./presence.js",
+  "./bottom-nav.js"
 ];
 
 self.addEventListener("install", event => {
