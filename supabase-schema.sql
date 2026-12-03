@@ -293,3 +293,33 @@ drop policy if exists "Builders can appreciate approved builds once" on public.b
 create policy "Builders can appreciate approved builds once" on public.build_likes for insert to authenticated with check (auth.uid()=user_id and exists(select 1 from public.community_builds b where b.id=build_id and b.status='approved'));
 drop policy if exists "Builders can remove their own appreciation" on public.build_likes;
 create policy "Builders can remove their own appreciation" on public.build_likes for delete to authenticated using (auth.uid()=user_id);
+
+
+-- FORGE INFINTY: permanent crystal-coloured recognition for the three founding members.
+-- Run this migration once in the Supabase SQL Editor as the project owner.
+-- This is a private, non-purchasable tier; no client-side grant permissions are added.
+alter table public.memberships drop constraint if exists memberships_plan_check;
+alter table public.memberships
+  add constraint memberships_plan_check
+  check (plan in ('forge_plus','forge_eternal','forge_x','forge_infinty'));
+
+insert into public.memberships (user_id, plan, status, expires_at)
+select p.id, 'forge_infinty', 'active', null
+from public.profiles p
+where lower(p.username) in ('azzurone','perrywidahat','lloydxmoney')
+on conflict (user_id) do update
+set plan = 'forge_infinty',
+    status = 'active',
+    expires_at = null,
+    updated_at = now();
+
+-- Public profile view exposes only the plan and UUID for active ForgeX/Forge Infinty badges.
+create or replace view public.public_membership_badges
+with (security_barrier = true)
+as
+select user_id, plan
+from public.memberships
+where status = 'active' and plan in ('forge_x','forge_infinty');
+
+grant select on public.public_membership_badges to anon, authenticated;
+notify pgrst, 'reload schema';
