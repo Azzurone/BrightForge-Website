@@ -76,6 +76,7 @@ $("loginTab").addEventListener("click", () => switchTab("login"));
 $("signupTab").addEventListener("click", () => switchTab("signup"));
 
 function displayAuth() {
+  setSubscriptionPlansVisible(true);
   show(authShell, true);
   show(dashboard, false);
   show(publicProfile, false);
