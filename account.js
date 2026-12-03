@@ -221,8 +221,13 @@ async function loadPublicProfile(username) {
   }
   const founderBadge = $("publicFounderBadge");
   if (founderBadge) {
-    const { data: founder } = await supabase.from("founder_memberships").select("user_id").eq("user_id", data.id).maybeSingle();
-    founderBadge.hidden = !founder;
+    const { data: founder, error: founderError } = await supabase
+      .from("founder_memberships")
+      .select("user_id")
+      .eq("user_id", data.id)
+      .maybeSingle();
+    if (founderError) console.error("Public Forge Infinty badge lookup failed:", founderError);
+    founderBadge.hidden = !founder || !!founderError;
   }
   $("publicBio").textContent = data.bio || "This builder hasn't added a bio yet.";
   $("publicJava").textContent = data.minecraft_java || "Not provided";
