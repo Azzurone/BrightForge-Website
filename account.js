@@ -22,6 +22,12 @@ function message(target, text, isError = false) {
   target.style.color = isError ? "#ffadad" : "#8edaff";
 }
 function show(element, visible) { element?.classList.toggle("account-hidden", !visible); }
+function setSubscriptionPlansVisible(visible) {
+  const section = $("memberships");
+  if (section) section.hidden = !visible;
+  const link = $("exploreMembershipsLink");
+  if (link) link.hidden = !visible;
+}
 function safeAvatar(url, container, fallback) {
   container.replaceChildren();
   if (url && /^https:\/\//i.test(url)) {
@@ -113,7 +119,7 @@ function renderProfile(profile) {
 
 async function loadMembership() {
   const name = $("membershipPlanName"), status = $("membershipStatusText");
-  if (!currentUser || !name || !status) return;
+  if (!currentUser || !name || !status) { setSubscriptionPlansVisible(true); return; }
 
   const membershipCard = name.closest(".membership-account-card");
   const { data: founder, error: founderError } = await supabase
@@ -135,16 +141,21 @@ async function loadMembership() {
   // Never let a memberships-table error hide an assigned founder tier.
   if (error) console.error("BrightForge membership lookup failed:", error);
   if (error && isFounder) {
+    setSubscriptionPlansVisible(false);
     name.textContent = "FORGE INFINTY";
     status.textContent = "Founding member · Permanent crystal recognition · Not purchasable";
     return;
   }
   if (error) {
+    setSubscriptionPlansVisible(true);
     name.textContent = "MEMBERSHIP STATUS";
     status.textContent = "Membership data could not be loaded. Please refresh and try again.";
     return;
   }
-  if (!data || data.status !== "active") {
+  const expiryPassed = !!data?.expires_at && new Date(data.expires_at).getTime() <= Date.now();
+  const activePaidPlan = !!data && data.status === "active" && !expiryPassed && ["forge_plus", "forge_eternal"].includes(data.plan);
+  setSubscriptionPlansVisible(!(isFounder || activePaidPlan));
+  if (!data || data.status !== "active" || expiryPassed) {
     name.textContent = isFounder ? "FORGE INFINTY" : "FREE BUILDER";
     status.textContent = isFounder
       ? "Founding member · Permanent crystal recognition · Not purchasable"
