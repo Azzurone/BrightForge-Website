@@ -1,4 +1,4 @@
-const CACHE_NAME = "brightforge-shell-v10";
+const CACHE_NAME = "brightforge-shell-v11";
 const CORE = [
   "./",
   "./index.html",
@@ -92,5 +92,35 @@ self.addEventListener("fetch", event => {
         headers: { "Content-Type": "text/plain; charset=utf-8" }
       });
     }
+  })());
+});
+
+self.addEventListener("push", event => {
+  let payload = {};
+  try { payload = event.data ? event.data.json() : {}; } catch (_) {}
+  const title = payload.title || "BrightForge";
+  const options = {
+    body: payload.body || "You have a new direct message.",
+    icon: "./bf-app-icon.svg",
+    badge: "./bf-app-icon.svg",
+    tag: payload.tag || "brightforge-dm",
+    renotify: true,
+    data: { url: payload.url || "./chat.html" }
+  };
+  event.waitUntil(self.registration.showNotification(title, options));
+});
+self.addEventListener("notificationclick", event => {
+  event.notification.close();
+  const target = new URL(event.notification.data?.url || "./chat.html", self.location.origin).href;
+  event.waitUntil((async () => {
+    const windows = await clients.matchAll({ type: "window", includeUncontrolled: true });
+    for (const client of windows) {
+      if (new URL(client.url).origin === self.location.origin) {
+        await client.focus();
+        if ("navigate" in client) await client.navigate(target);
+        return;
+      }
+    }
+    if (clients.openWindow) await clients.openWindow(target);
   })());
 });
