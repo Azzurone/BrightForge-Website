@@ -10,10 +10,10 @@
   "theme_color": "#101923",
   "icons": [
     {
-      "src": "bf-app-icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "src": "logo/Untitled%20design_20261104_125615_0000.png",
+      "sizes": "2000x2000",
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
