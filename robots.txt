@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://azzurone.github.io/BrightForge-Website/sitemap.xml
