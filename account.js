@@ -125,8 +125,10 @@ async function loadMembership() {
     return;
   }
   if (!data || data.status !== "active") {
-    name.textContent = "FREE BUILDER";
-    status.textContent = "You currently have a free BrightForge account." + (isFounder ? " · Forge Infinty founding member · Permanent recognition" : " You can support the community when memberships open.");
+    name.textContent = isFounder ? "FORGE INFINTY" : "FREE BUILDER";
+    status.textContent = isFounder
+      ? "Founding member · Permanent crystal recognition · Not purchasable"
+      : "You currently have a free BrightForge account. You can support the community when memberships open.";
     return;
   }
   membershipCard?.classList.toggle("forge-x-active", data.plan === "forge_x");
