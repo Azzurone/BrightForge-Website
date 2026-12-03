@@ -7,9 +7,19 @@ const safeText = value => String(value || "").replace(/[&<>"']/g, c => ({"&":"&a
 const initials = value => String(value || "?").trim().split(/\s+/).slice(0,2).map(x=>x[0]||"").join("").toUpperCase();
 const timeLabel = value => new Date(value).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
 let user=null, profile=null, people=[], activePeer=null, activeRoom="global", messageChannel=null, onlineIds=new Set(), refreshTimer=null;
-let lastLoadedSignature="";
+let unreadCounts={};
 function setNotice(message,error=false){$("chatNotice").textContent=message;$("chatNotice").classList.toggle("is-error",error);}
 function avatarMarkup(person,cls="chat-message-avatar"){return person?.avatar_url ? '<span class="'+cls+'"><img src="'+safeText(person.avatar_url)+'" alt=""></span>' : '<span class="'+cls+'">'+safeText(initials(person?.display_name||person?.username))+'</span>';}
+function readKey(id){return "bf-chat-read-"+user.id+"-"+id;}
+async function loadUnreadCounts(){
+ try{
+  const {data,error}=await supabase.from("bf_chat_messages").select("sender_id,created_at").eq("room_type","dm").eq("recipient_id",user.id).order("created_at",{ascending:false}).limit(500);
+  if(error)return;
+  unreadCounts={};
+  (data||[]).forEach(row=>{const seen=localStorage.getItem(readKey(row.sender_id))||"";if(row.created_at>seen)unreadCounts[row.sender_id]=(unreadCounts[row.sender_id]||0)+1;});
+  renderPeople();
+ }catch(_error){}
+}
 function renderPeople(){
  const term=$("chatMemberSearch").value.trim().toLowerCase();
  const target=$("chatPeople");target.replaceChildren();
@@ -22,7 +32,10 @@ function renderPeople(){
   const info=document.createElement("span"),name=document.createElement("b"),handle=document.createElement("small");
   name.textContent=person.display_name||person.username;handle.textContent="@"+person.username;info.append(name,handle);
   const dot=document.createElement("i");dot.className="person-status"+(onlineIds.has(person.id)?" online":"");dot.title=onlineIds.has(person.id)?"Online":"Offline";
-  button.append(info,dot);button.addEventListener("click",()=>openDM(person));target.append(button);
+  button.append(info,dot);
+  const unread=unreadCounts[person.id]||0;
+  if(unread){const badge=document.createElement("span");badge.className="chat-unread";badge.textContent=unread>99?"99+":String(unread);badge.setAttribute("aria-label",unread+" unread messages");button.append(badge);}
+  button.addEventListener("click",()=>openDM(person));target.append(button);
  });
 }
 function applyPresence(items=[]){onlineIds=new Set(items.map(x=>x.user_id).filter(Boolean));$("chatOnline").textContent=onlineIds.size+" ONLINE";renderPeople();}
@@ -64,10 +77,11 @@ function subscribeMessages(){
   .on("postgres_changes",{event:"INSERT",schema:"public",table:"bf_chat_messages"},payload=>{
    const row=payload.new;
    const relevant=activeRoom==="global"?row.room_type==="global":row.room_type==="dm"&&((row.sender_id===user.id&&row.recipient_id===activePeer.id)||(row.sender_id===activePeer.id&&row.recipient_id===user.id));
-   if(relevant) void loadMessages();
+   if(relevant){if(activeRoom==="dm"&&row.sender_id===activePeer.id){try{localStorage.setItem(readKey(activePeer.id),new Date().toISOString());}catch(_error){}}void loadMessages();}
+   else if(row.room_type==="dm"&&row.recipient_id===user.id)void loadUnreadCounts();
   }).subscribe(status=>{$("chatConnection").textContent=status==="SUBSCRIBED"?"LIVE":status.toUpperCase();$("chatConnection").classList.toggle("is-live",status==="SUBSCRIBED");});
 }
-async function openDM(person){activeRoom="dm";activePeer=person;updateHeader();await loadMessages();subscribeMessages();}
+async function openDM(person){activeRoom="dm";activePeer=person;try{localStorage.setItem(readKey(person.id),new Date().toISOString());}catch(_error){}unreadCounts[person.id]=0;updateHeader();await loadMessages();subscribeMessages();}
 async function openGlobal(){activeRoom="global";activePeer=null;updateHeader();await loadMessages();subscribeMessages();}
 async function sendMessage(event){
  event.preventDefault();if(!user)return;
@@ -89,7 +103,7 @@ async function init(){
  if(profileError||!myProfile){setNotice("Your BrightForge profile could not be loaded. Please sign in again.",true);return;}
  if(directoryError){setNotice("Couldn't load the member list: "+directoryError.message,true);return;}
  profile=myProfile;people=directory||[];$("chatInput").disabled=false;$("chatSend").disabled=false;
- applyPresence(window.bfOnlineMembers||[]);await openGlobal();
+ applyPresence(window.bfOnlineMembers||[]);await loadUnreadCounts();await openGlobal();
  window.addEventListener("bf-presence-update",event=>applyPresence(event.detail||[]));
 }
 $("globalRoom").addEventListener("click",openGlobal);
