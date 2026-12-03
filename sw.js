@@ -1,4 +1,4 @@
-const CACHE_NAME = "brightforge-shell-v8";
+const CACHE_NAME = "brightforge-shell-v9";
 const CORE = [
   "./",
   "./index.html",
@@ -12,6 +12,10 @@ const CORE = [
   "./pwa.js",
   "./members.html",
   "./members.js",
+  "./chat.html",
+  "./chat.js",
+  "./chat.css",
+  "./chat-migration.sql",
   "./presence.js",
   "./bottom-nav.js"
 ];
