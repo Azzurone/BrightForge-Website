@@ -13,10 +13,6 @@ const CORE = [
   "./members.html",
   "./members.js",
   "./presence.js",
-  "./bottom-nav.js",
-  "./members.html",
-  "./members.js",
-  "./presence.js",
   "./bottom-nav.js"
 ];
 
