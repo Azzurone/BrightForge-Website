@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://azzurone.github.io/BrightForge-Website/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://azzurone.github.io/BrightForge-Website/application.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://azzurone.github.io/BrightForge-Website/gallery.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://azzurone.github.io/BrightForge-Website/community.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://azzurone.github.io/BrightForge-Website/members.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://azzurone.github.io/BrightForge-Website/studio.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://azzurone.github.io/BrightForge-Website/tools.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://azzurone.github.io/BrightForge-Website/planner.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://azzurone.github.io/BrightForge-Website/mobs.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://azzurone.github.io/BrightForge-Website/modpacks.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://azzurone.github.io/BrightForge-Website/technical.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+</urlset>
