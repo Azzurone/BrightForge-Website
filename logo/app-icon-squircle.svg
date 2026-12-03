@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <clipPath id="squircle">
+      <path d="M256 0 C390 0 512 0 512 122 C512 256 512 390 512 512 C390 512 256 512 256 512 C122 512 0 512 0 390 C0 256 0 122 0 0 C122 0 256 0 256 0 Z"/>
+    </clipPath>
+  </defs>
+  <image x="0" y="0" width="512" height="512" preserveAspectRatio="xMidYMid slice" xlink:href="../Untitled%20design_20261104_125615_0000.png" clip-path="url(#squircle)"/>
+</svg>
