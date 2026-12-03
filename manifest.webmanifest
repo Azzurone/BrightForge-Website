@@ -10,9 +10,9 @@
   "theme_color": "#101923",
   "icons": [
     {
-      "src": "./logo/Untitled%20design_20261104_125615_0000.png?v=2",
-      "sizes": "192x192 512x512",
-      "type": "image/png",
+      "src": "./logo/app-icon-squircle.svg?v=3",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
       "purpose": "any"
     }
   ]
