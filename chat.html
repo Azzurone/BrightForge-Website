@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101923"><link rel="manifest" href="manifest.webmanifest">
+<meta name="description" content="Chat with the BrightForge SMP community.">
+<title>BrightForge Chat — BrightForge SMP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=26"><link rel="stylesheet" href="bottom-nav.css?v=4"><link rel="stylesheet" href="chat.css?v=1">
+</head>
+<body class="bf-chat-page">
+<div class="grain" aria-hidden="true"></div>
+<header class="topbar account-topbar">
+<a class="brand" href="index.html"><span class="brand-mark">BF</span><span>BRIGHTFORGE<small>SMP</small></span></a>
+<div class="account-top-actions"><a class="nav-cta" href="members.html">MEMBERS ↗</a><a class="nav-cta" href="account.html">MY ACCOUNT ↗</a></div>
+</header>
+<main class="chat-main">
+<section class="chat-heading"><div class="eyebrow">THE COMMUNITY, IN REAL TIME</div><h1>BRIGHTFORGE <span>CHAT.</span></h1><p>Talk with the builders, share ideas and keep the community connected.</p></section>
+<div class="chat-shell">
+<aside class="chat-sidebar">
+<div class="chat-sidebar-top"><strong>MESSAGES</strong><span id="chatConnection" class="chat-connection">CONNECTING</span></div>
+<button class="chat-room-button is-selected" id="globalRoom" type="button"><span class="room-symbol">#</span><span><b>Global Chat</b><small>Everyone in BrightForge</small></span></button>
+<div class="chat-people-heading"><span>DIRECT MESSAGES</span><a href="members.html">ALL MEMBERS ↗</a></div>
+<input id="chatMemberSearch" class="chat-search" type="search" placeholder="Find a builder…" aria-label="Find a builder">
+<div id="chatPeople" class="chat-people"><p class="chat-muted">Loading members…</p></div>
+</aside>
+<section class="chat-conversation">
+<div class="chat-conversation-head"><div><strong id="chatTitle"># Global Chat</strong><small id="chatSubtitle">A shared space for the BrightForge community</small></div><span id="chatOnline" class="chat-online-count">● LIVE</span></div>
+<div id="chatNotice" class="chat-notice" role="status">Checking your BrightForge account…</div>
+<div id="chatMessages" class="chat-messages" aria-live="polite"><div class="chat-empty">Your community conversation will appear here.</div></div>
+<form id="chatComposer" class="chat-composer">
+<textarea id="chatInput" maxlength="1000" rows="1" placeholder="Write a message…" aria-label="Write a message" required disabled></textarea>
+<div class="chat-compose-bottom"><span id="chatHint">Be respectful. Never share passwords or private information.</span><button id="chatSend" class="button primary" type="submit" disabled>SEND ↗</button></div>
+</form>
+</section>
+</div>
+<p class="chat-footnote">Messages are visible to the room participants. Private messages are only visible to the two people in that conversation.</p>
+</main>
+<footer class="account-footer"><span>BRIGHTFORGE SMP · CHAT</span><a href="community.html">COMMUNITY HUB ↗</a></footer>
+<script type="module" src="chat.js?v=1"></script><script src="bottom-nav.js?v=5"></script><script src="pwa.js" defer></script><script type="module" src="presence.js?v=1"></script>
+</body></html>
