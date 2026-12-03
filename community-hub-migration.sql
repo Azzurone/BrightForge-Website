@@ -61,3 +61,6 @@ create policy "BrightForge owner can respond to feedback"
 on public.community_feedback for update to authenticated
 using (exists (select 1 from public.profiles p where p.id = auth.uid() and lower(p.username) = 'azzurone'))
 with check (exists (select 1 from public.profiles p where p.id = auth.uid() and lower(p.username) = 'azzurone'));
+
+-- Ask PostgREST to refresh its schema cache after the migration.
+notify pgrst, 'reload schema';
