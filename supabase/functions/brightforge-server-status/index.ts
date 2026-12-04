@@ -1,5 +1,5 @@
-// Public endpoint deliberately returns ONLY the online boolean.
-// Store the private Minecraft address in Supabase Function Secrets as MC_SERVER_HOST.
+// Public endpoint returns only the fields approved for the BrightForge website.
+// Keep the private Minecraft address in Supabase Function Secrets as MC_SERVER_HOST.
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
@@ -11,6 +11,7 @@ Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: corsHeaders });
   }
+
   if (req.method !== "GET") {
     return new Response(JSON.stringify({ error: "Method not allowed" }), {
       status: 405,
@@ -29,11 +30,33 @@ Deno.serve(async (req: Request) => {
   try {
     const upstream = await fetch(
       "https://api.mcsrvstat.us/3/" + encodeURIComponent(host),
-      { headers: { "Accept": "application/json" } },
+      {
+        headers: {
+          "Accept": "application/json",
+          "User-Agent": "BrightForgeServerStatus/1.0",
+        },
+        cache: "no-store",
+      },
     );
-    if (!upstream.ok) throw new Error("Upstream status service unavailable");
+
+    if (!upstream.ok) {
+      throw new Error("Upstream status service unavailable");
+    }
+
     const result = await upstream.json();
-    return new Response(JSON.stringify({\n      online: result.online === true,\n      playersOnline: result.online === true && Number.isFinite(result.players?.online) ? result.players.online : null,\n      playersMax: result.online === true && Number.isFinite(result.players?.max) ? result.players.max : null,\n      version: result.online === true && typeof result.version === "string" ? result.version : null,\n    }), {
+
+    return new Response(JSON.stringify({
+      online: result.online === true,
+      playersOnline: result.online === true && Number.isFinite(result.players?.online)
+        ? result.players.online
+        : null,
+      playersMax: result.online === true && Number.isFinite(result.players?.max)
+        ? result.players.max
+        : null,
+      version: result.online === true && typeof result.version === "string"
+        ? result.version
+        : null,
+    }), {
       status: 200,
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
