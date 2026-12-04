@@ -1,4 +1,4 @@
-const CACHE_NAME = "brightforge-shell-v11";
+const CACHE_NAME = "brightforge-shell-v12";
 const CORE = [
   "./",
   "./index.html",
