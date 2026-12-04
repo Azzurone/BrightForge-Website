@@ -42,7 +42,7 @@
     const status = document.createElement("section");
     status.className = "bf-server-status is-checking";
     status.setAttribute("aria-label", "BrightForge Minecraft server status");
-    status.innerHTML = '<button class="bf-server-status-toggle" type="button" aria-expanded="false"><span class="bf-server-status-dot"></span><span class="bf-server-status-label">SERVER CHECKING</span><span class="bf-server-status-chevron">⌃</span></button><div class="bf-server-status-details" hidden><strong>BRIGHTFORGE SMP</strong><span class="bf-server-status-state">Checking server availability…</span><span class="bf-server-status-players"></span><span class="bf-server-status-version"></span><small>BrightForgeSMP.aternos.me:19248</small><small class="bf-server-status-checked">Waiting for first check</small></div>';
+    status.innerHTML = '<button class="bf-server-status-toggle" type="button" aria-expanded="false"><span class="bf-server-status-dot"></span><span class="bf-server-status-label">SERVER CHECKING</span><span class="bf-server-status-chevron">⌃</span></button><div class="bf-server-status-details" hidden><strong>BRIGHTFORGE SMP</strong><span class="bf-server-status-state">Checking server availability…</span><span class="bf-server-status-players"></span><span class="bf-server-status-version"></span></div>';
     document.body.append(status);
     const toggle = status.querySelector(".bf-server-status-toggle");
     const details = status.querySelector(".bf-server-status-details");
@@ -55,8 +55,8 @@
 
     const label = status.querySelector(".bf-server-status-label");
     const state = status.querySelector(".bf-server-status-state");
-    const state = status.querySelector(".bf-server-status-state");
-    const checked = status.querySelector(".bf-server-status-checked");
+    const players = status.querySelector(".bf-server-status-players");
+    const version = status.querySelector(".bf-server-status-version");
     const endpoint = "https://oxyooepmwslhirorhafw.supabase.co/functions/v1/brightforge-server-status";
 
     async function refreshBrightForgeStatus() {
@@ -67,10 +67,19 @@
         if (!response.ok) throw new Error("Status service unavailable");
         const data = await response.json();
         status.classList.remove("is-checking", "is-online", "is-offline", "is-unknown");
+        players.textContent = "";
+        version.textContent = "";
         if (data.online === true) {
           status.classList.add("is-online");
           label.textContent = "SERVER ONLINE";
           state.textContent = "BrightForge SMP is online.";
+          if (Number.isFinite(data.playersOnline)) {
+            players.textContent = "Players online: " + data.playersOnline +
+              (Number.isFinite(data.playersMax) ? " / " + data.playersMax : "");
+          }
+          if (typeof data.version === "string" && data.version.length < 40) {
+            version.textContent = "Minecraft version: " + data.version;
+          }
         } else if (data.online === false) {
           status.classList.add("is-offline");
           label.textContent = "SERVER OFFLINE";
@@ -78,13 +87,13 @@
         } else {
           throw new Error("Unexpected status response");
         }
-        checked.textContent = "Status refreshes automatically.";
       } catch (error) {
         status.classList.remove("is-checking", "is-online", "is-offline");
         status.classList.add("is-unknown");
         label.textContent = "STATUS UNAVAILABLE";
         state.textContent = "Live status is temporarily unavailable.";
-        checked.textContent = "Please try again later.";
+        players.textContent = "";
+        version.textContent = "";
       } finally {
         clearTimeout(timeout);
       }
