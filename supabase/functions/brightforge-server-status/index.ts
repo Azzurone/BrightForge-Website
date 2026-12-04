@@ -33,7 +33,7 @@ Deno.serve(async (req: Request) => {
     );
     if (!upstream.ok) throw new Error("Upstream status service unavailable");
     const result = await upstream.json();
-    return new Response(JSON.stringify({ online: result.online === true }), {
+    return new Response(JSON.stringify({\n      online: result.online === true,\n      playersOnline: result.online === true && Number.isFinite(result.players?.online) ? result.players.online : null,\n      playersMax: result.online === true && Number.isFinite(result.players?.max) ? result.players.max : null,\n      version: result.online === true && typeof result.version === "string" ? result.version : null,\n    }), {
       status: 200,
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
