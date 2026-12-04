@@ -66,3 +66,23 @@ div.bf-bottom-nav:before{
 .bf-bottom-nav .bf-bottom-link:active{transform:scale(.94)}
 @keyframes bf-spectrum-breathe{from{filter:saturate(.85);opacity:.78}to{filter:saturate(1.35);opacity:1}}
 @media(prefers-reduced-motion:reduce){.bf-bottom-nav .bf-bottom-link.is-active:before{animation:none}}
+
+
+/* BrightForge live Minecraft server status */
+.bf-server-status{position:fixed;right:16px;bottom:calc(91px + env(safe-area-inset-bottom));z-index:999;min-width:176px;max-width:min(310px,calc(100vw - 32px));font-family:Inter,Arial,sans-serif;color:#eaf5fb}
+.bf-server-status-toggle{display:flex;align-items:center;gap:9px;width:100%;min-height:42px;padding:0 14px;border:1px solid rgba(178,215,235,.24);border-radius:999px;background:rgba(10,20,30,.94);color:inherit;box-shadow:0 8px 26px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.08);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);font:700 10px/1 Inter,Arial,sans-serif;letter-spacing:.07em;cursor:pointer}
+.bf-server-status-dot{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#a0aab3;box-shadow:0 0 10px currentColor}
+.bf-server-status-chevron{margin-left:auto;font-size:15px;transition:transform .2s}
+.bf-server-status.is-expanded .bf-server-status-chevron{transform:rotate(180deg)}
+.bf-server-status.is-online .bf-server-status-dot{background:#55e39a;color:#55e39a}
+.bf-server-status.is-offline .bf-server-status-dot{background:#ff6878;color:#ff6878}
+.bf-server-status.is-checking .bf-server-status-dot{background:#f4c96b;color:#f4c96b}
+.bf-server-status.is-unknown .bf-server-status-dot{background:#a0aab3;color:#a0aab3}
+.bf-server-status-details{display:flex;flex-direction:column;gap:7px;margin-bottom:8px;padding:15px;border:1px solid rgba(178,215,235,.2);border-radius:15px;background:rgba(10,20,30,.97);box-shadow:0 12px 36px rgba(0,0,0,.36);font-size:12px;line-height:1.45}
+.bf-server-status-details[hidden]{display:none}
+.bf-server-status-details strong{font-size:11px;letter-spacing:.1em;color:#dff4ff}
+.bf-server-status-state{color:#d0dce5}
+.bf-server-status-details small{color:#8fa5b5;font-size:10px;overflow-wrap:anywhere}
+.bf-server-status.is-online .bf-server-status-state{color:#7be6ac}
+.bf-server-status.is-offline .bf-server-status-state{color:#ff8995}
+@media(max-width:480px){.bf-server-status{right:10px;bottom:calc(83px + env(safe-area-inset-bottom));}.bf-server-status-toggle{min-height:39px;padding:0 12px;font-size:9px}}
