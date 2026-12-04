@@ -1,4 +1,4 @@
-// Public endpoint returns only the fields approved for the BrightForge website.
+// Public endpoint returns only fields approved for the BrightForge website.
 // Keep the private Minecraft address in Supabase Function Secrets as MC_SERVER_HOST.
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -29,7 +29,7 @@ Deno.serve(async (req: Request) => {
 
   try {
     const upstream = await fetch(
-      "https://api.mcsrvstat.us/3/" + encodeURIComponent(host),
+      "https://api.mcstatus.io/v2/status/java/" + encodeURIComponent(host),
       {
         headers: {
           "Accept": "application/json",
@@ -44,18 +44,21 @@ Deno.serve(async (req: Request) => {
     }
 
     const result = await upstream.json();
+    const online = result.online === true;
 
     return new Response(JSON.stringify({
-      online: result.online === true,
-      playersOnline: result.online === true && Number.isFinite(result.players?.online)
+      online,
+      playersOnline: online && Number.isFinite(result.players?.online)
         ? result.players.online
         : null,
-      playersMax: result.online === true && Number.isFinite(result.players?.max)
+      playersMax: online && Number.isFinite(result.players?.max)
         ? result.players.max
         : null,
-      version: result.online === true && typeof result.version === "string"
-        ? result.version
-        : null,
+      version: online && typeof result.version?.name_clean === "string"
+        ? result.version.name_clean
+        : online && typeof result.version?.name_raw === "string"
+          ? result.version.name_raw
+          : null,
     }), {
       status: 200,
       headers: { ...corsHeaders, "Content-Type": "application/json" },
